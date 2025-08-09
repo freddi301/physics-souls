@@ -1,0 +1,100 @@
+[gd_scene load_steps=10 format=4 uid="uid://cebk0m7tfii6w"]
+
+[ext_resource type="Script" uid="uid://corxfchlixyls" path="res://character_controller.gd" id="1_glpr6"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_jhxrh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rjdes"]
+albedo_color = Color(1, 0.382674, 0.995234, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ti1gd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4s0r0"]
+resource_name = "Material"
+cull_mode = 2
+albedo_color = Color(0.906332, 0.906332, 0.906332, 1)
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_h0pi4"]
+_surfaces = [{
+"aabb": AABB(-0.1, 0, -0.1, 0.2, 1.5, 0.2),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwAFAAIABQAAAAIABgAEAAAABQAGAAAABwABAAQABwADAAEABgAHAAQABQADAAcABQAHAAYA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////wAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAD///////8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_b1bw6"]
+resource_name = "sword_Cube"
+_surfaces = [{
+"aabb": AABB(-0.1, 0, -0.1, 0.2, 1.5, 0.2),
+"attribute_data": PackedByteArray("/5//f//f/z//3/9//5//P/9f/z//nwAA/5//P/9fAAD/X////5//v/+f////X/+//x//f/9f/z//X/9//x//P/9f/3//n/8//5//f/9f/z//X/+//5//f/+f/7//X/9/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_4s0r0"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAA//8AAP///////wAA//8AAP///////////////wAA////vwAA//////+//////////78AAAAA////vwAAAAD//1TVAAD//wAAVNUAAP////9U1QAAAAAAAFTVAAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7///wAAAABU1f///////1TV/////wAAVNX//wAA//9U1QAAAAAAAP///////wAA//8AAP//AAD/////AAAAAP///3//v/9//7//f/+//3//v/////////////////////9U1VTVVNVU1VTVVNVU1VTVAAD/fwAA/38AAP9/AAD/f6oqqiqqKqoqqiqqKqoqqir/v/+//7//v/+//7//v/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_h0pi4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qiijj"]
+albedo_color = Color(0.920934, 0, 0.135722, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jhxrh"]
+points = PackedVector3Array(-0.1, 0, -0.1, -0.1, 0, 0.1, -0.1, 1.5, -0.1, 0.1, 0, -0.1, 0.1, 0, 0.1, -0.1, 1.5, 0.1, 0.1, 1.5, -0.1, 0.1, 1.5, 0.1)
+
+[node name="CharacterNode3D" type="Node3D"]
+
+[node name="BodyRigidBody3D" type="RigidBody3D" parent="." node_paths=PackedStringArray("weapon_rigidbody")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+mass = 60.0
+can_sleep = false
+continuous_cd = true
+linear_damp_mode = 1
+script = ExtResource("1_glpr6")
+weapon_rigidbody = NodePath("../WeaponRigidBody3D")
+
+[node name="Camera3D" type="Camera3D" parent="BodyRigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.751794, 0.659398, 0, -0.659398, 0.751794, 0, 2.14922, 1.02438)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="BodyRigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+light_energy = 2.0
+omni_range = 10.0
+omni_attenuation = 1.5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BodyRigidBody3D"]
+mesh = SubResource("SphereMesh_jhxrh")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_rjdes")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BodyRigidBody3D"]
+shape = SubResource("SphereShape3D_ti1gd")
+
+[node name="WeaponRigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.7)
+mass = 10.0
+can_sleep = false
+continuous_cd = true
+
+[node name="SwordMesh" type="MeshInstance3D" parent="WeaponRigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("ArrayMesh_b1bw6")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_qiijj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WeaponRigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_jhxrh")
