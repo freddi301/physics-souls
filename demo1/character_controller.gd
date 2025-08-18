@@ -93,45 +93,46 @@ func move_weapon(delta: float) -> void:
 	#weapon_rigidbody.rotation = weapon_input_rotation.get_euler()
 
 func _input(event: InputEvent) -> void:
-	
 	movement_input_direction = Vector3.ZERO
+	rotation_input_direction = Vector3.ZERO
 	var forward = -transform.basis.z
 	var right = transform.basis.x
-	if Input.is_action_pressed("move_forward"):
-		movement_input_direction += forward
-	if Input.is_action_pressed("move_back"):
-		movement_input_direction -= forward
-	if Input.is_action_pressed("move_right"):
-		movement_input_direction += right
-	if Input.is_action_pressed("move_left"):
-		movement_input_direction -= right
 	
-	rotation_input_direction = Vector3.ZERO
-	if Input.is_action_pressed("rotate_right"):
-		rotation_input_direction = Vector3.RIGHT
-	if Input.is_action_pressed("rotate_left"):
-		rotation_input_direction = Vector3.LEFT
-		
-	if is_on_ground() && Input.is_action_just_released("jump"):
-		jump()
+	#if event is InputEventKey && event.pressed:
+		#if event.physical_keycode == KEY_W:
+			#movement_input_direction += forward
+		#if event.physical_keycode == KEY_S:
+			#movement_input_direction -= forward
+		#if event.physical_keycode == KEY_D:
+			#movement_input_direction += right
+		#if event.physical_keycode == KEY_A:
+			#movement_input_direction -= right
+			#
+		#if event.physical_keycode == KEY_E:
+			#rotation_input_direction = Vector3.RIGHT
+		#if event.physical_keycode == KEY_Q:
+			#rotation_input_direction = Vector3.LEFT
+			#
+		#if is_on_ground() && event.physical_keycode == KEY_SPACE:
+			#jump()
 
-	var up = transform.basis.y
-	weapon_input_direction = Vector3.ZERO
-	if Input.is_action_pressed("weapon_pose_right"):
-		weapon_input_direction += right
-		weapon_input_rotation = Basis.looking_at(right, Vector3.UP).get_rotation_quaternion()
-	if Input.is_action_pressed("weapon_pose_left"):
-		weapon_input_direction -= right
-		weapon_input_rotation = Basis.looking_at(-right, Vector3.UP).get_rotation_quaternion()
-	if Input.is_action_pressed("weapon_pose_top"):
-		weapon_input_direction += up
-		weapon_input_rotation = Basis.looking_at(up, right).get_rotation_quaternion()
-	if Input.is_action_pressed("weapon_pose_bottom"):
-		weapon_input_direction -= up
-		weapon_input_rotation = Basis.looking_at(-up, Vector3.UP).get_rotation_quaternion()
-	if weapon_input_direction.length() == 0:
-		weapon_input_direction += forward
-		weapon_input_rotation = Basis.looking_at(forward, Vector3.UP).get_rotation_quaternion()
+		#var up = transform.basis.y
+		#weapon_input_direction = Vector3.ZERO
+		#if event.physical_keycode == KEY_L:
+			#weapon_input_direction += right
+			#weapon_input_rotation = Basis.looking_at(right, Vector3.UP).get_rotation_quaternion()
+		#elif event.physical_keycode == KEY_J:
+			#weapon_input_direction -= right
+			#weapon_input_rotation = Basis.looking_at(-right, Vector3.UP).get_rotation_quaternion()
+		#elif event.physical_keycode == KEY_I:
+			#weapon_input_direction += up
+			#weapon_input_rotation = Basis.looking_at(up, right).get_rotation_quaternion()
+		#elif event.physical_keycode == KEY_K:
+			#weapon_input_direction -= up
+			#weapon_input_rotation = Basis.looking_at(-up, Vector3.UP).get_rotation_quaternion()
+		#if weapon_input_direction.length() == 0:
+			#weapon_input_direction += forward
+			#weapon_input_rotation = Basis.looking_at(forward, Vector3.UP).get_rotation_quaternion()
 
 func clamp_length(vector: Vector3, length: float) -> Vector3:
 	if vector.length() <= length:

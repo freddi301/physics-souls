@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=3 uid="uid://3btfjpntxeut"]
 
-[ext_resource type="PackedScene" uid="uid://cebk0m7tfii6w" path="res://character.tscn" id="1_b1bw6"]
+[ext_resource type="PackedScene" uid="uid://cebk0m7tfii6w" path="res://demo1/character.tscn" id="1_b1bw6"]
 
 [sub_resource type="Environment" id="Environment_b1bw6"]
 background_mode = 1
@@ -48,9 +48,10 @@ surface_material_override/0 = SubResource("StandardMaterial3D_b1bw6")
 shape = SubResource("WorldBoundaryShape3D_qiijj")
 
 [node name="Player1" parent="." instance=ExtResource("1_b1bw6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.1494)
 
 [node name="Player2" parent="." instance=ExtResource("1_b1bw6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2857, 0, -1.47664)
+transform = Transform3D(-0.995431, 0, -0.095481, 0, 1, 0, 0.095481, 0, -0.995431, -0.182854, 0, -0.0765309)
 
 [node name="ObjectsNode3D" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.63209)

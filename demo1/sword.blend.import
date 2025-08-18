@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d2cp6h6t1m044"
-path="res://.godot/imported/sword.blend-351260e6e1e0d523c24350775654a099.scn"
+path="res://.godot/imported/sword.blend-bffa2d5ca28721afff9185fb382f007c.scn"
 
 [deps]
 
-source_file="res://sword.blend"
-dest_files=["res://.godot/imported/sword.blend-351260e6e1e0d523c24350775654a099.scn"]
+source_file="res://demo1/sword.blend"
+dest_files=["res://.godot/imported/sword.blend-bffa2d5ca28721afff9185fb382f007c.scn"]
 
 [params]
 
