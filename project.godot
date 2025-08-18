@@ -11,9 +11,8 @@ config_version=5
 [application]
 
 config/name="Physics Souls"
-run/main_scene="uid://3btfjpntxeut"
+run/main_scene="uid://b6cuo13fqcr4e"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/icon="res://demo1/icon.svg"
 
 [rendering]
 
