@@ -2,29 +2,29 @@
 
 [ext_resource type="Script" uid="uid://bq6268gcvvbmm" path="res://demo2/player.gd" id="1_tgr2d"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aiasj"]
-albedo_color = Color(0.999864, 0.11869, 0.234152, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgr2d"]
+albedo_color = Color(0.884344, 0.24462, 0.116638, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_tgr2d"]
-material = SubResource("StandardMaterial3D_aiasj")
+[sub_resource type="BoxMesh" id="BoxMesh_mon8r"]
+material = SubResource("StandardMaterial3D_tgr2d")
+size = Vector3(0.8, 1, 0.4)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mon8r"]
-points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tgr2d"]
+points = PackedVector3Array(-0.4, -0.5, -0.2, -0.4, -0.5, 0.2, -0.4, 0.5, -0.2, 0.4, -0.5, -0.2, 0.4, -0.5, 0.2, -0.4, 0.5, 0.2, 0.4, 0.5, -0.2, 0.4, 0.5, 0.2)
 
 [node name="Player" type="Node3D" node_paths=PackedStringArray("body_rigidbody")]
 script = ExtResource("1_tgr2d")
 body_rigidbody = NodePath("BodyRigidBody3D")
 
 [node name="BodyRigidBody3D" type="RigidBody3D" parent="."]
-mass = 75.0
-gravity_scale = 0.0
+mass = 94.0
 lock_rotation = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="BodyRigidBody3D"]
-mesh = SubResource("BoxMesh_tgr2d")
+mesh = SubResource("BoxMesh_mon8r")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BodyRigidBody3D"]
-shape = SubResource("ConvexPolygonShape3D_mon8r")
+shape = SubResource("ConvexPolygonShape3D_tgr2d")
 
 [node name="Camera3D" type="Camera3D" parent="BodyRigidBody3D"]
-transform = Transform3D(1, 0, 0, 0, 0.67649, 0.736452, 0, -0.736452, 0.67649, 0, 2.68732, 1.31618)
+transform = Transform3D(1, 0, 0, 0, 0.88361, 0.468223, 0, -0.468223, 0.88361, 0, 1.76915, 1.76926)
