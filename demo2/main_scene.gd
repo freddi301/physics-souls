@@ -82,12 +82,12 @@ func _on_player_disconnected(id):
 		%Players.get_node("Player_" + str(id)).free()
 
 func _process(delta: float) -> void:
-	var player_left = %Players.get_node("Player_100") as MyPlayer
+	var player_left = %Players.get_node_or_null("Player_100") as MyPlayer
 	if player_left != null:
 		%Camera3DLeft.target_camera = player_left.get_camera()
-	var player_right = %Players.get_node("Player_200") as MyPlayer
+	var player_right = %Players.get_node_or_null("Player_200") as MyPlayer
 	if player_right != null:
 		%Camera3DRight.target_camera = player_right.get_camera()
-	var me = %Players.get_node("Player_" + str(multiplayer.get_unique_id())) as MyPlayer
+	var me = %Players.get_node_or_null("Player_" + str(multiplayer.get_unique_id())) as MyPlayer
 	if me != null:
 		%Camera3DFull.target_camera = me.get_camera()

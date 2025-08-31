@@ -6,6 +6,10 @@ extends Node3D
 @onready var camera_pivot_offset = camera_pivot.position;
 var camera_sensitivity = 2.0
 
+# TODO fix newton second and third law for vertical and horizontal mevement
+# apply inverse force to the point of contact with ground
+# this will fix things like stanign on a sword
+
 # Husain Bolt
 var peak_movement_speed = 12.4
 var peak_movement_acceleration = 9.5
