@@ -20,6 +20,9 @@ var leg_length = 1.0
 
 var player_input_camera = Vector3.ZERO
 
+func get_camera() -> Camera3D:
+	return %Camera3D
+
 func _ready() -> void:
 	if name == "Player_" + str(multiplayer.get_unique_id()):
 		%Camera3D.current = true

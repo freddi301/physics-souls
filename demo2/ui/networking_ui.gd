@@ -24,3 +24,6 @@ func _on_host_button_pressed() -> void:
 	
 func _on_join_button_pressed() -> void:
 	main_scene.start_client()
+
+func _on_split_button_pressed() -> void:
+	main_scene.split_screen()

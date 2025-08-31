@@ -1,13 +1,77 @@
-[gd_scene load_steps=5 format=3 uid="uid://b6cuo13fqcr4e"]
+[gd_scene load_steps=6 format=3 uid="uid://b6cuo13fqcr4e"]
 
 [ext_resource type="Script" uid="uid://dli41nyq27sk7" path="res://demo2/main_scene.gd" id="1_1lsxy"]
 [ext_resource type="PackedScene" uid="uid://benkhd6sltvlf" path="res://demo2/ui/networking_ui.tscn" id="1_6ya1w"]
 [ext_resource type="PackedScene" uid="uid://npprkys2qy6l" path="res://demo2/maps/PlaygroundMap.tscn" id="2_1lsxy"]
 [ext_resource type="PackedScene" uid="uid://bdjfatji1rirt" path="res://demo2/player/Player.tscn" id="2_mva51"]
+[ext_resource type="Script" uid="uid://cejcvajtshuia" path="res://demo2/viewport_camera_3d.gd" id="3_growm"]
 
 [node name="MainScene" type="Node3D"]
 script = ExtResource("1_1lsxy")
 player_scene = ExtResource("2_mva51")
+
+[node name="SplitScreen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewportContainerLeft" type="SubViewportContainer" parent="SplitScreen"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+stretch = true
+
+[node name="SubViewportLeft" type="SubViewport" parent="SplitScreen/SubViewportContainerLeft"]
+handle_input_locally = false
+size = Vector2i(576, 648)
+render_target_update_mode = 4
+
+[node name="Camera3DLeft" type="Camera3D" parent="SplitScreen/SubViewportContainerLeft/SubViewportLeft"]
+unique_name_in_owner = true
+script = ExtResource("3_growm")
+
+[node name="SubViewportContainerRight" type="SubViewportContainer" parent="SplitScreen"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+stretch = true
+
+[node name="SubViewportRight" type="SubViewport" parent="SplitScreen/SubViewportContainerRight"]
+handle_input_locally = false
+size = Vector2i(576, 648)
+render_target_update_mode = 4
+
+[node name="Camera3DRight" type="Camera3D" parent="SplitScreen/SubViewportContainerRight/SubViewportRight"]
+unique_name_in_owner = true
+script = ExtResource("3_growm")
+
+[node name="SubViewportContainerFull" type="SubViewportContainer" parent="SplitScreen"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewportFull" type="SubViewport" parent="SplitScreen/SubViewportContainerFull"]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Camera3DFull" type="Camera3D" parent="SplitScreen/SubViewportContainerFull/SubViewportFull"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.945382, 0.325964, 0, -0.325964, 0.945382, 0, 3.0302, 2.7403)
+script = ExtResource("3_growm")
 
 [node name="NetworkingUi" parent="." node_paths=PackedStringArray("main_scene") instance=ExtResource("1_6ya1w")]
 main_scene = NodePath("..")

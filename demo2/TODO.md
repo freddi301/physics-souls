@@ -1,2 +1,3 @@
 dev roadmap
-split screen
+move weapon
+apply damage

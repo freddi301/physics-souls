@@ -1,5 +1,7 @@
 extends Node3D
 
+const MyPlayer = preload("res://demo2/player/player.gd")
+
 @export var player_scene: PackedScene
 
 var DEBUG_INSTANCE_NAME = OS.get_cmdline_args()[1]
@@ -16,7 +18,12 @@ func start_server() -> void:
 	var error = peer.create_server(PORT, MAX_CLIENTS)
 	if !error:
 		multiplayer.multiplayer_peer = peer
+	else:
+		return
 	_on_player_connected(1)
+	%SubViewportContainerLeft.hide()
+	%SubViewportContainerRight.hide()
+	%SubViewportContainerFull.show()
 	#print("instance ", DEBUG_INSTANCE_NAME, " hosting")
 	#print("instance ", DEBUG_INSTANCE_NAME, " unique id ", multiplayer.get_unique_id())
 
@@ -26,9 +33,22 @@ func start_client() -> void:
 	var error = peer.create_client(IP_ADDRESS, PORT)
 	if !error:
 		multiplayer.multiplayer_peer = peer
+	else:
+		return
+	%SubViewportContainerLeft.hide()
+	%SubViewportContainerRight.hide()
+	%SubViewportContainerFull.show()
 	#print("instance ", DEBUG_INSTANCE_NAME, " joining")
 	#print("instance ", DEBUG_INSTANCE_NAME, " unique id ", multiplayer.get_unique_id())
-	
+
+func split_screen() -> void:
+	stop()
+	%SubViewportContainerLeft.show()
+	%SubViewportContainerRight.show()
+	%SubViewportContainerFull.hide()
+	_on_player_connected(100)
+	_on_player_connected(200)
+
 func stop() -> void:
 	if multiplayer.is_server():
 		for player_instance in $Players.get_children():
@@ -37,7 +57,6 @@ func stop() -> void:
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	#print("instance ", DEBUG_INSTANCE_NAME, " leaving")
 	#print("instance ", DEBUG_INSTANCE_NAME, " unique id ", multiplayer.get_unique_id())
-
 
 func _ready():
 	#print("instance ", DEBUG_INSTANCE_NAME, " ready")
@@ -50,13 +69,24 @@ func _on_player_connected(id):
 	#print("instance ", DEBUG_INSTANCE_NAME, " connected ", id)
 	#print("instance ", DEBUG_INSTANCE_NAME, " unique id ", multiplayer.get_unique_id())
 	if multiplayer.is_server():
-		var player_instance = player_scene.instantiate()
+		var player_instance = player_scene.instantiate() as MyPlayer
 		player_instance.get_node("Commands").set_multiplayer_authority(id)
 		player_instance.name = "Player_" + str(id)
 		%Players.add_child(player_instance)
-	
+		
 func _on_player_disconnected(id):
 	#print("instance ", DEBUG_INSTANCE_NAME, " disconnected ", id)
 	#print("instance ", DEBUG_INSTANCE_NAME, " unique id ", multiplayer.get_unique_id())
 	if multiplayer.is_server():
-		$Players.get_node("Player_" + str(id)).free()
+		%Players.get_node("Player_" + str(id)).free()
+
+func _process(delta: float) -> void:
+	var player_left = %Players.get_node("Player_100") as MyPlayer
+	if player_left != null:
+		%Camera3DLeft.target_camera = player_left.get_camera()
+	var player_right = %Players.get_node("Player_200") as MyPlayer
+	if player_right != null:
+		%Camera3DRight.target_camera = player_right.get_camera()
+	var me = %Players.get_node("Player_" + str(multiplayer.get_unique_id())) as MyPlayer
+	if me != null:
+		%Camera3DFull.target_camera = me.get_camera()
