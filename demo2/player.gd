@@ -47,7 +47,11 @@ func _input(event: InputEvent) -> void:
 			key_vector.x -= 1
 		if Input.is_key_pressed(KEY_D):
 			key_vector.x += 1
-		var magnitude = 1.0 if Input.is_key_pressed(KEY_SHIFT) else 0.5
+		var magnitude = 0.5
+		if Input.is_key_pressed(KEY_SHIFT):
+			magnitude = 1.0
+		if Input.is_key_pressed(KEY_CTRL):
+			magnitude = 0.2
 		main_player_input.movement = key_vector.normalized() * magnitude
 		
 		var key_camera_vector = Vector3.ZERO

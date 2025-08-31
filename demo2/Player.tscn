@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://bdjfatji1rirt"]
+[gd_scene load_steps=6 format=3 uid="uid://bdjfatji1rirt"]
 
 [ext_resource type="Script" uid="uid://bq6268gcvvbmm" path="res://demo2/player.gd" id="1_tgr2d"]
 
@@ -11,6 +11,20 @@ size = Vector3(0.8, 1, 0.4)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tgr2d"]
 points = PackedVector3Array(-0.4, -0.5, -0.2, -0.4, -0.5, 0.2, -0.4, 0.5, -0.2, 0.4, -0.5, -0.2, 0.4, -0.5, 0.2, -0.4, 0.5, 0.2, 0.4, 0.5, -0.2, 0.4, 0.5, 0.2)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_tgr2d"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:linear_velocity")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:angular_velocity")
+properties/3/spawn = true
+properties/3/replication_mode = 1
 
 [node name="Player" type="Node3D" node_paths=PackedStringArray("body_rigidbody", "camera_pivot")]
 script = ExtResource("1_tgr2d")
@@ -34,3 +48,6 @@ transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 0.5, 0)
 spring_length = 3.0
 
 [node name="Camera3D" type="Camera3D" parent="BodyRigidBody3D/CameraPivotNode3D/SpringArm3D"]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="BodyRigidBody3D"]
+replication_config = SubResource("SceneReplicationConfig_tgr2d")

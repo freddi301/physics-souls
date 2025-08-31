@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://benkhd6sltvlf"]
 
-[ext_resource type="Script" uid="uid://cmdn8pdiw5y0x" path="res://demo2/networking_ui.gd" id="1_djtfc"]
+[ext_resource type="Script" uid="uid://cmdn8pdiw5y0x" path="res://demo2/ui/networking_ui.gd" id="1_djtfc"]
 
 [node name="NetworkingUi" type="Control"]
 layout_mode = 3
@@ -33,14 +33,5 @@ offset_right = 39.0
 offset_bottom = 102.0
 text = "join"
 
-[node name="QuitButton" type="Button" parent="."]
-layout_mode = 0
-offset_left = 3.0
-offset_top = 107.0
-offset_right = 40.0
-offset_bottom = 138.0
-text = "Exit"
-
 [connection signal="pressed" from="HostButton" to="." method="_on_host_button_pressed"]
 [connection signal="pressed" from="JoinButton" to="." method="_on_join_button_pressed"]
-[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

@@ -1,9 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://b6cuo13fqcr4e"]
+[gd_scene load_steps=8 format=3 uid="uid://npprkys2qy6l"]
 
-[ext_resource type="PackedScene" uid="uid://benkhd6sltvlf" path="res://demo2/networking_ui.tscn" id="1_hgd2q"]
-[ext_resource type="PackedScene" uid="uid://bdjfatji1rirt" path="res://demo2/Player.tscn" id="1_mfidr"]
-[ext_resource type="PackedScene" uid="uid://bjj437130dm10" path="res://demo2/toys/ball.tscn" id="3_ocyws"]
-[ext_resource type="PackedScene" uid="uid://tlkmocpcwwit" path="res://demo2/toys/ramp.tscn" id="4_y56ir"]
+[ext_resource type="PackedScene" uid="uid://bjj437130dm10" path="res://demo2/toys/ball.tscn" id="2_0elmy"]
+[ext_resource type="PackedScene" uid="uid://tlkmocpcwwit" path="res://demo2/toys/ramp.tscn" id="3_rs5a5"]
 
 [sub_resource type="Environment" id="Environment_mfidr"]
 
@@ -19,7 +17,7 @@ size = Vector3(30, 1, 200)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hgd2q"]
 points = PackedVector3Array(15, 0.5, 100, 15, -0.5, 100, 15, 0.5, -100, -15, 0.5, 100, -15, -0.5, 100, 15, -0.5, -100, -15, 0.5, -100, -15, -0.5, -100)
 
-[node name="FlatBlockMap" type="Node3D"]
+[node name="PlaygroundMap" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_mfidr")
@@ -28,11 +26,6 @@ camera_attributes = SubResource("CameraAttributesPhysical_hgd2q")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.524531, 0.267171, -0.808386, -0.145426, 0.963649, 0.224124, 0.83888, 0, 0.544317, 0, 0, 0)
 shadow_enabled = true
-
-[node name="NetworkingUi" parent="." instance=ExtResource("1_hgd2q")]
-
-[node name="Player" parent="." instance=ExtResource("1_mfidr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 
 [node name="Terrain" type="Node3D" parent="."]
 
@@ -46,8 +39,8 @@ mesh = SubResource("BoxMesh_mfidr")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("ConvexPolygonShape3D_hgd2q")
 
-[node name="Ball" parent="." instance=ExtResource("3_ocyws")]
+[node name="Ball" parent="." instance=ExtResource("2_0elmy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.601)
 
-[node name="Ramp" parent="." instance=ExtResource("4_y56ir")]
+[node name="Ramp" parent="." instance=ExtResource("3_rs5a5")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3, 1, -2)
