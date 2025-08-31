@@ -3,6 +3,8 @@ extends Node3D
 @export var player_scene: PackedScene
 
 var DEBUG_INSTANCE_NAME = OS.get_cmdline_args()[1]
+var DEBUG_INSTANCE_POSITION_X = OS.get_cmdline_args()[2]
+var DEBUG_INSTANCE_POSITION_Y = OS.get_cmdline_args()[3]
 
 var IP_ADDRESS = "127.0.0.1"
 var PORT = 8084
@@ -40,6 +42,8 @@ func stop() -> void:
 
 func _ready():
 	print("instance ", DEBUG_INSTANCE_NAME, " ready")
+	get_window().position.x = DEBUG_INSTANCE_POSITION_X.to_int()
+	get_window().position.y = DEBUG_INSTANCE_POSITION_Y.to_int()
 	multiplayer.peer_connected.connect(_on_player_connected)
 	multiplayer.peer_disconnected.connect(_on_player_disconnected)
 
