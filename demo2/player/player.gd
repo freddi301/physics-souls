@@ -19,7 +19,7 @@ var peak_jump_power = 4700
 
 # TODO better
 var peak_angular_speed = 10
-var peak_angular_acceleration = 20
+var peak_angular_acceleration = 50
 
 var leg_length = 1.0
 
