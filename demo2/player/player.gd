@@ -18,53 +18,18 @@ var peak_jump_power = 4700
 
 var leg_length = 1.0
 
-class PlayerInput:
-	var movement = Vector3.ZERO
-	var camera = Vector3.ZERO
+var player_input_camera = Vector3.ZERO
 
-var main_player_input : PlayerInput = PlayerInput.new()
-
-func _input(event: InputEvent) -> void:
-	
-	for device_id in Input.get_connected_joypads():
-		
-		var x = Input.get_joy_axis(device_id, JOY_AXIS_LEFT_X)
-		var z = Input.get_joy_axis(device_id, JOY_AXIS_LEFT_Y)
-		main_player_input.movement = Vector3(x, 0, z)
-		
-		var camera_y = Input.get_joy_axis(device_id, JOY_AXIS_RIGHT_X)
-		var camera_x = Input.get_joy_axis(device_id, JOY_AXIS_RIGHT_Y)
-		main_player_input.camera = Vector3(-camera_x, -camera_y, 0)
-		break
-		
-	if event is InputEventKey:
-		var key_vector = Vector3.ZERO
-		if Input.is_key_pressed(KEY_W):
-			key_vector.z -= 1
-		if Input.is_key_pressed(KEY_S):
-			key_vector.z += 1
-		if Input.is_key_pressed(KEY_A):
-			key_vector.x -= 1
-		if Input.is_key_pressed(KEY_D):
-			key_vector.x += 1
-		var magnitude = 0.5
-		if Input.is_key_pressed(KEY_SHIFT):
-			magnitude = 1.0
-		if Input.is_key_pressed(KEY_CTRL):
-			magnitude = 0.2
-		main_player_input.movement = key_vector.normalized() * magnitude
-		
-		var key_camera_vector = Vector3.ZERO
-		if Input.is_key_pressed(KEY_Q):
-			key_camera_vector.y += 1
-		if Input.is_key_pressed(KEY_E):
-			key_camera_vector.y -= 1
-		main_player_input.camera = key_camera_vector
+func _ready() -> void:
+	if name == "Player_" + str(multiplayer.get_unique_id()):
+		%Camera3D.current = true
+		%Commands.set_multiplayer_authority(multiplayer.get_unique_id())
+	%IdLabel.text = name
 		
 func _process(delta: float) -> void:
 	
-	camera_pivot.rotation.y += main_player_input.camera.y * camera_sensitivity * delta
-	camera_pivot.rotation.x += main_player_input.camera.x * camera_sensitivity * delta
+	camera_pivot.rotation.y += player_input_camera.y * camera_sensitivity * delta
+	camera_pivot.rotation.x += player_input_camera.x * camera_sensitivity * delta
 
 func _physics_process(delta: float) -> void:
 	
@@ -73,10 +38,7 @@ func _physics_process(delta: float) -> void:
 	var ground_distance = get_ground_distance_sphere(body_rigidbody, leg_length)
 	var is_on_ground = ground_distance <= leg_length
 	
-	var yaw = camera_pivot.global_transform.basis.get_euler().y
-	var yaw_basis = Basis(Vector3.UP, yaw)
-	
-	var movement_direction_world = yaw_basis * main_player_input.movement
+	var movement_direction_world = %Commands.movement
 
 	if is_on_ground:
 		
@@ -168,7 +130,6 @@ static func get_move_rigidbody_to_direction_impulse(
 	max_power: float,
 	delta_time: float
 ) -> Vector3:
-	var direction = target_velocity.normalized()
 	var current_velocity = rigidbody.linear_velocity
 	var delta_velocity = target_velocity - current_velocity
 	var max_delta_velocity = max_acceleration * delta_time
