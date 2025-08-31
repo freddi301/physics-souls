@@ -3,6 +3,7 @@ extends Node3D
 @export var body_rigidbody: RigidBody3D
 @export var camera_pivot: Node3D
 
+@onready var camera_pivot_offset = camera_pivot.position;
 var camera_sensitivity = 2.0
 
 # Husain Bolt
@@ -15,6 +16,10 @@ var average_movement_power = 815
 var peak_jump_speed = 5
 var peak_jump_acceleration = 20
 var peak_jump_power = 4700
+
+# TODO better
+var peak_angular_speed = 10
+var peak_angular_acceleration = 20
 
 var leg_length = 1.0
 
@@ -37,6 +42,8 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	
 	#print(body_rigidbody.linear_velocity.length())
+	
+	camera_pivot.global_position = body_rigidbody.global_position + camera_pivot_offset
 	
 	var ground_distance = get_ground_distance_sphere(body_rigidbody, leg_length)
 	var is_on_ground = ground_distance <= leg_length
@@ -66,6 +73,20 @@ func _physics_process(delta: float) -> void:
 			delta
 		)
 		body_rigidbody.apply_central_impulse(horizontal_impulse)
+
+		# TODO this is too naive but works
+		var target_rotation_quaternion = %Commands.rotation
+		var current_rotation_quaternion = body_rigidbody.global_transform.basis.get_rotation_quaternion()
+		if target_rotation_quaternion.dot(current_rotation_quaternion) < 0.0:
+			target_rotation_quaternion = -target_rotation_quaternion
+		var delta_rotation_quaternion = target_rotation_quaternion * current_rotation_quaternion.inverse()
+		var angular_distance = delta_rotation_quaternion.get_angle()
+		var rotation_axis = delta_rotation_quaternion.get_axis().normalized()
+		var current_angular_velocity = body_rigidbody.angular_velocity
+		var target_angular_velocity = rotation_axis * min(peak_angular_speed, peak_angular_speed * angular_distance)
+		var current_inertia = body_rigidbody.get_inverse_inertia_tensor().inverse()
+		var delta_angular_velocity = (target_angular_velocity - current_angular_velocity).normalized() * peak_angular_acceleration * current_inertia
+		body_rigidbody.apply_torque(delta_angular_velocity)
 
 static func get_ground_distance_ray(rigidbody: RigidBody3D, length: float) -> float:
 	var space_state = rigidbody.get_world_3d().direct_space_state
