@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://bdjfatji1rirt"]
 
-[ext_resource type="Script" uid="uid://bq6268gcvvbmm" path="res://demo2/player.gd" id="1_tgr2d"]
+[ext_resource type="Script" uid="uid://bq6268gcvvbmm" path="res://demo2/player/player.gd" id="1_tgr2d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgr2d"]
 albedo_color = Color(0.884344, 0.24462, 0.116638, 1)

@@ -1,5 +1,7 @@
 extends Node3D
 
+@export var player_scene: PackedScene
+
 var DEBUG_INSTANCE_NAME = OS.get_cmdline_args()[1]
 
 var IP_ADDRESS = "127.0.0.1"
@@ -41,7 +43,6 @@ func _ready():
 	multiplayer.peer_connected.connect(_on_player_connected)
 	multiplayer.peer_disconnected.connect(_on_player_disconnected)
 
-var player_scene = preload("res://demo2/Player.tscn")
 var player_map = {}
 
 func _on_player_connected(id):
