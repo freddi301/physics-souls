@@ -14,6 +14,10 @@ config/name="Physics Souls"
 run/main_scene="uid://b6cuo13fqcr4e"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
+[autoload]
+
+MyMultiplayerNetworking="*res://demo2/networking.gd"
+
 [physics]
 
 common/physics_interpolation=true
