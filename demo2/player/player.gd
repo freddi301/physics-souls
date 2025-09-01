@@ -97,7 +97,8 @@ func _physics_process(delta: float) -> void:
 	var sword_joint = DistanceJoint3D.new()
 	sword_joint.rigidbody_a = body_rigidbody
 	sword_joint.rigidbody_b = sword_rigidbody
-	sword_joint.target_distance = 2
+	sword_joint.min_distance = 1
+	sword_joint.max_distance = 2
 	sword_joint.act()
 
 static func get_ground_distance_ray(rigidbody: RigidBody3D, length: float) -> float:
