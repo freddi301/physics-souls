@@ -1,8 +1,7 @@
 extends Node3D
 
-const MyPlayer = preload("res://demo2/player/player.gd")
-
-@export var player_scene: PackedScene
+const PlayerClass = preload("res://demo2/player/player.gd")
+var PlayerScene = preload("res://demo2/player/Player.tscn")
 
 var DEBUG_INSTANCE_NAME = OS.get_cmdline_args()[1]
 var DEBUG_INSTANCE_POSITION_X = OS.get_cmdline_args()[2]
@@ -70,10 +69,10 @@ func _on_player_connected(id):
 	#print("instance ", DEBUG_INSTANCE_NAME, " connected ", id)
 	#print("instance ", DEBUG_INSTANCE_NAME, " unique id ", multiplayer.get_unique_id())
 	if multiplayer.is_server():
-		var player_instance = player_scene.instantiate() as MyPlayer
+		var player_instance = PlayerScene.instantiate() as PlayerClass
 		player_instance.get_node("Commands").set_multiplayer_authority(id)
 		player_instance.name = "Player_" + str(id)
-		player_instance.global_position = Vector3(0,4,0)
+		player_instance.global_position = Vector3(0, 10, 0)
 		%Players.add_child(player_instance)
 		
 func _on_player_disconnected(id):
@@ -83,12 +82,12 @@ func _on_player_disconnected(id):
 		%Players.get_node("Player_" + str(id)).free()
 
 func _process(delta: float) -> void:
-	var player_left = %Players.get_node_or_null("Player_100") as MyPlayer
+	var player_left = %Players.get_node_or_null("Player_100") as PlayerClass
 	if player_left != null:
 		%Camera3DLeft.target_camera = player_left.get_camera()
-	var player_right = %Players.get_node_or_null("Player_200") as MyPlayer
+	var player_right = %Players.get_node_or_null("Player_200") as PlayerClass
 	if player_right != null:
 		%Camera3DRight.target_camera = player_right.get_camera()
-	var me = %Players.get_node_or_null("Player_" + str(multiplayer.get_unique_id())) as MyPlayer
+	var me = %Players.get_node_or_null("Player_" + str(multiplayer.get_unique_id())) as PlayerClass
 	if me != null:
 		%Camera3DFull.target_camera = me.get_camera()

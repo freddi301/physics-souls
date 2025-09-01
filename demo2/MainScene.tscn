@@ -1,14 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://b6cuo13fqcr4e"]
+[gd_scene load_steps=5 format=3 uid="uid://b6cuo13fqcr4e"]
 
 [ext_resource type="Script" uid="uid://dli41nyq27sk7" path="res://demo2/main_scene.gd" id="1_1lsxy"]
 [ext_resource type="PackedScene" uid="uid://benkhd6sltvlf" path="res://demo2/ui/networking_ui.tscn" id="1_6ya1w"]
 [ext_resource type="PackedScene" uid="uid://npprkys2qy6l" path="res://demo2/maps/PlaygroundMap.tscn" id="2_1lsxy"]
-[ext_resource type="PackedScene" uid="uid://bdjfatji1rirt" path="res://demo2/player/Player.tscn" id="2_mva51"]
-[ext_resource type="Script" uid="uid://cejcvajtshuia" path="res://demo2/viewport_camera_3d.gd" id="3_growm"]
+[ext_resource type="Script" uid="uid://cejcvajtshuia" path="res://demo2/camera/copy_camera_3d.gd" id="3_growm"]
 
 [node name="MainScene" type="Node3D"]
 script = ExtResource("1_1lsxy")
-player_scene = ExtResource("2_mva51")
 
 [node name="SplitScreen" type="Control" parent="."]
 layout_mode = 3
