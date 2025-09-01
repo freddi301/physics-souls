@@ -151,13 +151,6 @@ static func get_stand_up_impulse(
 	var delta_velocity = -rigidbody.get_gravity().normalized() * delta_speed
 	var impulse = delta_velocity * rigidbody.mass
 	var impulse_direction = impulse.normalized()
-	var max_impulse_magnitude = get_impulse_for_energy(
-		-rigidbody.get_gravity().normalized() * current_speed,
-		rigidbody.mass,
-		impulse_direction * max_power * delta_time
-	).length()
-	#if impulse.length() > max_impulse_magnitude:
-		#impulse = impulse_direction * max_impulse_magnitude
 	return impulse
 
 static func get_move_rigidbody_to_direction_impulse(
@@ -174,13 +167,6 @@ static func get_move_rigidbody_to_direction_impulse(
 		delta_velocity = delta_velocity.normalized() * max_delta_velocity
 	var impulse = delta_velocity * rigidbody.mass
 	var impulse_direction = impulse.normalized()
-	var max_impulse_magnitude = get_impulse_for_energy(
-		rigidbody.linear_velocity,
-		rigidbody.mass,
-		impulse_direction * max_power * delta_time
-	).length()
-	#if impulse.length() > max_impulse_magnitude:
-		#impulse = impulse_direction * max_impulse_magnitude
 	return impulse
 
 static func get_move_rigidbody_to_position_impulse(
@@ -208,29 +194,4 @@ static func get_move_rigidbody_to_position_impulse(
 		delta_velocity = delta_velocity.normalized() * max_delta_velocity
 	var impulse = delta_velocity * mass
 	var impulse_direction = impulse.normalized()
-	var max_impulse_magnitude = get_impulse_for_energy(
-		linear_velocity,
-		mass,
-		impulse_direction * max_power * delta_time
-	).length()
-	#if impulse.length() > max_impulse_magnitude:
-		#impulse = impulse_direction * max_impulse_magnitude
-	return impulse
-
-static func get_impulse_for_energy(
-	linear_velocity: Vector3,
-	mass: float,
-	energy_vector: Vector3
-) -> Vector3:	
-	var direction = energy_vector.normalized()
-	var desired_delta_ke = energy_vector.length()
-	var velocity_along := linear_velocity.dot(direction)
-	# Solve for the new velocity magnitude along direction to get the desired ΔKE
-	# KE = 0.5 * m * v^2  →  v_new = sqrt(max(v^2 + 2*ΔKE/m, 0))
-	var target_velocity = sqrt(velocity_along * velocity_along + 2.0 * desired_delta_ke / mass)
-	# Pick the sign that moves along the desired direction
-	if velocity_along < 0.0 and target_velocity > 0.0:
-		target_velocity = -target_velocity
-	var delta_velocity = target_velocity - velocity_along
-	var impulse = delta_velocity * mass * direction
 	return impulse
