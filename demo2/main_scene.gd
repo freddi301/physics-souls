@@ -73,6 +73,7 @@ func _on_player_connected(id):
 		var player_instance = player_scene.instantiate() as MyPlayer
 		player_instance.get_node("Commands").set_multiplayer_authority(id)
 		player_instance.name = "Player_" + str(id)
+		player_instance.global_position = Vector3(0,4,0)
 		%Players.add_child(player_instance)
 		
 func _on_player_disconnected(id):

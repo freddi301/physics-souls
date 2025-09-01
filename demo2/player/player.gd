@@ -1,8 +1,10 @@
 extends Node3D
 
-@export var body_rigidbody: RigidBody3D
-@export var camera_pivot: Node3D
+const DistanceJoint3D = preload("res://demo2/physics/DistanceJoint3D.gd")
 
+@onready var body_rigidbody = %BodyRigidBody3D
+@onready var sword_rigidbody = %SwordRigidBody3D
+@onready var camera_pivot = %CameraPivotNode3D
 @onready var camera_pivot_offset = camera_pivot.position;
 var camera_sensitivity = 2.0
 
@@ -92,6 +94,12 @@ func _physics_process(delta: float) -> void:
 		var delta_angular_velocity = (target_angular_velocity - current_angular_velocity).normalized() * peak_angular_acceleration * current_inertia
 		body_rigidbody.apply_torque(delta_angular_velocity)
 
+	var sword_joint = DistanceJoint3D.new()
+	sword_joint.rigidbody_a = body_rigidbody
+	sword_joint.rigidbody_b = sword_rigidbody
+	sword_joint.target_distance = 2
+	sword_joint.act()
+
 static func get_ground_distance_ray(rigidbody: RigidBody3D, length: float) -> float:
 	var space_state = rigidbody.get_world_3d().direct_space_state
 	var from = rigidbody.global_position
@@ -147,8 +155,8 @@ static func get_stand_up_impulse(
 		rigidbody.mass,
 		impulse_direction * max_power * delta_time
 	).length()
-	if impulse.length() > max_impulse_magnitude:
-		impulse = impulse_direction * max_impulse_magnitude
+	#if impulse.length() > max_impulse_magnitude:
+		#impulse = impulse_direction * max_impulse_magnitude
 	return impulse
 
 static func get_move_rigidbody_to_direction_impulse(
@@ -170,8 +178,8 @@ static func get_move_rigidbody_to_direction_impulse(
 		rigidbody.mass,
 		impulse_direction * max_power * delta_time
 	).length()
-	if impulse.length() > max_impulse_magnitude:
-		impulse = impulse_direction * max_impulse_magnitude
+	#if impulse.length() > max_impulse_magnitude:
+		#impulse = impulse_direction * max_impulse_magnitude
 	return impulse
 
 static func get_move_rigidbody_to_position_impulse(
@@ -204,8 +212,8 @@ static func get_move_rigidbody_to_position_impulse(
 		mass,
 		impulse_direction * max_power * delta_time
 	).length()
-	if impulse.length() > max_impulse_magnitude:
-		impulse = impulse_direction * max_impulse_magnitude
+	#if impulse.length() > max_impulse_magnitude:
+		#impulse = impulse_direction * max_impulse_magnitude
 	return impulse
 
 static func get_impulse_for_energy(
