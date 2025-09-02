@@ -1,7 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://bdjfatji1rirt"]
+[gd_scene load_steps=15 format=3 uid="uid://bdjfatji1rirt"]
 
 [ext_resource type="Script" uid="uid://bq6268gcvvbmm" path="res://demo2/player/player.gd" id="1_tgr2d"]
 [ext_resource type="Script" uid="uid://bkp3axh6yi7p" path="res://demo2/player/commands.gd" id="2_64m6b"]
+[ext_resource type="Script" uid="uid://cwso6ndpltkjg" path="res://demo2/player/inputs.gd" id="3_1iva8"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1iva8"]
 properties/0/path = NodePath(".:position")
@@ -133,3 +134,7 @@ script = ExtResource("2_64m6b")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Commands"]
 replication_config = SubResource("SceneReplicationConfig_64m6b")
+
+[node name="Inputs" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("3_1iva8")
+player = NodePath("..")

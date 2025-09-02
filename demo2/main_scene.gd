@@ -1,7 +1,5 @@
 extends Node3D
 
-# TODO refactor
-
 const PlayerClass = preload("res://demo2/player/player.gd")
 var PlayerScene = preload("res://demo2/player/Player.tscn")
 

@@ -4,6 +4,7 @@ extends Node3D
 
 const DistanceJoint3D = preload("res://demo2/physics/DistanceJoint3D.gd")
 
+@onready var commands = %Commands
 @onready var body_rigidbody = %BodyRigidBody3D
 @onready var sword_rigidbody = %SwordRigidBody3D
 @onready var camera_pivot = %CameraPivotNode3D
@@ -31,8 +32,6 @@ var peak_angular_acceleration = 50
 
 var leg_length = 1.0
 
-var player_input_camera = Vector3.ZERO
-
 func get_camera() -> Camera3D:
 	return %Camera3D
 	
@@ -42,24 +41,29 @@ func set_commands_multiplayer_authority(id: int) -> void:
 func _ready() -> void:
 	if name == "Remote_" + str(multiplayer.get_unique_id()):
 		%Camera3D.current = true
-		%Commands.set_multiplayer_authority(multiplayer.get_unique_id())
+		set_commands_multiplayer_authority(multiplayer.get_unique_id())
 	%IdLabel.text = name
 		
 func _process(delta: float) -> void:
-	
-	camera_pivot.rotation.y += player_input_camera.y * camera_sensitivity * delta
-	camera_pivot.rotation.x += player_input_camera.x * camera_sensitivity * delta
+	pass
 
 func _physics_process(delta: float) -> void:
 	
 	#print(body_rigidbody.linear_velocity.length())
+	
+	var yaw = camera_pivot.global_transform.basis.get_euler().y
+	var yaw_basis = Basis(Vector3.UP, yaw)
+	%Commands.rotation = yaw_basis.get_rotation_quaternion()
+	
+	camera_pivot.rotation.y += commands.camera.y * camera_sensitivity * delta
+	camera_pivot.rotation.x += commands.camera.x * camera_sensitivity * delta
 	
 	camera_pivot.global_position = body_rigidbody.global_position + camera_pivot_offset
 	
 	var ground_distance = get_ground_distance_sphere(body_rigidbody, leg_length)
 	var is_on_ground = ground_distance <= leg_length
 	
-	var movement_direction_world = %Commands.movement
+	var movement_direction_world = yaw_basis * %Commands.movement
 
 	if is_on_ground:
 		
