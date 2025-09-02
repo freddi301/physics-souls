@@ -10,15 +10,12 @@ static func get_impulse(
 	var to_target = target_position - current_position
 	var direction = to_target.normalized()
 	var distance = to_target.length()
-	var target_acceleration_velocity = direction * max_speed
-	var distance_to_decelerate = pow(max_speed, 2) / (max_acceleration * 2)
-	var target_deceleration_speed = min(sqrt(max_acceleration * 2 * distance), max_speed)
-	var target_deceleration_velocity = direction * target_deceleration_speed
-	var target_velocity = target_deceleration_velocity if distance <= distance_to_decelerate else target_acceleration_velocity
+	var target_speed = min(sqrt(2.0 * max_acceleration * distance), max_speed)
+	var target_velocity = direction * target_speed
 	var current_velocity = linear_velocity
 	var delta_velocity = target_velocity - current_velocity
-	var max_delta_velocity = max_acceleration * delta_time
-	if delta_velocity.length() > max_delta_velocity:
-		delta_velocity = delta_velocity.normalized() * max_delta_velocity
+	var max_delta = max_acceleration * delta_time
+	if delta_velocity.length() > max_delta:
+		delta_velocity = delta_velocity.normalized() * max_delta
 	var impulse = delta_velocity * mass
 	return impulse
