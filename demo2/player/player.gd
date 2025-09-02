@@ -36,16 +36,7 @@ func _physics_process(delta: float) -> void:
 		
 		do_horizontal_movement(delta)
 		
-		do_angular_movement()
-	
-	# TODO refactor down here
-
-	var sword_joint = DistanceJoint3D.new()
-	sword_joint.rigidbody_a = body_rigidbody
-	sword_joint.rigidbody_b = sword_rigidbody
-	sword_joint.min_distance = 1
-	sword_joint.max_distance = 2
-	sword_joint._physics_process(delta)
+		do_angular_movement(delta)
 
 # ---
 # Camera
@@ -180,7 +171,7 @@ func get_ground_distance_sphere() -> float:
 var peak_angular_speed = deg_to_rad(600)
 var peak_angular_acceleration = deg_to_rad(2000)
 
-func do_angular_movement() -> void:
+func do_angular_movement(delta: float) -> void:
 	
 	var target_rotation_quaternion = %Commands.rotation
 	var current_rotation_quaternion = body_rigidbody.global_transform.basis.get_rotation_quaternion()
@@ -188,9 +179,16 @@ func do_angular_movement() -> void:
 		target_rotation_quaternion = -target_rotation_quaternion
 	var delta_rotation_quaternion = target_rotation_quaternion * current_rotation_quaternion.inverse()
 	var angular_distance = delta_rotation_quaternion.get_angle()
-	var rotation_axis = delta_rotation_quaternion.get_axis().normalized()
+	var rotation_axis = delta_rotation_quaternion.get_axis()
+	
+	# TODO still too naive from here on
 	var current_angular_velocity = body_rigidbody.angular_velocity
-	var target_angular_velocity = rotation_axis * min(peak_angular_speed, peak_angular_speed * angular_distance)
+	var target_speed = min(sqrt(peak_angular_acceleration * 2 * angular_distance) * 0.7, peak_angular_speed)
+	var target_angular_velocity = rotation_axis * target_speed
+	var delta_angular_velocity = target_angular_velocity - current_angular_velocity
+	var max_delta = peak_angular_acceleration * delta
+	if delta_angular_velocity.length() > max_delta:
+		delta_angular_velocity = delta_angular_velocity.normalized() * max_delta
 	var current_inertia = body_rigidbody.get_inverse_inertia_tensor().inverse()
-	var delta_angular_velocity = (target_angular_velocity - current_angular_velocity).normalized() * peak_angular_acceleration * current_inertia
-	body_rigidbody.apply_torque(delta_angular_velocity)
+	var torque_impulse = delta_angular_velocity * current_inertia
+	body_rigidbody.apply_torque_impulse(torque_impulse)
