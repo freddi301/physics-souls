@@ -1,9 +1,7 @@
 extends Node3D
 
-# TODO refactor
-
 const MoveRigidbodyToDirection = preload("res://demo2/physics/MoveRigidbodyToDirection.gd")
-const DistanceJoint3D = preload("res://demo2/physics/DistanceJoint3D.gd")
+const RotateRigidbodyToRotation = preload("res://demo2/physics/RotateRigidbodyToRotation.gd")
 
 @onready var commands = %Commands
 @onready var sword_rigidbody = %SwordRigidBody3D
@@ -173,22 +171,11 @@ var peak_angular_acceleration = deg_to_rad(2000)
 
 func do_angular_movement(delta: float) -> void:
 	
-	var target_rotation_quaternion = %Commands.rotation
-	var current_rotation_quaternion = body_rigidbody.global_transform.basis.get_rotation_quaternion()
-	if target_rotation_quaternion.dot(current_rotation_quaternion) < 0.0:
-		target_rotation_quaternion = -target_rotation_quaternion
-	var delta_rotation_quaternion = target_rotation_quaternion * current_rotation_quaternion.inverse()
-	var angular_distance = delta_rotation_quaternion.get_angle()
-	var rotation_axis = delta_rotation_quaternion.get_axis()
-	
-	# TODO still too naive from here on
-	var current_angular_velocity = body_rigidbody.angular_velocity
-	var target_speed = min(sqrt(peak_angular_acceleration * 2 * angular_distance) * 0.7, peak_angular_speed)
-	var target_angular_velocity = rotation_axis * target_speed
-	var delta_angular_velocity = target_angular_velocity - current_angular_velocity
-	var max_delta = peak_angular_acceleration * delta
-	if delta_angular_velocity.length() > max_delta:
-		delta_angular_velocity = delta_angular_velocity.normalized() * max_delta
-	var current_inertia = body_rigidbody.get_inverse_inertia_tensor().inverse()
-	var torque_impulse = delta_angular_velocity * current_inertia
-	body_rigidbody.apply_torque_impulse(torque_impulse)
+	var impulse = RotateRigidbodyToRotation.get_impulse(
+		body_rigidbody,
+		%Commands.rotation,
+		peak_angular_speed,
+		peak_angular_acceleration,
+		delta
+	)
+	body_rigidbody.apply_torque_impulse(impulse)
