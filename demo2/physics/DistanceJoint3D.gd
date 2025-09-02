@@ -7,13 +7,13 @@ extends Node
 @export var max_distance: float = INF
 
 # Baumgarte stabilization factor (0 = elastic, 1 stiff)
-@export var positional_correction_factor: float = 1.0
+@export_range(0, 1) var positional_correction_factor: float = 1.0
 # Damping factor (0 = no damping, 1 = full damping)
-@export var damping_factor: float = 0.1
+@export_range(0, 1) var damping_factor: float = 0.1
 
 #@export var max_speed = INF TODO
-@export var max_acceleration = INF # 0 - Inf
-@export var max_force = INF # 0 - Inf
+@export var max_acceleration = INF
+@export var max_force = INF
 #@export var max_power = INF TODO
 
 func _physics_process(delta: float) -> void:

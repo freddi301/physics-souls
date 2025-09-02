@@ -1,7 +1,6 @@
-[gd_scene load_steps=16 format=3 uid="uid://bdjfatji1rirt"]
+[gd_scene load_steps=15 format=3 uid="uid://bdjfatji1rirt"]
 
 [ext_resource type="Script" uid="uid://bq6268gcvvbmm" path="res://demo2/player/player.gd" id="1_tgr2d"]
-[ext_resource type="Script" uid="uid://d453381gr2qf" path="res://demo2/physics/DistanceJoint3D.gd" id="2_1iva8"]
 [ext_resource type="Script" uid="uid://bkp3axh6yi7p" path="res://demo2/player/commands.gd" id="2_64m6b"]
 [ext_resource type="Script" uid="uid://cwso6ndpltkjg" path="res://demo2/player/inputs.gd" id="3_1iva8"]
 
@@ -93,13 +92,6 @@ mesh = SubResource("BoxMesh_mon8r")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BodyRigidBody3D"]
 shape = SubResource("ConvexPolygonShape3D_tgr2d")
-
-[node name="SwordJoint" type="Node" parent="." node_paths=PackedStringArray("rigidbody_a", "rigidbody_b")]
-script = ExtResource("2_1iva8")
-rigidbody_a = NodePath("../BodyRigidBody3D")
-rigidbody_b = NodePath("../SwordRigidBody3D")
-min_distance = 1.0
-max_distance = 2.0
 
 [node name="SwordRigidBody3D" type="RigidBody3D" parent="."]
 unique_name_in_owner = true
