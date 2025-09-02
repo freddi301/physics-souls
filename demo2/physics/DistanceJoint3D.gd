@@ -16,9 +16,7 @@ extends Node
 @export var max_force = INF # 0 - Inf
 #@export var max_power = INF TODO
 
-@export var physics_delta: float = 1.0 / Engine.get_physics_ticks_per_second()
-
-func act() -> void:
+func _physics_process(delta: float) -> void:
 	
 	assert(rigidbody_a != null)
 	assert(rigidbody_b != null)
@@ -58,13 +56,13 @@ func act() -> void:
 		return
 
 	# Baumgarte positional correction
-	var positional_bias: float = positional_correction_factor * distance_error / physics_delta
+	var positional_bias: float = positional_correction_factor * distance_error / delta
 	
 	var velocity_change = -(velocity_along_direction * (1.0 - damping_factor) + positional_bias)
-	velocity_change = clamp(velocity_change, -max_acceleration * physics_delta, max_acceleration * physics_delta)
+	velocity_change = clamp(velocity_change, -max_acceleration * delta, max_acceleration * delta)
 
 	var impulse_magnitude: float = velocity_change / effective_mass
-	impulse_magnitude = clamp(impulse_magnitude, -max_force * physics_delta, max_force * physics_delta)
+	impulse_magnitude = clamp(impulse_magnitude, -max_force * delta, max_force * delta)
 
 	var impulse_vector: Vector3 = direction * impulse_magnitude
 

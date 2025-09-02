@@ -4,7 +4,7 @@ const MainScene = preload("res://demo2/main_scene.gd")
 
 @export var main_scene : MainScene
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		%StatusLabel.text = "Offline"
 	else:

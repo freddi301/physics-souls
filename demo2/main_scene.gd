@@ -75,13 +75,13 @@ func on_player_disconnected(id):
 	if multiplayer.is_server():
 		%Players.get_node("Remote_" + str(id)).free()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var player_left = %Players.get_node_or_null("Local_1") as PlayerClass
 	if player_left != null:
-		%Camera3DLeft.target_camera = player_left.get_camera()
+		%Camera3DLeft.target_camera = player_left.camera
 	var player_right = %Players.get_node_or_null("Local_2") as PlayerClass
 	if player_right != null:
-		%Camera3DRight.target_camera = player_right.get_camera()
+		%Camera3DRight.target_camera = player_right.camera
 	var me = %Players.get_node_or_null("Remote_" + str(multiplayer.get_unique_id())) as PlayerClass
 	if me != null:
-		%Camera3DFull.target_camera = me.get_camera()
+		%Camera3DFull.target_camera = me.camera

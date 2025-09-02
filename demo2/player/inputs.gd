@@ -1,7 +1,5 @@
 extends Node
 
-# TODO refactor only use player instance, move the what player checks elsewhere
-
 const PlayerClass = preload("res://demo2/player/player.gd")
 
 @export var player: PlayerClass
