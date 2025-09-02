@@ -1,18 +1,21 @@
-static func get_impulse(
-	rigidbody: RigidBody3D,
-	target_rotation_quaternion: Quaternion,
-	max_angular_speed: float,
-	max_angular_acceleration: float,
-	delta: float
-) -> Vector3:
-	var current_rotation_quaternion = rigidbody.global_transform.basis.get_rotation_quaternion()
+var current_rotation_quaternion: Quaternion
+var target_rotation_quaternion: Quaternion
+var current_angular_velocity: Vector3
+var current_inertia: Basis
+var max_angular_speed: float = INF
+var max_angular_acceleration: float = INF
+var max_angular_force: float = INF
+
+var delta: float = 1.0 / Engine.physics_ticks_per_second
+
+func get_impulse() -> Vector3:
+	
 	if target_rotation_quaternion.dot(current_rotation_quaternion) < 0.0:
 		target_rotation_quaternion = -target_rotation_quaternion
 	var delta_rotation_quaternion = target_rotation_quaternion * current_rotation_quaternion.inverse()
 	var angular_distance = delta_rotation_quaternion.get_angle()
 	var rotation_axis = delta_rotation_quaternion.get_axis()
 	
-	var current_angular_velocity = rigidbody.angular_velocity
 	var my_damping = 0.5 + 0.5 * pow(angular_distance / PI, 2)
 	var target_speed = sqrt(max_angular_acceleration * 2 * angular_distance)
 	target_speed = min(target_speed, max_angular_speed)
@@ -22,6 +25,7 @@ static func get_impulse(
 	var max_delta = max_angular_acceleration * delta
 	if delta_angular_velocity.length() > max_delta:
 		delta_angular_velocity = delta_angular_velocity.normalized() * max_delta
-	var current_inertia = rigidbody.get_inverse_inertia_tensor().inverse()
 	var torque_impulse = delta_angular_velocity * current_inertia
+	if torque_impulse.length() > max_angular_force * delta:
+		torque_impulse = torque_impulse.normalized() * max_angular_force * delta
 	return torque_impulse

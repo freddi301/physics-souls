@@ -1,40 +1,37 @@
 extends Node3D
 
 const MoveRigidbodyToDirection = preload("res://demo2/physics/MoveRigidbodyToDirection.gd")
+const MoveRigidbodyToPosition = preload("res://demo2/physics/MoveRigidbodyToPosition.gd")
 const RotateRigidbodyToRotation = preload("res://demo2/physics/RotateRigidbodyToRotation.gd")
 
 @onready var commands = %Commands
 @onready var sword_rigidbody = %SwordRigidBody3D
 
-# TODO fix newton second and third law for vertical and horizontal mevement
-# apply inverse force to the point of contact with ground
-# this will fix things like stanign on a sword
-	
-func set_commands_multiplayer_authority(id: int) -> void:
-	%Commands.set_multiplayer_authority(id)
-
 func _ready() -> void:
 	if name == "Remote_" + str(multiplayer.get_unique_id()):
 		%Camera3D.current = true
-		set_commands_multiplayer_authority(multiplayer.get_unique_id())
+		%Commands.set_multiplayer_authority(multiplayer.get_unique_id())
 	%IdLabel.text = name
 
 func _physics_process(delta: float) -> void:
 	
+	#print(body_rigidbody.linear_velocity.length())
+	
 	camera_physics_process(delta)
 	
-	var ground_distance = min(
-		get_ground_distance_ray(),
-		get_ground_distance_sphere()
-	)
+	var ground_distance = get_ground_distance_ray()
 	
 	if ground_distance <= leg_length:
 	
-		do_vertical_movement(ground_distance, delta)
+		do_vertical_movement(ground_distance)
 		
-		do_horizontal_movement(delta)
+		do_horizontal_movement()
 		
-		do_angular_movement(delta)
+		do_angular_movement()
+		
+		# TODO fix newton second and third law for vertical and horizontal mevement
+		# apply inverse force to the point of contact with ground
+		# this will fix things like stanign on a sword
 
 # ---
 # Camera
@@ -65,6 +62,7 @@ func camera_physics_process(delta) -> void:
 
 @onready var body_rigidbody = %BodyRigidBody3D
 var leg_length = 1.0
+var total_weight = 80 # TODO calcualte summing body parts
 
 # ---
 # Horizontal movement
@@ -76,18 +74,18 @@ var peak_movement_acceleration = 9.5
 var peak_movement_power = 2600
 var average_movement_power = 815
 	
-func do_horizontal_movement(delta) -> void:
+func do_horizontal_movement() -> void:
 	
 	var movement_direction_world = get_camera_yaw_basis() * %Commands.movement
 	
-	var horizontal_movement_impulse = MoveRigidbodyToDirection.get_impulse(
-		body_rigidbody.linear_velocity,
-		body_rigidbody.mass,
-		movement_direction_world * peak_movement_speed,
-		peak_movement_acceleration,
-		delta
-	)
-	body_rigidbody.apply_central_impulse(horizontal_movement_impulse)
+	var horizontal_movement = MoveRigidbodyToDirection.new()
+	horizontal_movement.linear_velocity = body_rigidbody.linear_velocity
+	horizontal_movement.mass = total_weight
+	horizontal_movement.target_velocity = movement_direction_world * peak_movement_speed
+	horizontal_movement.max_acceleration = peak_movement_acceleration
+	#horizontal_movement.max_force = peak_movement_acceleration * total_weight
+
+	body_rigidbody.apply_central_impulse(horizontal_movement.get_impulse())
 
 # ---
 # Vertical movement
@@ -98,41 +96,23 @@ var peak_jump_speed = 5
 var peak_jump_acceleration = 20
 var peak_jump_power = 4700
 
-func do_vertical_movement(ground_distance: float, delta: float) -> void:
-	body_rigidbody.apply_central_force(-body_rigidbody.get_gravity() * body_rigidbody.mass)
-	var vertical_movement_impulse = get_stand_up_impulse(
-		body_rigidbody,
-		leg_length,
-		ground_distance,
-		peak_jump_speed,
-		peak_jump_acceleration,
-		delta
-	)
-	body_rigidbody.apply_central_impulse(vertical_movement_impulse)
+func do_vertical_movement(ground_distance: float) -> void:
 	
-# TODO try refactor to MoveRigidbodyToPosition
-static func get_stand_up_impulse(
-	rigidbody: RigidBody3D,
-	height: float,
-	ground_distance: float,
-	max_speed: float,
-	max_acceleration: float,
-	delta_time: float
-) -> Vector3:
-	if ground_distance > height:
-		return Vector3.ZERO
-	var distance = height - ground_distance
-	var current_speed = rigidbody.linear_velocity.dot(-rigidbody.get_gravity().normalized())
-	var target_speed = min(max_speed, sqrt(2 * rigidbody.get_gravity().length() * distance))
-	var delta_speed = target_speed - current_speed
-	if delta_speed < 0.0:
-		return Vector3.ZERO
-	var max_delta_speed = max_acceleration * delta_time
-	if delta_speed > max_delta_speed:
-		delta_speed = delta_speed * max_delta_speed
-	var delta_velocity = -rigidbody.get_gravity().normalized() * delta_speed
-	var impulse = delta_velocity * rigidbody.mass
-	return impulse
+	body_rigidbody.apply_central_force(-body_rigidbody.get_gravity() * total_weight)
+	
+	var antigravity_direction = -body_rigidbody.get_gravity().normalized()
+	var speed_along_antigravity = body_rigidbody.linear_velocity.dot(antigravity_direction)
+	
+	var vertical_movement = MoveRigidbodyToPosition.new()
+	vertical_movement.current_position = body_rigidbody.global_position
+	vertical_movement.linear_velocity = antigravity_direction * speed_along_antigravity
+	vertical_movement.mass = total_weight
+	vertical_movement.target_position = body_rigidbody.global_position + antigravity_direction * (leg_length - ground_distance) * 0.9
+	vertical_movement.max_speed = peak_jump_speed
+	vertical_movement.max_acceleration = peak_jump_acceleration
+	vertical_movement.max_force = peak_jump_acceleration * total_weight
+	
+	body_rigidbody.apply_central_impulse(vertical_movement.get_impulse())
 
 func get_ground_distance_ray() -> float:
 	var space_state = body_rigidbody.get_world_3d().direct_space_state
@@ -146,20 +126,20 @@ func get_ground_distance_ray() -> float:
 	else:
 		return INF
 		
-func get_ground_distance_sphere() -> float:
-	var sphere_shape := SphereShape3D.new()
-	sphere_shape.radius = leg_length * 0.4
-	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = sphere_shape
-	query.transform = Transform3D(Basis(), body_rigidbody.global_position)
-	query.motion = body_rigidbody.get_gravity().normalized() * leg_length * 0.6
-	query.exclude = [body_rigidbody]
-	var space_state = body_rigidbody.get_world_3d().direct_space_state
-	var result = space_state.cast_motion(query)
-	if result[0] == 1 && result[1] == 1:
-		return INF
-	else:
-		return leg_length * 0.6 * result[1] + leg_length * 0.4
+#func DEPRECATED_get_ground_distance_sphere() -> float:
+	#var sphere_shape := SphereShape3D.new()
+	#sphere_shape.radius = leg_length * 0.4
+	#var query := PhysicsShapeQueryParameters3D.new()
+	#query.shape = sphere_shape
+	#query.transform = Transform3D(Basis(), body_rigidbody.global_position)
+	#query.motion = body_rigidbody.get_gravity().normalized() * leg_length * 0.6
+	#query.exclude = [body_rigidbody]
+	#var space_state = body_rigidbody.get_world_3d().direct_space_state
+	#var result = space_state.cast_motion(query)
+	#if result[0] == 1 && result[1] == 1:
+		#return INF
+	#else:
+		#return leg_length * 0.6 * result[1] + leg_length * 0.4
 
 # ---
 # Angular movement
@@ -169,13 +149,15 @@ func get_ground_distance_sphere() -> float:
 var peak_angular_speed = deg_to_rad(600)
 var peak_angular_acceleration = deg_to_rad(2000)
 
-func do_angular_movement(delta: float) -> void:
+func do_angular_movement() -> void:
 	
-	var impulse = RotateRigidbodyToRotation.get_impulse(
-		body_rigidbody,
-		%Commands.rotation,
-		peak_angular_speed,
-		peak_angular_acceleration,
-		delta
-	)
-	body_rigidbody.apply_torque_impulse(impulse)
+	var angular_movement = RotateRigidbodyToRotation.new()
+	angular_movement.current_rotation_quaternion = body_rigidbody.global_transform.basis.get_rotation_quaternion()
+	angular_movement.target_rotation_quaternion = %Commands.rotation
+	angular_movement.current_angular_velocity = body_rigidbody.angular_velocity
+	angular_movement.current_inertia = body_rigidbody.get_inverse_inertia_tensor().inverse()
+	angular_movement.max_angular_speed = peak_angular_speed
+	angular_movement.max_angular_acceleration = peak_angular_acceleration
+	angular_movement.max_angular_force = peak_angular_acceleration * total_weight
+
+	body_rigidbody.apply_torque_impulse(angular_movement.get_impulse())

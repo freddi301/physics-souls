@@ -62,13 +62,13 @@ func on_player_connected(id):
 		var player_instance = PlayerScene.instantiate() as PlayerClass
 		player_instance.name = "Remote_" + str(id)
 		player_instance.global_position = Vector3(0, 5, 0)
-		player_instance.set_commands_multiplayer_authority(id)
 		%Players.add_child(player_instance)
+		player_instance.commands.set_multiplayer_authority(id)
 
 func add_local_player(id):
 	var player_instance = PlayerScene.instantiate() as PlayerClass
 	player_instance.name = "Local_" + str(id)
-	player_instance.global_position = Vector3(0, 5, 0)
+	player_instance.global_position = Vector3(2 * id, 3, 0)
 	%Players.add_child(player_instance)
 		
 func on_player_disconnected(id):
