@@ -1,7 +1,15 @@
-[gd_scene load_steps=12 format=3 uid="uid://bdjfatji1rirt"]
+[gd_scene load_steps=14 format=3 uid="uid://bdjfatji1rirt"]
 
 [ext_resource type="Script" uid="uid://bq6268gcvvbmm" path="res://demo2/player/player.gd" id="1_tgr2d"]
 [ext_resource type="Script" uid="uid://bkp3axh6yi7p" path="res://demo2/player/commands.gd" id="2_64m6b"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1iva8"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_tgr2d"]
 properties/0/path = NodePath(".:linear_velocity")
@@ -16,9 +24,6 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath(".:rotation")
 properties/3/spawn = true
 properties/3/replication_mode = 1
-properties/4/path = NodePath("..:position")
-properties/4/spawn = true
-properties/4/replication_mode = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgr2d"]
 albedo_color = Color(0.884344, 0.24462, 0.116638, 1)
@@ -29,6 +34,20 @@ size = Vector3(0.8, 1, 0.4)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tgr2d"]
 points = PackedVector3Array(-0.4, -0.5, -0.2, -0.4, -0.5, 0.2, -0.4, 0.5, -0.2, 0.4, -0.5, -0.2, 0.4, -0.5, 0.2, -0.4, 0.5, 0.2, 0.4, 0.5, -0.2, 0.4, 0.5, 0.2)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_r41rc"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:linear_velocity")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:angular_velocity")
+properties/3/spawn = true
+properties/3/replication_mode = 1
 
 [sub_resource type="BoxMesh" id="BoxMesh_1iva8"]
 size = Vector3(0.2, 0.2, 1.5)
@@ -58,12 +77,14 @@ properties/2/replication_mode = 1
 script = ExtResource("1_tgr2d")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
-root_path = NodePath("../BodyRigidBody3D")
-replication_config = SubResource("SceneReplicationConfig_tgr2d")
+replication_config = SubResource("SceneReplicationConfig_1iva8")
 
 [node name="BodyRigidBody3D" type="RigidBody3D" parent="."]
 unique_name_in_owner = true
 mass = 94.0
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="BodyRigidBody3D"]
+replication_config = SubResource("SceneReplicationConfig_tgr2d")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="BodyRigidBody3D"]
 mesh = SubResource("BoxMesh_mon8r")
@@ -75,6 +96,9 @@ shape = SubResource("ConvexPolygonShape3D_tgr2d")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 mass = 5.0
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="SwordRigidBody3D"]
+replication_config = SubResource("SceneReplicationConfig_r41rc")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SwordRigidBody3D"]
 transform = Transform3D(1, 0, 0, 0, -1, -8.74228e-08, 0, 8.74228e-08, -1, 0, 0, 0)

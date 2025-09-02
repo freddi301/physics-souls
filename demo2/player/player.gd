@@ -1,5 +1,7 @@
 extends Node3D
 
+# TODO refactor
+
 const DistanceJoint3D = preload("res://demo2/physics/DistanceJoint3D.gd")
 
 @onready var body_rigidbody = %BodyRigidBody3D
@@ -33,9 +35,12 @@ var player_input_camera = Vector3.ZERO
 
 func get_camera() -> Camera3D:
 	return %Camera3D
+	
+func set_commands_multiplayer_authority(id: int) -> void:
+	%Commands.set_multiplayer_authority(id)
 
 func _ready() -> void:
-	if name == "Player_" + str(multiplayer.get_unique_id()):
+	if name == "Remote_" + str(multiplayer.get_unique_id()):
 		%Camera3D.current = true
 		%Commands.set_multiplayer_authority(multiplayer.get_unique_id())
 	%IdLabel.text = name
