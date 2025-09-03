@@ -1,14 +1,18 @@
 extends Node3D
 
+const Commands = preload("res://demo2/player/commands.gd")
+
 const MoveRigidbodyToDirection = preload("res://demo2/physics/MoveRigidbodyToDirection.gd")
 const MoveRigidbodyToPosition = preload("res://demo2/physics/MoveRigidbodyToPosition.gd")
 const RotateRigidbodyToRotation = preload("res://demo2/physics/RotateRigidbodyToRotation.gd")
 
-@onready var commands = %Commands
+@onready var commands: Commands = %Commands
+@onready var is_remote_controlled_player = name == "Remote_" + str(multiplayer.get_unique_id())
+@onready var is_splitscreen_player = name.substr(0, 6) == "Local_"
 
 func _ready() -> void:
 	
-	if name == "Remote_" + str(multiplayer.get_unique_id()):
+	if is_remote_controlled_player:
 		%Camera3D.current = true
 		%Commands.set_multiplayer_authority(multiplayer.get_unique_id())
 	
@@ -35,14 +39,13 @@ func _physics_process(delta: float) -> void:
 		
 		do_angular_movement()
 		
-		# TODO fix newton second and third law for vertical and horizontal mevement
-		# apply inverse force to the point of contact with ground
-		# this will fix things like stanign on a sword
+		do_weapon_movement()
 
 # ---
 # Camera
 # ---
 
+var camera_input: Vector3 = Vector3.ZERO
 var camera_sensitivity = 2.0
 
 @onready var camera = %Camera3D
@@ -50,18 +53,19 @@ var camera_sensitivity = 2.0
 @onready var camera_pivot_offset = camera_pivot.position;
 
 func get_camera_yaw_basis() -> Basis:
-	var yaw = camera_pivot.global_transform.basis.get_euler().y
+	var yaw = camera_pivot.global_basis.get_euler().y
 	var yaw_basis = Basis(Vector3.UP, yaw)
 	return yaw_basis
 
 func camera_physics_process(delta) -> void:
 	
-	camera_pivot.rotation.y += commands.camera.y * camera_sensitivity * delta
-	camera_pivot.rotation.x += commands.camera.x * camera_sensitivity * delta
+	camera_pivot.rotation.y += camera_input.y * camera_sensitivity * delta
+	camera_pivot.rotation.x += camera_input.x * camera_sensitivity * delta
 	camera_pivot.rotation.x = clamp(camera_pivot.rotation.x, -deg_to_rad(85), deg_to_rad(85))
 	camera_pivot.global_position = torso_rigidbody.global_position + camera_pivot_offset
 	
-	%Commands.rotation = get_camera_yaw_basis().get_rotation_quaternion()
+	if is_remote_controlled_player || is_splitscreen_player:
+		commands.rotation = get_camera_yaw_basis().get_rotation_quaternion()
 
 # ---
 # Body parts
@@ -69,7 +73,6 @@ func camera_physics_process(delta) -> void:
 
 @onready var torso_rigidbody: RigidBody3D = %TorsoRigidBody3D
 @onready var head_rigidbody: RigidBody3D = %HeadRigidBody3D
-@onready var right_hand_rigidbody: RigidBody3D = %RightHandRigidBody3D
 @onready var total_weight = torso_rigidbody.mass + head_rigidbody.mass
 
 # ---
@@ -90,7 +93,7 @@ var average_movement_power = 815
 	
 func do_horizontal_movement(ground: RigidbodyRaycastHit) -> void:
 	
-	var movement_direction_world = get_camera_yaw_basis() * %Commands.movement
+	var movement_direction_world = %Commands.movement
 	
 	var horizontal_movement = MoveRigidbodyToDirection.new()
 	horizontal_movement.linear_velocity = torso_rigidbody.linear_velocity
@@ -101,7 +104,7 @@ func do_horizontal_movement(ground: RigidbodyRaycastHit) -> void:
 
 	var impulse = horizontal_movement.get_impulse()
 	torso_rigidbody.apply_central_impulse(impulse)
-	#ground.rigidbody.apply_impulse(-impulse, ground.offset)
+	ground.rigidbody.apply_impulse(-impulse, ground.offset)
 
 # ---
 # Vertical movement
@@ -131,6 +134,8 @@ func do_vertical_movement(ground: RigidbodyRaycastHit, ground_distance: float) -
 	var impulse = vertical_movement.get_impulse()
 	torso_rigidbody.apply_central_impulse(impulse)
 	ground.rigidbody.apply_impulse(-impulse, ground.offset) # TODO fix this
+	
+	weapon_rigidbody.apply_central_impulse((impulse / total_weight) * weapon_rigidbody.mass)
 
 class RigidbodyRaycastHit:
 	var rigidbody: RigidBody3D
@@ -175,3 +180,38 @@ func do_angular_movement() -> void:
 	angular_movement.max_angular_force = peak_angular_acceleration * total_weight
 
 	torso_rigidbody.apply_torque_impulse(angular_movement.get_impulse())
+
+# ---
+# Weapons
+# ---
+
+@export var weapon_rigidbody: RigidBody3D
+
+func do_weapon_movement() -> void:
+	
+	var movement = MoveRigidbodyToPosition.new()
+	movement.current_position = weapon_rigidbody.global_position
+	movement.linear_velocity = weapon_rigidbody.linear_velocity - torso_rigidbody.linear_velocity
+	movement.mass = weapon_rigidbody.mass
+	movement.gravity = weapon_rigidbody.get_gravity()
+	movement.target_position = torso_rigidbody.global_transform * commands.weapon_position
+	movement.max_speed = 15
+	movement.max_acceleration = 30
+	movement.max_force = movement.max_acceleration * 2
+	
+	var impulse = movement.get_impulse()
+	weapon_rigidbody.apply_impulse(impulse, Vector3.ZERO)
+	#torso_rigidbody.apply_central_impulse(-impulse)
+	
+	var turning = RotateRigidbodyToRotation.new()
+	turning.current_rotation_quaternion = weapon_rigidbody.global_basis.get_rotation_quaternion()
+	turning.target_rotation_quaternion = torso_rigidbody.global_basis.get_rotation_quaternion() * commands.weapon_direction
+	turning.current_angular_velocity = weapon_rigidbody.angular_velocity
+	turning.current_inertia = weapon_rigidbody.get_inverse_inertia_tensor().inverse()
+	turning.max_angular_speed = deg_to_rad(180 * (1 / 0.5))
+	turning.max_angular_acceleration = deg_to_rad(10000)
+	turning.max_angular_force = turning.max_angular_acceleration * 2
+	
+	weapon_rigidbody.apply_torque_impulse(turning.get_impulse())
+
+	

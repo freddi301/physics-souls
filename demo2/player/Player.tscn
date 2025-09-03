@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://bdjfatji1rirt"]
+[gd_scene load_steps=18 format=3 uid="uid://bdjfatji1rirt"]
 
 [ext_resource type="Script" uid="uid://bq6268gcvvbmm" path="res://demo2/player/player.gd" id="1_tgr2d"]
 [ext_resource type="Script" uid="uid://bkp3axh6yi7p" path="res://demo2/player/commands.gd" id="2_64m6b"]
@@ -14,6 +14,9 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_at583"]
+radius = 0.2
+
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_64m6b"]
 properties/0/path = NodePath(".:movement")
 properties/0/spawn = true
@@ -21,9 +24,17 @@ properties/0/replication_mode = 1
 properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
-properties/2/path = NodePath("../CameraPivotNode3D:rotation")
+properties/2/path = NodePath(".:weapon_position")
 properties/2/spawn = true
 properties/2/replication_mode = 1
+properties/3/path = NodePath(".:weapon_direction")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_at583"]
+friction = 0.8
+bounce = 1.0
+absorbent = true
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_at583"]
 
@@ -37,6 +48,8 @@ size = Vector3(0.15, 0.23, 0.2)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vl56f"]
 points = PackedVector3Array(0.075, -0.114528, -0.0998148, 0.0709753, 0.113832, 0.1, -0.0748611, 0.113832, 0.1, 0.0715421, 0.114739, -0.1, -0.075, -0.114044, -0.0993915, 0.0745437, -0.113832, 0.1, -0.0748611, -0.113832, 0.1, -0.075, 0.114044, -0.0993915, 0.074529, 0.11381, 0.1, 0.075, 0.114528, -0.0998344)
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1xnum"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgr2d"]
 albedo_color = Color(0.884344, 0.24462, 0.116638, 1)
 
@@ -44,13 +57,12 @@ albedo_color = Color(0.884344, 0.24462, 0.116638, 1)
 material = SubResource("StandardMaterial3D_tgr2d")
 size = Vector3(0.35, 0.68, 0.25)
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1xnum"]
-
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6piki"]
 points = PackedVector3Array(0.17074, 0.335596, 0.125, -0.172976, -0.331005, -0.125, 0.168373, -0.331005, -0.125, 0.170774, -0.335661, 0.125, -0.175, -0.33493, 0.124726, -0.172976, 0.331005, -0.125, -0.175, 0.33493, 0.124726, 0.16834, 0.33094, -0.125, 0.175, 0.257893, -0.0868037, 0.160236, 0.335661, 0.125)
 
-[node name="Player" type="Node3D"]
+[node name="Player" type="Node3D" node_paths=PackedStringArray("weapon_rigidbody")]
 script = ExtResource("1_tgr2d")
+weapon_rigidbody = NodePath("Weapons/Longsword")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_1iva8")
@@ -60,11 +72,16 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0.798635, 0.601814, 0, -0.601814, 0.798635, 0, 0.5, 0)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivotNode3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.316806, -0.316806)
 spring_length = 1.2
 
-[node name="Camera3D" type="Camera3D" parent="CameraPivotNode3D/SpringArm3D"]
+[node name="Area3D" type="Area3D" parent="CameraPivotNode3D/SpringArm3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraPivotNode3D/SpringArm3D/Area3D"]
+shape = SubResource("SphereShape3D_at583")
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivotNode3D/SpringArm3D/Area3D"]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 2.98023e-08, 0, -2.98023e-08, 1, 0, 0.37, -0.37)
 
 [node name="Inputs" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("3_1iva8")
@@ -83,6 +100,7 @@ replication_config = SubResource("SceneReplicationConfig_64m6b")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52816, 0)
 mass = 5.0
+physics_material_override = SubResource("PhysicsMaterial_at583")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="BodyParts/HeadRigidBody3D"]
 replication_config = SubResource("SceneReplicationConfig_at583")
@@ -102,14 +120,14 @@ node_b = NodePath("../HeadRigidBody3D")
 [node name="TorsoRigidBody3D" type="RigidBody3D" parent="BodyParts"]
 unique_name_in_owner = true
 mass = 75.0
+physics_material_override = SubResource("PhysicsMaterial_at583")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="BodyParts/TorsoRigidBody3D"]
+replication_config = SubResource("SceneReplicationConfig_1xnum")
+script = ExtResource("4_r41rc")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="BodyParts/TorsoRigidBody3D"]
 mesh = SubResource("BoxMesh_mon8r")
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="BodyParts/TorsoRigidBody3D/MeshInstance3D"]
-root_path = NodePath("../..")
-replication_config = SubResource("SceneReplicationConfig_1xnum")
-script = ExtResource("4_r41rc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BodyParts/TorsoRigidBody3D"]
 shape = SubResource("ConvexPolygonShape3D_6piki")
@@ -124,9 +142,4 @@ text = "PlayerId"
 [node name="Weapons" type="Node3D" parent="."]
 
 [node name="Longsword" parent="Weapons" instance=ExtResource("5_at583")]
-transform = Transform3D(0.889037, -0.278828, 0.363136, -0.396043, -0.0704213, 0.915528, -0.229702, -0.957756, -0.173035, 0.366114, 0.590998, 0.0543899)
-
-[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="Weapons"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.259539, 0)
-node_a = NodePath("../../BodyParts/TorsoRigidBody3D")
-node_b = NodePath("../Longsword")
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.19, -0.339507)

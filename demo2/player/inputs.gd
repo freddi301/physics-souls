@@ -6,20 +6,21 @@ const PlayerClass = preload("res://demo2/player/player.gd")
 
 func _input(event: InputEvent) -> void:
 	
-	var is_local_player = player.name == "Remote_" + str(multiplayer.get_unique_id())
-	
 	var device_index = 0
 	for device_id in Input.get_connected_joypads():
 		device_index += 1
 		var is_splitscreen_player = player.name == "Local_" + str(device_index)
-		if is_local_player || is_splitscreen_player:
+		if player.is_remote_controlled_player || is_splitscreen_player:
 			handle_joypad(device_id)
 			
-	if is_local_player || player.name == "Local_1":
+	if player.is_remote_controlled_player || player.name == "Local_1":
 		if event is InputEventKey: # so it does not override joypad
-			handle_keyboard()
+			handle_keyboard_movement()
+			handle_keyboard_rotation()
+			if event.is_pressed():
+				handle_keyboard_weapon_movement()
 				
-func handle_keyboard() -> void:
+func handle_keyboard_movement() -> void:
 
 		var movement_vector = Vector3.ZERO
 		if Input.is_key_pressed(KEY_W):
@@ -30,13 +31,15 @@ func handle_keyboard() -> void:
 			movement_vector.x -= 1
 		if Input.is_key_pressed(KEY_D):
 			movement_vector.x += 1
-		var movement_magnitude = 0.5
+		var movement_magnitude = 1.0
 		if Input.is_key_pressed(KEY_SHIFT):
-			movement_magnitude = 1.0
+			movement_magnitude = 0.5
 		if Input.is_key_pressed(KEY_CTRL):
-			movement_magnitude = 0.2
-		player.commands.movement = movement_vector.normalized() * movement_magnitude
-		
+			movement_magnitude = 0.1
+		player.commands.movement = player.get_camera_yaw_basis() * movement_vector.normalized() * movement_magnitude
+
+func handle_keyboard_rotation() -> void:
+	
 		var camera_vector = Vector3.ZERO
 		if Input.is_key_pressed(KEY_Q):
 			camera_vector.y += 1
@@ -46,14 +49,36 @@ func handle_keyboard() -> void:
 			camera_vector.x += 1
 		if Input.is_key_pressed(KEY_F):
 			camera_vector.x -= 1
-		player.commands.camera = camera_vector
+		player.camera_input = camera_vector
+		
+func handle_keyboard_weapon_movement() -> void:
+
+		if Input.is_key_pressed(KEY_K) && Input.is_key_pressed(KEY_L):
+			player.commands.weapon_position = Vector3(0.4, 0.4, -0.2)
+		elif Input.is_key_pressed(KEY_K) && Input.is_key_pressed(KEY_J):
+			player.commands.weapon_position = Vector3(-0.4, 0.4, -0.2)
+		elif Input.is_key_pressed(KEY_K):
+			player.commands.weapon_position = Vector3(0, 0.8, -0.1)
+		elif Input.is_key_pressed(KEY_I):
+			player.commands.weapon_position = Vector3(0, -0.1, -0.4)
+		elif Input.is_key_pressed(KEY_J):
+			player.commands.weapon_position = Vector3(-0.6, 0, -0.2)
+		elif Input.is_key_pressed(KEY_L):
+			player.commands.weapon_position = Vector3(0.6, 0, -0.2)
+		
+		if Input.is_key_pressed(KEY_O) && Input.is_key_pressed(KEY_U):
+			player.commands.weapon_direction = Quaternion(Vector3(1,0,0), deg_to_rad(-90))
+		elif Input.is_key_pressed(KEY_O):
+			player.commands.weapon_direction = Quaternion(Vector3(0,0,1), deg_to_rad(-90))
+		elif Input.is_key_pressed(KEY_U):
+			player.commands.weapon_direction = Quaternion(Vector3(0,0,1), deg_to_rad(90))
 
 func handle_joypad(device_id) -> void:
 	
 	var x = Input.get_joy_axis(device_id, JOY_AXIS_LEFT_X)
 	var z = Input.get_joy_axis(device_id, JOY_AXIS_LEFT_Y)
-	player.commands.movement = Vector3(x, 0, z)
+	player.commands.movement = player.get_camera_yaw_basis() * Vector3(x, 0, z)
 	
 	var camera_y = Input.get_joy_axis(device_id, JOY_AXIS_RIGHT_X)
 	var camera_x = Input.get_joy_axis(device_id, JOY_AXIS_RIGHT_Y)
-	player.commands.camera = Vector3(-camera_x, -camera_y, 0)
+	player.camera_input = Vector3(-camera_x, -camera_y, 0)
