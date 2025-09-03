@@ -11,6 +11,14 @@ var IP_ADDRESS = "127.0.0.1"
 var PORT = 8084
 var MAX_CLIENTS = 8
 
+var LevelMapScene = preload("res://demo2/maps/PlaygroundMap.tscn")
+var current_map = null
+func load_map() -> void:
+	if current_map != null:
+		current_map.free()
+	current_map = LevelMapScene.instantiate()
+	add_child(current_map)
+
 func start_server() -> void:
 	stop()
 	var peer = ENetMultiplayerPeer.new()
@@ -43,6 +51,7 @@ func split_screen() -> void:
 	add_local_player(2)
 
 func stop() -> void:
+	load_map()
 	for player_instance in $Players.get_children():
 		player_instance.free()
 	multiplayer.multiplayer_peer.close()

@@ -1,7 +1,5 @@
 # dev roadmap
 
-## Net sync per altalena
-
 ## Make longsword, shape in blender (hilt, guard, blade), set mass center to balance point
 
 ```Longsword Typical Dimensions
@@ -42,8 +40,6 @@ Blade: ~70–75% of length, ~60–70% of weight
 ## Make totla_wieght = body weight + equipment weight export getter
 
 ## Apply forces with mass quipment but force limit by body weight
-
-## Apply opposite force at foot (get raycast point)
 
 ## make stamina indicator
 
