@@ -14,10 +14,6 @@ config/name="Physics Souls"
 run/main_scene="uid://b6cuo13fqcr4e"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
-[physics]
-
-common/physics_interpolation=true
-
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

@@ -75,7 +75,7 @@ func on_player_connected(id):
 func add_local_player(id):
 	var player_instance = PlayerScene.instantiate() as PlayerClass
 	player_instance.name = "Local_" + str(id)
-	player_instance.global_position = Vector3(2 * id, 3, 0)
+	player_instance.position = Vector3(2 * id, 3, 0)
 	%Players.add_child(player_instance)
 		
 func on_player_disconnected(id):
@@ -89,6 +89,7 @@ func _physics_process(_delta: float) -> void:
 	var player_right = %Players.get_node_or_null("Local_2")
 	if player_right != null:
 		%Camera3DRight.target_camera = player_right.camera
-	var me = %Players.get_node_or_null("Remote_" + str(multiplayer.get_unique_id()))
-	if me != null:
-		%Camera3DFull.target_camera = me.camera
+	if multiplayer.multiplayer_peer.get_connection_status() != MultiplayerPeer.CONNECTION_DISCONNECTED:
+		var me = %Players.get_node_or_null("Remote_" + str(multiplayer.get_unique_id()))
+		if me != null:
+			%Camera3DFull.target_camera = me.camera

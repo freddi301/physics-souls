@@ -8,7 +8,7 @@ func _process(_delta: float) -> void:
 	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		%StatusLabel.text = "Offline"
 	else:
-		if multiplayer.is_server():
+		if multiplayer.multiplayer_peer.get_connection_status() != MultiplayerPeer.CONNECTION_DISCONNECTED && multiplayer.is_server():
 			%StatusLabel.text = "Hosting"
 		else:
 			match multiplayer.multiplayer_peer.get_connection_status():
