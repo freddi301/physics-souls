@@ -64,10 +64,10 @@ func camera_physics_process(delta) -> void:
 # Body parts
 # ---
 
-@onready var torso_rigidbody = %TorsoRigidBody3D
-@onready var head_rigidbody = %HeadRigidBody3D
-@onready var right_hand_rigidbody = %RightHandRigidBody3D
-@onready var total_weight = torso_rigidbody.mass + head_rigidbody.mass + right_hand_rigidbody.mass
+@onready var torso_rigidbody: RigidBody3D = %TorsoRigidBody3D
+@onready var head_rigidbody: RigidBody3D = %HeadRigidBody3D
+@onready var right_hand_rigidbody: RigidBody3D = %RightHandRigidBody3D
+@onready var total_weight = torso_rigidbody.mass + head_rigidbody.mass
 
 # ---
 # Movement
