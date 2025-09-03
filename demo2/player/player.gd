@@ -5,17 +5,20 @@ const MoveRigidbodyToPosition = preload("res://demo2/physics/MoveRigidbodyToPosi
 const RotateRigidbodyToRotation = preload("res://demo2/physics/RotateRigidbodyToRotation.gd")
 
 @onready var commands = %Commands
-@onready var sword_rigidbody = %SwordRigidBody3D
 
 func _ready() -> void:
+	
 	if name == "Remote_" + str(multiplayer.get_unique_id()):
 		%Camera3D.current = true
 		%Commands.set_multiplayer_authority(multiplayer.get_unique_id())
+	
 	%IdLabel.text = name
+	
+	assert(total_weight == 80)
 
 func _physics_process(delta: float) -> void:
 	
-	#print(body_rigidbody.linear_velocity.length())
+	#print(torso_rigidbody.linear_velocity.length())
 	
 	camera_physics_process(delta)
 	
@@ -52,17 +55,25 @@ func camera_physics_process(delta) -> void:
 	
 	camera_pivot.rotation.y += commands.camera.y * camera_sensitivity * delta
 	camera_pivot.rotation.x += commands.camera.x * camera_sensitivity * delta
-	camera_pivot.global_position = body_rigidbody.global_position + camera_pivot_offset
+	camera_pivot.rotation.x = clamp(camera_pivot.rotation.x, -deg_to_rad(85), deg_to_rad(85))
+	camera_pivot.global_position = torso_rigidbody.global_position + camera_pivot_offset
 	
 	%Commands.rotation = get_camera_yaw_basis().get_rotation_quaternion()
+
+# ---
+# Body parts
+# ---
+
+@onready var torso_rigidbody = %TorsoRigidBody3D
+@onready var head_rigidbody = %HeadRigidBody3D
+@onready var right_hand_rigidbody = %RightHandRigidBody3D
+@onready var total_weight = torso_rigidbody.mass + head_rigidbody.mass + right_hand_rigidbody.mass
 
 # ---
 # Movement
 # ---
 
-@onready var body_rigidbody = %BodyRigidBody3D
 var leg_length = 1.0
-var total_weight = 80 # TODO calcualte summing body parts
 
 # ---
 # Horizontal movement
@@ -79,13 +90,13 @@ func do_horizontal_movement() -> void:
 	var movement_direction_world = get_camera_yaw_basis() * %Commands.movement
 	
 	var horizontal_movement = MoveRigidbodyToDirection.new()
-	horizontal_movement.linear_velocity = body_rigidbody.linear_velocity
+	horizontal_movement.linear_velocity = torso_rigidbody.linear_velocity
 	horizontal_movement.mass = total_weight
 	horizontal_movement.target_velocity = movement_direction_world * peak_movement_speed
 	horizontal_movement.max_acceleration = peak_movement_acceleration
 	#horizontal_movement.max_force = peak_movement_acceleration * total_weight
 
-	body_rigidbody.apply_central_impulse(horizontal_movement.get_impulse())
+	torso_rigidbody.apply_central_impulse(horizontal_movement.get_impulse())
 
 # ---
 # Vertical movement
@@ -98,28 +109,28 @@ var peak_jump_power = 4700
 
 func do_vertical_movement(ground_distance: float) -> void:
 	
-	body_rigidbody.apply_central_force(-body_rigidbody.get_gravity() * total_weight)
+	torso_rigidbody.apply_central_force(-torso_rigidbody.get_gravity() * total_weight)
 	
-	var antigravity_direction = -body_rigidbody.get_gravity().normalized()
-	var speed_along_antigravity = body_rigidbody.linear_velocity.dot(antigravity_direction)
+	var antigravity_direction = -torso_rigidbody.get_gravity().normalized()
+	var speed_along_antigravity = torso_rigidbody.linear_velocity.dot(antigravity_direction)
 	
 	var vertical_movement = MoveRigidbodyToPosition.new()
-	vertical_movement.current_position = body_rigidbody.global_position
+	vertical_movement.current_position = torso_rigidbody.global_position
 	vertical_movement.linear_velocity = antigravity_direction * speed_along_antigravity
 	vertical_movement.mass = total_weight
-	vertical_movement.target_position = body_rigidbody.global_position + antigravity_direction * (leg_length - ground_distance) * 0.9
+	vertical_movement.target_position = torso_rigidbody.global_position + antigravity_direction * (leg_length - ground_distance) * 0.9
 	vertical_movement.max_speed = peak_jump_speed
 	vertical_movement.max_acceleration = peak_jump_acceleration
 	vertical_movement.max_force = peak_jump_acceleration * total_weight
 	
-	body_rigidbody.apply_central_impulse(vertical_movement.get_impulse())
+	torso_rigidbody.apply_central_impulse(vertical_movement.get_impulse())
 
 func get_ground_distance_ray() -> float:
-	var space_state = body_rigidbody.get_world_3d().direct_space_state
-	var from = body_rigidbody.global_position
-	var to = from + body_rigidbody.get_gravity().normalized() * leg_length
+	var space_state = torso_rigidbody.get_world_3d().direct_space_state
+	var from = torso_rigidbody.global_position
+	var to = from + torso_rigidbody.get_gravity().normalized() * leg_length
 	var query = PhysicsRayQueryParameters3D.create(from, to)
-	query.exclude = [body_rigidbody]
+	query.exclude = [torso_rigidbody]
 	var result = space_state.intersect_ray(query)
 	if result:
 		return from.distance_to(result.position)
@@ -131,10 +142,10 @@ func get_ground_distance_ray() -> float:
 	#sphere_shape.radius = leg_length * 0.4
 	#var query := PhysicsShapeQueryParameters3D.new()
 	#query.shape = sphere_shape
-	#query.transform = Transform3D(Basis(), body_rigidbody.global_position)
-	#query.motion = body_rigidbody.get_gravity().normalized() * leg_length * 0.6
-	#query.exclude = [body_rigidbody]
-	#var space_state = body_rigidbody.get_world_3d().direct_space_state
+	#query.transform = Transform3D(Basis(), torso_rigidbody.global_position)
+	#query.motion = torso_rigidbody.get_gravity().normalized() * leg_length * 0.6
+	#query.exclude = [torso_rigidbody]
+	#var space_state = torso_rigidbody.get_world_3d().direct_space_state
 	#var result = space_state.cast_motion(query)
 	#if result[0] == 1 && result[1] == 1:
 		#return INF
@@ -152,12 +163,12 @@ var peak_angular_acceleration = deg_to_rad(2000)
 func do_angular_movement() -> void:
 	
 	var angular_movement = RotateRigidbodyToRotation.new()
-	angular_movement.current_rotation_quaternion = body_rigidbody.global_transform.basis.get_rotation_quaternion()
+	angular_movement.current_rotation_quaternion = torso_rigidbody.global_transform.basis.get_rotation_quaternion()
 	angular_movement.target_rotation_quaternion = %Commands.rotation
-	angular_movement.current_angular_velocity = body_rigidbody.angular_velocity
-	angular_movement.current_inertia = body_rigidbody.get_inverse_inertia_tensor().inverse()
+	angular_movement.current_angular_velocity = torso_rigidbody.angular_velocity
+	angular_movement.current_inertia = torso_rigidbody.get_inverse_inertia_tensor().inverse()
 	angular_movement.max_angular_speed = peak_angular_speed
 	angular_movement.max_angular_acceleration = peak_angular_acceleration
 	angular_movement.max_angular_force = peak_angular_acceleration * total_weight
 
-	body_rigidbody.apply_torque_impulse(angular_movement.get_impulse())
+	torso_rigidbody.apply_torque_impulse(angular_movement.get_impulse())

@@ -17,8 +17,6 @@ func start_server() -> void:
 	var error = peer.create_server(PORT, MAX_CLIENTS)
 	if !error:
 		multiplayer.multiplayer_peer = peer
-	else:
-		return
 	on_player_connected(1)
 	%SubViewportContainerLeft.hide()
 	%SubViewportContainerRight.hide()

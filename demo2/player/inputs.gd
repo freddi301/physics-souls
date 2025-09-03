@@ -42,6 +42,10 @@ func handle_keyboard() -> void:
 			camera_vector.y += 1
 		if Input.is_key_pressed(KEY_E):
 			camera_vector.y -= 1
+		if Input.is_key_pressed(KEY_R):
+			camera_vector.x += 1
+		if Input.is_key_pressed(KEY_F):
+			camera_vector.x -= 1
 		player.commands.camera = camera_vector
 
 func handle_joypad(device_id) -> void:
