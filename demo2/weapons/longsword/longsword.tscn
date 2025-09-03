@@ -1,0 +1,59 @@
+[gd_scene load_steps=9 format=3 uid="uid://b47tpg1n53dih"]
+
+[ext_resource type="Script" uid="uid://tmtlweh7o31x" path="res://demo2/RigidbodyMultiplayerSynchronizer.gd" id="1_8oxw3"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_mcbp8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hpcoo"]
+size = Vector3(0.05, 1, 0.05)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8oxw3"]
+points = PackedVector3Array(-0.025, -0.5, -0.025, -0.025, -0.5, 0.025, -0.025, 0.5, -0.025, 0.025, -0.5, -0.025, 0.025, -0.5, 0.025, -0.025, 0.5, 0.025, 0.025, 0.5, -0.025, 0.025, 0.5, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mcbp8"]
+size = Vector3(0.2, 0.05, 0.2)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_e4eh0"]
+points = PackedVector3Array(-0.1, -0.025, -0.1, -0.1, 0.025, -0.1, 0.1, -0.025, -0.1, -0.1, -0.025, 0.1, -0.1, 0.025, 0.1, 0.1, 0.025, -0.1, 0.1, -0.025, 0.1, 0.1, 0.025, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6iiup"]
+size = Vector3(0.05, 0.35, 0.05)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fa76l"]
+points = PackedVector3Array(-0.025, -0.175, -0.025, -0.025, -0.175, 0.025, -0.025, 0.174966, -0.025, 0.025, -0.175, -0.025, 0.025, -0.175, 0.025, -0.025, 0.174966, 0.025, 0.025, 0.174966, -0.025, 0.025, 0.174966, 0.025)
+
+[node name="Longsword" type="RigidBody3D"]
+mass = 1.5
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.5, 0)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_mcbp8")
+script = ExtResource("1_8oxw3")
+
+[node name="BladeMeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.905, 0)
+mesh = SubResource("BoxMesh_hpcoo")
+skeleton = NodePath("")
+
+[node name="BladeCollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.905, 0)
+shape = SubResource("ConvexPolygonShape3D_8oxw3")
+
+[node name="GuardMeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+mesh = SubResource("BoxMesh_mcbp8")
+skeleton = NodePath("")
+
+[node name="GuardCollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+shape = SubResource("ConvexPolygonShape3D_e4eh0")
+
+[node name="HiltMeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("BoxMesh_6iiup")
+skeleton = NodePath("")
+
+[node name="HiltCollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("ConvexPolygonShape3D_fa76l")

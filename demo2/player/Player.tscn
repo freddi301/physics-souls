@@ -1,9 +1,10 @@
-[gd_scene load_steps=15 format=3 uid="uid://bdjfatji1rirt"]
+[gd_scene load_steps=16 format=3 uid="uid://bdjfatji1rirt"]
 
 [ext_resource type="Script" uid="uid://bq6268gcvvbmm" path="res://demo2/player/player.gd" id="1_tgr2d"]
 [ext_resource type="Script" uid="uid://bkp3axh6yi7p" path="res://demo2/player/commands.gd" id="2_64m6b"]
 [ext_resource type="Script" uid="uid://cwso6ndpltkjg" path="res://demo2/player/inputs.gd" id="3_1iva8"]
 [ext_resource type="Script" uid="uid://tmtlweh7o31x" path="res://demo2/RigidbodyMultiplayerSynchronizer.gd" id="4_r41rc"]
+[ext_resource type="PackedScene" uid="uid://b47tpg1n53dih" path="res://demo2/weapons/longsword/longsword.tscn" id="5_at583"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1iva8"]
 properties/0/path = NodePath(".:position")
@@ -56,15 +57,13 @@ replication_config = SubResource("SceneReplicationConfig_1iva8")
 
 [node name="CameraPivotNode3D" type="Node3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 0.707106, 0.707106, 0, -0.707106, 0.707106, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 0.798635, 0.601814, 0, -0.601814, 0.798635, 0, 0.5, 0)
 
-[node name="Node3D" type="Node3D" parent="CameraPivotNode3D"]
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivotNode3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.316806, -0.316806)
-
-[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivotNode3D/Node3D"]
 spring_length = 1.2
 
-[node name="Camera3D" type="Camera3D" parent="CameraPivotNode3D/Node3D/SpringArm3D"]
+[node name="Camera3D" type="Camera3D" parent="CameraPivotNode3D/SpringArm3D"]
 unique_name_in_owner = true
 
 [node name="Inputs" type="Node" parent="." node_paths=PackedStringArray("player")]
@@ -123,3 +122,11 @@ outline_modulate = Color(0, 0, 0, 0.470588)
 text = "PlayerId"
 
 [node name="Weapons" type="Node3D" parent="."]
+
+[node name="Longsword" parent="Weapons" instance=ExtResource("5_at583")]
+transform = Transform3D(0.889037, -0.278828, 0.363136, -0.396043, -0.0704213, 0.915528, -0.229702, -0.957756, -0.173035, 0.366114, 0.590998, 0.0543899)
+
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="Weapons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.259539, 0)
+node_a = NodePath("../../BodyParts/TorsoRigidBody3D")
+node_b = NodePath("../Longsword")
