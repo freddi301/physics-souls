@@ -1,7 +1,5 @@
 # dev roadmap
 
-## move weapon
-
 ## Particles for hit with weapon (bigger for more damage)
 
 ## Make health indicator
@@ -11,6 +9,10 @@
 ## Make totla_wieght = body weight + equipment weight export getter
 
 ## Apply forces with mass quipment but force limit by body weight
+
+## fix multpylaer keyboard commands
+
+## Make the rigidbodymultiplyaersynchornizer more advanced with rpc and timestamp interpolation
 
 ## make stamina indicator
 

@@ -39,6 +39,8 @@ func _physics_process(delta: float) -> void:
 		
 		do_angular_movement()
 		
+		set_weapon_positioning()
+		
 		do_weapon_movement()
 
 # ---
@@ -195,7 +197,7 @@ func do_weapon_movement() -> void:
 	movement.gravity = weapon_rigidbody.get_gravity()
 	movement.target_position = torso_rigidbody.global_transform * commands.weapon_position
 	movement.max_speed = 15
-	movement.max_acceleration = 30
+	movement.max_acceleration = 50
 	movement.max_force = movement.max_acceleration * 2
 	
 	var impulse = movement.get_impulse()
@@ -204,7 +206,7 @@ func do_weapon_movement() -> void:
 	
 	var turning = RotateRigidbodyToRotation.new()
 	turning.current_rotation_quaternion = weapon_rigidbody.global_basis.get_rotation_quaternion()
-	turning.target_rotation_quaternion = torso_rigidbody.global_basis.get_rotation_quaternion() * commands.weapon_direction
+	turning.target_rotation_quaternion = torso_rigidbody.global_basis.get_rotation_quaternion() * commands.weapon_rotation
 	turning.current_angular_velocity = weapon_rigidbody.angular_velocity
 	turning.current_inertia = weapon_rigidbody.get_inverse_inertia_tensor().inverse()
 	turning.max_angular_speed = deg_to_rad(180 * (1 / 0.4))
@@ -212,5 +214,56 @@ func do_weapon_movement() -> void:
 	turning.max_angular_force = turning.max_angular_acceleration * 2
 	
 	weapon_rigidbody.apply_torque_impulse(turning.get_impulse())
-
 	
+# ---
+# Weapon moves
+# ---
+
+# TODO refactor to own file
+
+class WeaponPositioning:
+	var position: Vector3
+	var rotation: Quaternion
+	func _init(position: Vector3, rotation: Quaternion) -> void:
+		self.position = position
+		self.rotation = rotation
+
+func positionin_distance(positioning: WeaponPositioning) -> float:
+	print((weapon_rigidbody.global_basis.get_rotation_quaternion() * positioning.rotation.inverse()).get_angle())
+	var position_distance = (torso_rigidbody.global_transform * positioning.position).distance_to(weapon_rigidbody.global_position) / 1.2
+	var rotation_distance = (weapon_rigidbody.global_basis.get_rotation_quaternion() * ((torso_rigidbody.global_transform * Transform3D(positioning.rotation)).basis.get_rotation_quaternion()).inverse()).get_angle() / PI
+	return position_distance * rotation_distance
+
+func get_closest(positionings: Array):
+	var closest: WeaponPositioning = positionings[0]
+	for positioning in positionings:
+		if positionin_distance(positioning) < positionin_distance(closest):
+			closest = positioning
+	return closest
+
+var wp: WeaponPositioning:
+	set(value):
+		commands.weapon_position = value.position
+		commands.weapon_rotation = value.rotation
+
+
+var wp_a = WeaponPositioning.new(Vector3( 0.5,  0.4, -0.3), Quaternion(Vector3( 1, -1,  0).normalized(), deg_to_rad(90)))
+var wp_b = WeaponPositioning.new(Vector3(-0.5, -0.4, -0.3), Quaternion(Vector3( 0,  0,  1).normalized(), deg_to_rad(0)))
+var wp_c = WeaponPositioning.new(Vector3( 0.5,  0.4, -0.3), Quaternion(Vector3( 0,  0,  1).normalized(), deg_to_rad(0)))
+
+func set_weapon_positioning() -> void:
+	match commands.attack:
+		Commands.Attack.Square:
+			match commands.attack_stage:
+				0:
+					var closest = get_closest([wp_a, wp_b, wp_c])
+					match closest:
+						wp_a:
+							commands.attack_stage = 1
+							wp = wp_b
+						wp_b:
+							commands.attack_stage = 1
+							wp = wp_c
+						wp_c:
+							commands.attack_stage = 1
+							wp = wp_a
