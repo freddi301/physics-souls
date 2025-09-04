@@ -93,6 +93,7 @@ replication_config = SubResource("SceneReplicationConfig_64m6b")
 unique_name_in_owner = true
 mass = 80.0
 physics_material_override = SubResource("PhysicsMaterial_at583")
+continuous_cd = true
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="BodyParts/TorsoRigidBody3D"]
 replication_config = SubResource("SceneReplicationConfig_1xnum")

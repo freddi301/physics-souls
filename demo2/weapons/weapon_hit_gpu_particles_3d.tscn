@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://dvmedvjhkhsna"]
+
+[ext_resource type="Script" uid="uid://gvgvevx1rby7" path="res://demo2/weapons/weapon_hit_gpu_particles_3d.gd" id="1_o60ht"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_at583"]
+lifetime_randomness = 0.5
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_max = 2.0
+collision_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_at583"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1xnum"]
+material = SubResource("StandardMaterial3D_at583")
+size = Vector2(0.1, 0.1)
+orientation = 2
+
+[node name="WeaponHitGPUParticles3D" type="GPUParticles3D"]
+emitting = false
+amount = 12
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_at583")
+draw_pass_1 = SubResource("PlaneMesh_1xnum")
+script = ExtResource("1_o60ht")

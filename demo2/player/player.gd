@@ -133,8 +133,9 @@ func do_vertical_movement(ground: RigidbodyRaycastHit, ground_distance: float) -
 	vertical_movement.max_force = peak_jump_acceleration * total_weight
 	
 	var impulse = vertical_movement.get_impulse()
-	torso_rigidbody.apply_central_impulse(impulse)
-	ground.rigidbody.apply_impulse(-impulse, ground.offset) # TODO fix this
+	if ground.rigidbody.mass > 100: # ugly fix to not walk on swords
+		torso_rigidbody.apply_central_impulse(impulse)
+	#ground.rigidbody.apply_impulse(-impulse, ground.offset) # TODO fix this
 	
 	weapon_rigidbody.apply_central_impulse((impulse / total_weight) * weapon_rigidbody.mass)
 
@@ -229,7 +230,6 @@ class WeaponPositioning:
 		self.rotation = rotation
 
 func positionin_distance(positioning: WeaponPositioning) -> float:
-	print((weapon_rigidbody.global_basis.get_rotation_quaternion() * positioning.rotation.inverse()).get_angle())
 	var position_distance = (torso_rigidbody.global_transform * positioning.position).distance_to(weapon_rigidbody.global_position) / 1.2
 	var rotation_distance = (weapon_rigidbody.global_basis.get_rotation_quaternion() * ((torso_rigidbody.global_transform * Transform3D(positioning.rotation)).basis.get_rotation_quaternion()).inverse()).get_angle() / PI
 	return position_distance * rotation_distance
