@@ -54,24 +54,41 @@ func handle_keyboard_rotation() -> void:
 func handle_keyboard_weapon_movement() -> void:
 
 		if Input.is_key_pressed(KEY_K) && Input.is_key_pressed(KEY_L):
-			player.commands.weapon_position = Vector3(0.4, 0.4, -0.2)
+			player.commands.weapon_position = Vector3(0.4, 0.4, -0.3)
 		elif Input.is_key_pressed(KEY_K) && Input.is_key_pressed(KEY_J):
-			player.commands.weapon_position = Vector3(-0.4, 0.4, -0.2)
+			player.commands.weapon_position = Vector3(-0.4, 0.4, -0.3)
 		elif Input.is_key_pressed(KEY_K):
-			player.commands.weapon_position = Vector3(0, 0.8, -0.1)
+			player.commands.weapon_position = Vector3(0, 0.8, -0.3)
 		elif Input.is_key_pressed(KEY_I):
-			player.commands.weapon_position = Vector3(0, -0.1, -0.4)
+			player.commands.weapon_position = Vector3(0, -0.1, -0.3)
 		elif Input.is_key_pressed(KEY_J):
-			player.commands.weapon_position = Vector3(-0.6, 0, -0.2)
+			player.commands.weapon_position = Vector3(-0.6, 0, -0.3)
 		elif Input.is_key_pressed(KEY_L):
-			player.commands.weapon_position = Vector3(0.6, 0, -0.2)
+			player.commands.weapon_position = Vector3(0.6, 0, -0.3)
 		
-		if Input.is_key_pressed(KEY_O) && Input.is_key_pressed(KEY_U):
-			player.commands.weapon_direction = Quaternion(Vector3(1,0,0), deg_to_rad(-90))
+		if Input.is_key_pressed(KEY_Y) && Input.is_key_pressed(KEY_O) && Input.is_key_pressed(KEY_U):
+			player.commands.weapon_direction = Quaternion(Vector3(1,0,0), deg_to_rad(45))
+		elif Input.is_key_pressed(KEY_H) && Input.is_key_pressed(KEY_O) && Input.is_key_pressed(KEY_U):
+			player.commands.weapon_direction = Quaternion(Vector3(-1,0,0), deg_to_rad(45))
+		elif Input.is_key_pressed(KEY_O) && Input.is_key_pressed(KEY_U):
+			player.commands.weapon_direction = Quaternion(Vector3(0,0,0), deg_to_rad(85))
+		elif Input.is_key_pressed(KEY_Y) && Input.is_key_pressed(KEY_O):
+			player.commands.weapon_direction = Quaternion(Vector3(1,-1,0).normalized(), deg_to_rad(85))
+		elif Input.is_key_pressed(KEY_Y) && Input.is_key_pressed(KEY_U):
+			player.commands.weapon_direction = Quaternion(Vector3(1,1,0).normalized(), deg_to_rad(85))
+		elif Input.is_key_pressed(KEY_H) && Input.is_key_pressed(KEY_O):
+			player.commands.weapon_direction = Quaternion(Vector3(-1,-1,0).normalized(), deg_to_rad(85))
+		elif Input.is_key_pressed(KEY_H) && Input.is_key_pressed(KEY_U):
+			player.commands.weapon_direction = Quaternion(Vector3(-1,1,0).normalized(), deg_to_rad(85))
 		elif Input.is_key_pressed(KEY_O):
-			player.commands.weapon_direction = Quaternion(Vector3(0,0,1), deg_to_rad(-90))
+			player.commands.weapon_direction = Quaternion(Vector3(0,-1,0), deg_to_rad(85))
 		elif Input.is_key_pressed(KEY_U):
-			player.commands.weapon_direction = Quaternion(Vector3(0,0,1), deg_to_rad(90))
+			player.commands.weapon_direction = Quaternion(Vector3(0,1,0), deg_to_rad(85))
+		elif Input.is_key_pressed(KEY_Y):
+			player.commands.weapon_direction = Quaternion(Vector3(1,0,0), deg_to_rad(85))
+		elif Input.is_key_pressed(KEY_H):
+			player.commands.weapon_direction = Quaternion(Vector3(0,0,0), deg_to_rad(85))
+		
 
 func handle_joypad(device_id) -> void:
 	

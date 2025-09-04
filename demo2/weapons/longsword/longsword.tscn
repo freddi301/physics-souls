@@ -8,13 +8,13 @@
 size = Vector3(0.05, 1, 0.05)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8oxw3"]
-points = PackedVector3Array(-0.025, -0.5, -0.025, -0.025, -0.5, 0.025, -0.025, 0.5, -0.025, 0.025, -0.5, -0.025, 0.025, -0.5, 0.025, -0.025, 0.5, 0.025, 0.025, 0.5, -0.025, 0.025, 0.5, 0.025)
+points = PackedVector3Array(0.0305556, 0.503704, 0.0305556, -0.0287037, -0.503704, -0.0287037, -0.0287037, -0.503704, 0.0305556, -0.0287037, 0.503704, -0.0287037, 0.0305556, -0.503704, -0.0287037, 0.0305556, -0.503704, 0.0305556, -0.0287037, 0.503704, 0.0305556, 0.0305556, 0.503704, -0.0287037)
 
 [sub_resource type="BoxMesh" id="BoxMesh_mcbp8"]
 size = Vector3(0.2, 0.05, 0.2)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_e4eh0"]
-points = PackedVector3Array(-0.1, -0.025, -0.1, -0.1, 0.025, -0.1, 0.1, -0.025, -0.1, -0.1, -0.025, 0.1, -0.1, 0.025, 0.1, 0.1, 0.025, -0.1, 0.1, -0.025, 0.1, 0.1, 0.025, 0.1)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mcbp8"]
+points = PackedVector3Array(0.0926418, 0.025, 0.0926418, -0.0956303, -0.025, -0.0956303, -0.0956303, -0.025, 0.0956303, 0.0956303, -0.025, -0.0956303, -0.0926418, 0.025, -0.0926418, 0.0956303, -0.025, 0.0956303, -0.0926418, 0.025, 0.0926418, 0.0926418, 0.025, -0.0926418)
 
 [sub_resource type="BoxMesh" id="BoxMesh_6iiup"]
 size = Vector3(0.05, 0.35, 0.05)
@@ -29,24 +29,24 @@ replication_config = SubResource("SceneReplicationConfig_mcbp8")
 script = ExtResource("1_8oxw3")
 
 [node name="BladeMeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.560724, 0)
+transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0.002, -0.5)
 mesh = SubResource("BoxMesh_hpcoo")
 skeleton = NodePath("")
 
-[node name="BladeCollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.560724, 0)
+[node name="CollisionShape3D1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0.002, -0.5)
 shape = SubResource("ConvexPolygonShape3D_8oxw3")
 
 [node name="GuardMeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0357243, 0)
+transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, 0.025)
 mesh = SubResource("BoxMesh_mcbp8")
 skeleton = NodePath("")
 
-[node name="GuardCollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0357243, 0)
-shape = SubResource("ConvexPolygonShape3D_e4eh0")
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, 0.025)
+shape = SubResource("ConvexPolygonShape3D_mcbp8")
 
 [node name="HiltMeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.164276, 0)
+transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, 0.23)
 mesh = SubResource("BoxMesh_6iiup")
 skeleton = NodePath("")

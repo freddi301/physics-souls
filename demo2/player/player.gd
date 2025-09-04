@@ -72,14 +72,13 @@ func camera_physics_process(delta) -> void:
 # ---
 
 @onready var torso_rigidbody: RigidBody3D = %TorsoRigidBody3D
-@onready var head_rigidbody: RigidBody3D = %HeadRigidBody3D
-@onready var total_weight = torso_rigidbody.mass + head_rigidbody.mass
+@onready var total_weight = torso_rigidbody.mass
 
 # ---
 # Movement
 # ---
 
-var leg_length = 1.0
+var leg_length = 1.24
 
 # ---
 # Horizontal movement
@@ -208,8 +207,8 @@ func do_weapon_movement() -> void:
 	turning.target_rotation_quaternion = torso_rigidbody.global_basis.get_rotation_quaternion() * commands.weapon_direction
 	turning.current_angular_velocity = weapon_rigidbody.angular_velocity
 	turning.current_inertia = weapon_rigidbody.get_inverse_inertia_tensor().inverse()
-	turning.max_angular_speed = deg_to_rad(180 * (1 / 0.5))
-	turning.max_angular_acceleration = deg_to_rad(10000)
+	turning.max_angular_speed = deg_to_rad(180 * (1 / 0.4))
+	turning.max_angular_acceleration = deg_to_rad(7000)
 	turning.max_angular_force = turning.max_angular_acceleration * 2
 	
 	weapon_rigidbody.apply_torque_impulse(turning.get_impulse())

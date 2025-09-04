@@ -1,6 +1,11 @@
 extends MultiplayerSynchronizer
 
 func _ready():
+	
+	if !multiplayer.is_server():
+		var rigidbody = get_node("..") as RigidBody3D
+		rigidbody.process_mode = Node.PROCESS_MODE_DISABLED
+		rigidbody.disable_mode = CollisionObject3D.DISABLE_MODE_MAKE_STATIC
 
 	add_simple_property(NodePath(".:position"))
 	add_simple_property(NodePath(".:rotation"))
