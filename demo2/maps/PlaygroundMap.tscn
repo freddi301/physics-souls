@@ -1,15 +1,20 @@
-[gd_scene load_steps=16 format=3 uid="uid://npprkys2qy6l"]
+[gd_scene load_steps=17 format=3 uid="uid://npprkys2qy6l"]
 
 [ext_resource type="Script" uid="uid://tmtlweh7o31x" path="res://demo2/RigidbodyMultiplayerSynchronizer.gd" id="1_ow4uh"]
 [ext_resource type="PackedScene" uid="uid://bjj437130dm10" path="res://demo2/toys/ball.tscn" id="2_0elmy"]
 [ext_resource type="PackedScene" uid="uid://cw7ckordkle4u" path="res://demo2/toys/teeter-totter.tscn" id="3_020o4"]
 [ext_resource type="PackedScene" uid="uid://tlkmocpcwwit" path="res://demo2/toys/ramp.tscn" id="3_rs5a5"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ow4uh"]
+
+[sub_resource type="Sky" id="Sky_vmup3"]
+sky_material = SubResource("ProceduralSkyMaterial_ow4uh")
+
 [sub_resource type="Environment" id="Environment_mfidr"]
+background_mode = 2
+sky = SubResource("Sky_vmup3")
 
 [sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_hgd2q"]
-
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_vmup3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eegjj"]
 albedo_color = Color(0.801823, 0.709189, 0.591313, 1)
@@ -47,29 +52,13 @@ shadow_enabled = true
 
 [node name="Terrain" type="Node3D" parent="."]
 
-[node name="RigidBody3D" type="RigidBody3D" parent="Terrain"]
-mass = 10000.0
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Terrain/RigidBody3D"]
-replication_config = SubResource("SceneReplicationConfig_vmup3")
-script = ExtResource("1_ow4uh")
+[node name="RigidBody3D" type="StaticBody3D" parent="Terrain"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/RigidBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("BoxMesh_mfidr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/RigidBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-shape = SubResource("ConvexPolygonShape3D_hgd2q")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Terrain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.83049, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-mesh = SubResource("BoxMesh_mfidr")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/StaticBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("ConvexPolygonShape3D_hgd2q")
 

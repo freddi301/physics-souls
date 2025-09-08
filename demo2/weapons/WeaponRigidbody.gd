@@ -31,7 +31,6 @@ func check_colliding_damageables(state: PhysicsDirectBodyState3D) -> void:
 			contacts_position_sum += average_contact_position
 			
 			var contact_normal = state.get_contact_local_normal(contact_index)
-			var contact_impact = state.get_contact_impulse(contact_index)
 			var relative_velocity = state.get_contact_local_velocity_at_position(contact_index) - state.get_contact_collider_velocity_at_position(contact_index)
 			var impact_speed = relative_velocity.dot(contact_normal)
 			

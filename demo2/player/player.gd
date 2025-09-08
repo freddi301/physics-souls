@@ -27,19 +27,21 @@ func _physics_process(delta: float) -> void:
 	
 	camera_physics_process(delta)
 	
-	var ground = get_ground()
-	var ground_distance = ground.position.distance_to(torso_rigidbody.global_position) if ground != null else INF
+	if health_fraction > 0.0:
 	
-	if ground_distance <= leg_length:
-	
-		do_vertical_movement(ground, ground_distance)
+		var ground = get_ground()
+		var ground_distance = ground.position.distance_to(torso_rigidbody.global_position) if ground != null else INF
 		
-		do_horizontal_movement(ground)
+		if ground_distance <= leg_length:
 		
+			do_vertical_movement(ground, ground_distance)
+			
+			do_horizontal_movement(ground)
+			
 		do_angular_movement()
-		
+			
 		set_weapon_positioning()
-		
+			
 		do_weapon_movement()
 
 # ---
@@ -104,7 +106,8 @@ func do_horizontal_movement(ground: RigidbodyRaycastHit) -> void:
 
 	var impulse = horizontal_movement.get_impulse()
 	torso_rigidbody.apply_central_impulse(impulse)
-	ground.rigidbody.apply_impulse(-impulse, ground.offset)
+	if (ground.rigidbody is RigidBody3D):
+		ground.rigidbody.apply_impulse(-impulse, ground.offset)
 
 # ---
 # Vertical movement
@@ -132,14 +135,14 @@ func do_vertical_movement(ground: RigidbodyRaycastHit, ground_distance: float) -
 	vertical_movement.max_force = peak_jump_acceleration * total_weight
 	
 	var impulse = vertical_movement.get_impulse()
-	if ground.rigidbody.mass > 100: # ugly fix to not walk on swords
+	if ground.rigidbody is StaticBody3D || ground.rigidbody.mass > 100: # ugly fix to not walk on swords
 		torso_rigidbody.apply_central_impulse(impulse)
 	#ground.rigidbody.apply_impulse(-impulse, ground.offset) # TODO fix this
 	
 	weapon_rigidbody.apply_central_impulse((impulse / total_weight) * weapon_rigidbody.mass)
 
 class RigidbodyRaycastHit:
-	var rigidbody: RigidBody3D
+	var rigidbody: PhysicsBody3D
 	var position: Vector3
 	var offset: Vector3:
 		get:
@@ -153,7 +156,6 @@ func get_ground() -> RigidbodyRaycastHit:
 	query.exclude = [torso_rigidbody]
 	var result = space_state.intersect_ray(query)
 	if result:
-		assert(result.collider is RigidBody3D)
 		var hit = RigidbodyRaycastHit.new()
 		hit.rigidbody = result.collider
 		hit.position = result.position
@@ -246,9 +248,9 @@ var wp: WeaponPositioning:
 		commands.weapon_rotation = value.rotation
 
 
-var wp_a = WeaponPositioning.new(Vector3( 0.5,  0.4, -0.3), Quaternion(Vector3( 1, -1,  0).normalized(), deg_to_rad(90)))
-var wp_b = WeaponPositioning.new(Vector3(-0.5, -0.4, -0.3), Quaternion(Vector3( 0,  0,  1).normalized(), deg_to_rad(0)))
-var wp_c = WeaponPositioning.new(Vector3( 0.5,  0.4, -0.3), Quaternion(Vector3( 0,  0,  1).normalized(), deg_to_rad(0)))
+var wp_a = WeaponPositioning.new(Vector3( 0.5,  0.4, -0.4), Quaternion(Vector3( 1, -1,  0).normalized(), deg_to_rad(90)))
+var wp_b = WeaponPositioning.new(Vector3(-0.5, -0.4, -0.4), Quaternion(Vector3( 0,  0,  1).normalized(), deg_to_rad(0)))
+var wp_c = WeaponPositioning.new(Vector3( 0.5,  0.4, -0.4), Quaternion(Vector3( 0,  0,  1).normalized(), deg_to_rad(0)))
 
 func set_weapon_positioning() -> void:
 	match commands.attack:
@@ -266,3 +268,18 @@ func set_weapon_positioning() -> void:
 						wp_c:
 							commands.attack_stage = 1
 							wp = wp_a
+
+# ---
+# Health
+# ---
+
+@onready var health_indicator: MeshInstance3D = %HealthIndicator
+var max_health = 200
+var current_health = max_health
+var health_fraction: float:
+	get:
+		return current_health / max_health
+func change_health(health_delta: float) -> void:
+	current_health = clamp(current_health + health_delta, 0, max_health)
+	health_indicator.scale.x = health_fraction
+	health_indicator.scale.z = health_fraction

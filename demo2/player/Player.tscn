@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://bdjfatji1rirt"]
+[gd_scene load_steps=19 format=3 uid="uid://bdjfatji1rirt"]
 
 [ext_resource type="Script" uid="uid://bq6268gcvvbmm" path="res://demo2/player/player.gd" id="1_tgr2d"]
 [ext_resource type="Script" uid="uid://bkp3axh6yi7p" path="res://demo2/player/commands.gd" id="2_64m6b"]
@@ -28,9 +28,15 @@ properties/1/replication_mode = 2
 properties/2/path = NodePath(".:weapon_position")
 properties/2/spawn = true
 properties/2/replication_mode = 2
-properties/3/path = NodePath(".:weapon_direction")
+properties/3/path = NodePath(".:weapon_rotation")
 properties/3/spawn = true
-properties/3/replication_mode = 2
+properties/3/replication_mode = 1
+properties/4/path = NodePath(".:attack")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+properties/5/path = NodePath(".:attack_stage")
+properties/5/spawn = true
+properties/5/replication_mode = 1
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_at583"]
 friction = 0.8
@@ -38,6 +44,14 @@ bounce = 1.0
 absorbent = true
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1xnum"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1xnum"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l5eqo"]
+material = SubResource("StandardMaterial3D_1xnum")
+height = 0.1
 
 [sub_resource type="BoxMesh" id="BoxMesh_at583"]
 size = Vector3(0.225, 0.225, 0.225)
@@ -90,12 +104,13 @@ replication_config = SubResource("SceneReplicationConfig_64m6b")
 
 [node name="BodyParts" type="Node3D" parent="."]
 
-[node name="TorsoRigidBody3D" type="RigidBody3D" parent="BodyParts"]
+[node name="TorsoRigidBody3D" type="RigidBody3D" parent="BodyParts" node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 mass = 80.0
 physics_material_override = SubResource("PhysicsMaterial_at583")
 continuous_cd = true
 script = ExtResource("4_1xnum")
+player = NodePath("../..")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="BodyParts/TorsoRigidBody3D"]
 replication_config = SubResource("SceneReplicationConfig_1xnum")
@@ -107,6 +122,11 @@ transform = Transform3D(-1, -6.18173e-08, 6.18173e-08, 0, 0.707107, 0.707107, -8
 modulate = Color(1, 1, 1, 0.470588)
 outline_modulate = Color(0, 0, 0, 0.470588)
 text = "PlayerId"
+
+[node name="HealthIndicator" type="MeshInstance3D" parent="BodyParts/TorsoRigidBody3D"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.03423, 0)
+mesh = SubResource("CylinderMesh_l5eqo")
 
 [node name="HeadMeshInstance3D" type="MeshInstance3D" parent="BodyParts/TorsoRigidBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.439339, 0)
