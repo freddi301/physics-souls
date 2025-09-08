@@ -68,3 +68,6 @@ func _physics_process(delta: float) -> void:
 
 	rigidbody_a.apply_impulse(-impulse_vector)
 	rigidbody_b.apply_impulse( impulse_vector)
+	
+static func get_global_point_velocity(rigidbody: RigidBody3D, point: Vector3)->Vector3:
+	return rigidbody.linear_velocity + rigidbody.angular_velocity.cross(point - rigidbody.global_transform.origin)

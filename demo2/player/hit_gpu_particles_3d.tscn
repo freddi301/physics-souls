@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dvmedvjhkhsna"]
 
-[ext_resource type="Script" uid="uid://gvgvevx1rby7" path="res://demo2/weapons/weapon_hit_gpu_particles_3d.gd" id="1_o60ht"]
+[ext_resource type="Script" uid="uid://gvgvevx1rby7" path="res://demo2/player/hit_gpu_particles_3d.gd" id="1_nyhth"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_at583"]
 lifetime_randomness = 0.5
@@ -24,7 +24,7 @@ lifetime = 2.0
 one_shot = true
 explosiveness = 1.0
 fixed_fps = 60
-transform_align = 3
+transform_align = 1
 process_material = SubResource("ParticleProcessMaterial_at583")
 draw_pass_1 = SubResource("PlaneMesh_1xnum")
-script = ExtResource("1_o60ht")
+script = ExtResource("1_nyhth")

@@ -1,5 +1,6 @@
 extends Node3D
 
+const BodyPart = preload("res://demo2/player/BodyPart.gd")
 const Commands = preload("res://demo2/player/commands.gd")
 
 const MoveRigidbodyToDirection = preload("res://demo2/physics/MoveRigidbodyToDirection.gd")
@@ -23,8 +24,6 @@ func _ready() -> void:
 #@onready var physics_delta: float = 1.0 / Engine.physics_ticks_per_second
 
 func _physics_process(delta: float) -> void:
-	
-	#print(torso_rigidbody.linear_velocity.length())
 	
 	camera_physics_process(delta)
 	
@@ -73,7 +72,7 @@ func camera_physics_process(delta) -> void:
 # Body parts
 # ---
 
-@onready var torso_rigidbody: RigidBody3D = %TorsoRigidBody3D
+@onready var torso_rigidbody: BodyPart = %TorsoRigidBody3D
 @onready var total_weight = torso_rigidbody.mass
 
 # ---
