@@ -1,20 +1,20 @@
 [gd_scene load_steps=10 format=3 uid="uid://b47tpg1n53dih"]
 
-[ext_resource type="Script" uid="uid://tmtlweh7o31x" path="res://demo2/RigidbodyMultiplayerSynchronizer.gd" id="1_8oxw3"]
-[ext_resource type="Script" uid="uid://e11lwock33dn" path="res://demo2/weapons/WeaponRigidbody.gd" id="1_mcbp8"]
-[ext_resource type="Material" uid="uid://bgdvoq1qa3g10" path="res://demo2/weapons/longsword/steel_standard_material_3d.tres" id="3_e4eh0"]
+[ext_resource type="Script" uid="uid://e11lwock33dn" path="res://demo2/weapons/WeaponRigidbody.gd" id="1_pg8rd"]
+[ext_resource type="Script" uid="uid://tmtlweh7o31x" path="res://demo2/RigidbodyMultiplayerSynchronizer.gd" id="2_d15a6"]
+[ext_resource type="Material" uid="uid://bgdvoq1qa3g10" path="res://demo2/weapons/steel_standard_material_3d.tres" id="3_w3y0e"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_mcbp8"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_e4eh0"]
-material = ExtResource("3_e4eh0")
+material = ExtResource("3_w3y0e")
 size = Vector3(0.05, 1, 0.01)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_e4eh0"]
 points = PackedVector3Array(-0.025, -0.5, -0.005, -0.025, -0.5, 0.005, -0.025, 0.5, -0.005, 0.025, -0.5, -0.005, 0.025, -0.5, 0.005, -0.025, 0.5, 0.005, 0.025, 0.5, -0.005, 0.025, 0.5, 0.005)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_e4eh0"]
-material = ExtResource("3_e4eh0")
+material = ExtResource("3_w3y0e")
 top_radius = 0.06
 bottom_radius = 0.06
 height = 0.02
@@ -25,7 +25,7 @@ rings = 0
 points = PackedVector3Array(0.0519615, 0.01, 0.03, 0, 0.01, 0.06, 0.0519615, -0.01, 0.03, 0.0519615, 0.01, -0.0300117, 0, -0.01, 0.06, -0.0519615, 0.01, 0.0299883, 0.0519615, -0.01, -0.0300117, 0, 0.01, -0.06, -0.0519615, -0.01, 0.0299883, -0.0519615, 0.01, -0.03, 0, -0.01, -0.06, -0.0519615, -0.01, -0.03)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_6iiup"]
-material = ExtResource("3_e4eh0")
+material = ExtResource("3_w3y0e")
 top_radius = 0.025
 bottom_radius = 0.025
 height = 0.35
@@ -40,11 +40,11 @@ continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 16
 linear_damp_mode = 1
-script = ExtResource("1_mcbp8")
+script = ExtResource("1_pg8rd")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_mcbp8")
-script = ExtResource("1_8oxw3")
+script = ExtResource("2_d15a6")
 
 [node name="ReflectionProbe" type="ReflectionProbe" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)

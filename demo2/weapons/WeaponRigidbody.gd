@@ -12,7 +12,7 @@ func check_colliding_damageables(state: PhysicsDirectBodyState3D) -> void:
 	for contact_index in range(state.get_contact_count()):
 		
 		var collider = state.get_contact_collider_object(contact_index)
-		if not contact_indexes_by_collider.has(collider):
+		if !contact_indexes_by_collider.has(collider):
 			contact_indexes_by_collider[collider] = []
 		(contact_indexes_by_collider[collider] as Array).append(contact_index)
 		

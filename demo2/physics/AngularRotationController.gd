@@ -5,12 +5,16 @@ extends Node
 @export var max_angular_speed: float = deg_to_rad(180)
 @export var max_angular_acceleration: float = deg_to_rad(180) * 100
 @export var max_angular_force: float = deg_to_rad(180) * 100
+@export var enabled: bool = true
 
 @onready var expected_angular_velocity = rigidbody.angular_velocity
 
 const StoppingSpeed = preload("res://demo2/physics/StoppingSpeed.gd")
 
 func _physics_process(delta: float) -> void:
+	
+	if !enabled:
+		return
 	
 	assert(rigidbody is RigidBody3D)
 	assert(target_rotation is Quaternion)

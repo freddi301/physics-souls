@@ -1,6 +1,6 @@
 extends Control
 
-const MainScene = preload("res://demo2/main_scene.gd")
+const MainScene = preload("res://demo2/MainScene.gd")
 
 @export var main_scene : MainScene
 

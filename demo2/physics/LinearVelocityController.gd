@@ -4,10 +4,14 @@ extends Node
 @export var target_linear_velocity: Vector3 = Vector3.ZERO # direction * mas_speed
 @export var max_linear_acceleration: float = 100.0
 @export var max_linear_force: float = 100.0
+@export var enabled: bool = true
 
 @onready var expected_linear_velocity = rigidbody.linear_velocity
 
 func _physics_process(delta: float) -> void:
+	
+	if !enabled:
+		return
 	
 	assert(rigidbody is RigidBody3D)
 	assert(target_linear_velocity is Vector3)

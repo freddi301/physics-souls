@@ -18,9 +18,16 @@ config/features=PackedStringArray("4.4", "GL Compatibility")
 
 settings/addon_root_folder="res://addons/debug_draw_3d"
 
+[input]
+
+test={
+"deadzone": 0.2,
+"events": []
+}
+
 [physics]
 
-3d/physics_engine="Jolt Physics"
+3d/run_on_separate_thread=true
 common/physics_interpolation=true
 
 [rendering]

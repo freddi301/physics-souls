@@ -1,6 +1,6 @@
 extends Node3D
 
-const PlayerClass = preload("res://demo2/player/player.gd")
+const Player = preload("res://demo2/player/Player.gd")
 var PlayerScene = preload("res://demo2/player/Player.tscn")
 
 var DEBUG_INSTANCE_NAME = OS.get_cmdline_args()[1]
@@ -14,10 +14,14 @@ var MAX_CLIENTS = 8
 var LevelMapScene = preload("res://demo2/maps/PlaygroundMap.tscn")
 var current_map = null
 func load_map() -> void:
-	if current_map != null:
+	if current_map:
 		current_map.free()
 	current_map = LevelMapScene.instantiate()
 	add_child(current_map)
+
+@onready var sub_viewport_container_left: SubViewportContainer = %SubViewportContainerLeft
+@onready var sub_viewport_container_right: SubViewportContainer = %SubViewportContainerRight
+@onready var sub_viewport_container_full: SubViewportContainer = %SubViewportContainerFull
 
 func start_server() -> void:
 	stop()
@@ -26,9 +30,9 @@ func start_server() -> void:
 	if !error:
 		multiplayer.multiplayer_peer = peer
 	on_player_connected(1)
-	%SubViewportContainerLeft.hide()
-	%SubViewportContainerRight.hide()
-	%SubViewportContainerFull.show()
+	sub_viewport_container_left.hide()
+	sub_viewport_container_right.hide()
+	sub_viewport_container_full.show()
 
 func start_client() -> void:
 	stop()
@@ -36,26 +40,24 @@ func start_client() -> void:
 	var error = peer.create_client(IP_ADDRESS, PORT)
 	if !error:
 		multiplayer.multiplayer_peer = peer
-	else:
-		return
-	%SubViewportContainerLeft.hide()
-	%SubViewportContainerRight.hide()
-	%SubViewportContainerFull.show()
+	sub_viewport_container_left.hide()
+	sub_viewport_container_right.hide()
+	sub_viewport_container_full.show()
 
 func split_screen() -> void:
 	stop()
-	%SubViewportContainerLeft.show()
-	%SubViewportContainerRight.show()
-	%SubViewportContainerFull.hide()
+	sub_viewport_container_left.show()
+	sub_viewport_container_right.show()
+	sub_viewport_container_full.hide()
 	add_local_player(1)
 	add_local_player(2)
 
 func stop() -> void:
-	load_map()
-	for player_instance in $Players.get_children():
-		player_instance.free()
 	multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	for player_instance in players.get_children():
+		player_instance.free()
+	load_map()
 
 func _ready():
 	get_window().position.x = DEBUG_INSTANCE_POSITION_X.to_int()
@@ -64,32 +66,39 @@ func _ready():
 	multiplayer.peer_disconnected.connect(on_player_disconnected)
 	start_server()
 
+@onready var players: Node3D = %Players
+
 func on_player_connected(id):
 	if multiplayer.is_server():
-		var player_instance = PlayerScene.instantiate() as PlayerClass
+		var player_instance: Player = PlayerScene.instantiate()
 		player_instance.name = "Remote_" + str(id)
 		player_instance.position = Vector3(0, 5, 0)
-		%Players.add_child(player_instance)
+		players.add_child(player_instance)
 		player_instance.commands.set_multiplayer_authority(id)
 
 func add_local_player(id):
-	var player_instance = PlayerScene.instantiate() as PlayerClass
+	var player_instance: Player = PlayerScene.instantiate()
 	player_instance.name = "Local_" + str(id)
 	player_instance.position = Vector3(2 * id, 3, 0)
-	%Players.add_child(player_instance)
+	players.add_child(player_instance)
 		
 func on_player_disconnected(id):
 	if multiplayer.is_server():
-		%Players.get_node("Remote_" + str(id)).free()
+		players.get_node("Remote_" + str(id)).free()
+
+const CopyCamera3D = preload("res://demo2/camera/CopyCamera3D.gd")
+@onready var camera_left: CopyCamera3D = %Camera3DLeft
+@onready var camera_right: CopyCamera3D = %Camera3DRight
+@onready var camera_full: CopyCamera3D = %Camera3DFull
 
 func _physics_process(_delta: float) -> void:
-	var player_left = %Players.get_node_or_null("Local_1")
+	var player_left: Player = players.get_node_or_null("Local_1")
 	if player_left != null:
-		%Camera3DLeft.target_camera = player_left.camera
-	var player_right = %Players.get_node_or_null("Local_2")
+		camera_left.target_camera = player_left.camera.camera
+	var player_right: Player = players.get_node_or_null("Local_2")
 	if player_right != null:
-		%Camera3DRight.target_camera = player_right.camera
+		camera_right.target_camera = player_right.camera.camera
 	if multiplayer.multiplayer_peer.get_connection_status() != MultiplayerPeer.CONNECTION_DISCONNECTED:
-		var me = %Players.get_node_or_null("Remote_" + str(multiplayer.get_unique_id()))
+		var me: Player = players.get_node_or_null("Remote_" + str(multiplayer.get_unique_id()))
 		if me != null:
-			%Camera3DFull.target_camera = me.camera
+			camera_full.target_camera = me.camera.camera

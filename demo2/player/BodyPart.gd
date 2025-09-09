@@ -1,6 +1,6 @@
 extends RigidBody3D
 
-const Player = preload("res://demo2/player/player.gd")
+const Player = preload("res://demo2/player/Player.gd")
 
 @export var player: Player
 

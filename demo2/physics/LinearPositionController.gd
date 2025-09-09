@@ -5,12 +5,16 @@ extends Node
 @export var max_linear_speed: float = 1.0
 @export var max_linear_acceleration: float = 100.0
 @export var max_linear_force: float = 100.0
+@export var enabled: bool = true
 
 @onready var expected_linear_velocity = rigidbody.linear_velocity
 
 const StoppingSpeed = preload("res://demo2/physics/StoppingSpeed.gd")
 
 func _physics_process(delta: float) -> void:
+	
+	if !enabled:
+		return
 	
 	assert(rigidbody is RigidBody3D)
 	assert(target_position is Vector3)

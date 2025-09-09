@@ -1,12 +1,19 @@
 extends Node
 
-enum Attack {
-	Square
-}
+const Player = preload("res://demo2/player/Player.gd")
 
-@export var movement: Vector3 = Vector3.ZERO # world
-@export var rotation: Quaternion = Quaternion.IDENTITY # world
-@export var weapon_position: Vector3 = Vector3.FORWARD * 0.5
-@export var weapon_rotation: Quaternion = Quaternion(Vector3.RIGHT, deg_to_rad(-90))
-@export var attack: Attack
-@export var attack_stage: int
+@export var player: Player
+
+var camera_rotation: Quaternion = Quaternion.IDENTITY # world
+var torso_target_position: Vector3 # world
+var torso_target_rotation: Quaternion # world
+var weapon_target_position: Vector3 = Vector3.FORWARD * 0.5 # relative to torso
+var weapon_target_rotation: Quaternion = Quaternion.IDENTITY # relative to torso
+
+func _ready() -> void:
+	if player.is_remote_controlled_player:
+		set_multiplayer_authority(multiplayer.get_unique_id())
+
+func _physics_process(_delta: float) -> void:
+	if player.is_remote_controlled_player || player.is_splitscreen_player:
+		camera_rotation = player.camera.yaw_basis.get_rotation_quaternion()
