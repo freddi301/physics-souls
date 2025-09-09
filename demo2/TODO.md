@@ -1,15 +1,10 @@
 # dev roadmap
 
-## Make health indicator
-
-## Make longsword guard smaller
-
 ## add body position and rotation change for attacks
 commands.position - position to move torso
 commands.can_run - if movement should take priority over position (set by attack phases, usally phase 1)
 
 # doublke check how physics work
-Make experiments for physics like apply rmforce impulse same. Apply direction, apply to position, apply rotation
 For phys controllers, account and counter external physical forces, calculate them by estimated next position/velocity, this accounts for pushing objects and contrasting gravity
 For stopping velocity, make a check if engine correctly squares distance traveled under velocity
 

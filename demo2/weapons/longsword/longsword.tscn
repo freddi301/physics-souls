@@ -2,32 +2,35 @@
 
 [ext_resource type="Script" uid="uid://tmtlweh7o31x" path="res://demo2/RigidbodyMultiplayerSynchronizer.gd" id="1_8oxw3"]
 [ext_resource type="Script" uid="uid://e11lwock33dn" path="res://demo2/weapons/WeaponRigidbody.gd" id="1_mcbp8"]
+[ext_resource type="Material" uid="uid://bgdvoq1qa3g10" path="res://demo2/weapons/longsword/steel_standard_material_3d.tres" id="3_e4eh0"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_mcbp8"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mcbp8"]
-albedo_color = Color(0.950119, 0.950119, 0.950119, 1)
-metallic = 1.0
-roughness = 0.1
-rim_enabled = true
-clearcoat_enabled = true
-clearcoat_roughness = 0.05
-
 [sub_resource type="BoxMesh" id="BoxMesh_e4eh0"]
-material = SubResource("StandardMaterial3D_mcbp8")
+material = ExtResource("3_e4eh0")
 size = Vector3(0.05, 1, 0.01)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_e4eh0"]
 points = PackedVector3Array(-0.025, -0.5, -0.005, -0.025, -0.5, 0.005, -0.025, 0.5, -0.005, 0.025, -0.5, -0.005, 0.025, -0.5, 0.005, -0.025, 0.5, 0.005, 0.025, 0.5, -0.005, 0.025, 0.5, 0.005)
 
-[sub_resource type="BoxMesh" id="BoxMesh_mcbp8"]
-size = Vector3(0.2, 0.05, 0.2)
+[sub_resource type="CylinderMesh" id="CylinderMesh_e4eh0"]
+material = ExtResource("3_e4eh0")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.02
+radial_segments = 6
+rings = 0
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mcbp8"]
-points = PackedVector3Array(0.0926418, 0.025, 0.0926418, -0.0956303, -0.025, -0.0956303, -0.0956303, -0.025, 0.0956303, 0.0956303, -0.025, -0.0956303, -0.0926418, 0.025, -0.0926418, 0.0956303, -0.025, 0.0956303, -0.0926418, 0.025, 0.0926418, 0.0926418, 0.025, -0.0926418)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6iiup"]
+points = PackedVector3Array(0.0519615, 0.01, 0.03, 0, 0.01, 0.06, 0.0519615, -0.01, 0.03, 0.0519615, 0.01, -0.0300117, 0, -0.01, 0.06, -0.0519615, 0.01, 0.0299883, 0.0519615, -0.01, -0.0300117, 0, 0.01, -0.06, -0.0519615, -0.01, 0.0299883, -0.0519615, 0.01, -0.03, 0, -0.01, -0.06, -0.0519615, -0.01, -0.03)
 
-[sub_resource type="BoxMesh" id="BoxMesh_6iiup"]
-size = Vector3(0.05, 0.35, 0.05)
+[sub_resource type="CylinderMesh" id="CylinderMesh_6iiup"]
+material = ExtResource("3_e4eh0")
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.35
+radial_segments = 16
+rings = 0
 
 [node name="Longsword" type="RigidBody3D"]
 mass = 1.5
@@ -58,15 +61,15 @@ transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.371
 shape = SubResource("ConvexPolygonShape3D_e4eh0")
 
 [node name="GuardMeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, 0.025)
-mesh = SubResource("BoxMesh_mcbp8")
+transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, 0.0129828)
+mesh = SubResource("CylinderMesh_e4eh0")
 skeleton = NodePath("")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
-transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, 0.025)
-shape = SubResource("ConvexPolygonShape3D_mcbp8")
+[node name="GuardCollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, 0.0129828)
+shape = SubResource("ConvexPolygonShape3D_6iiup")
 
 [node name="HiltMeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, 0.23)
-mesh = SubResource("BoxMesh_6iiup")
+transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, 0.1992)
+mesh = SubResource("CylinderMesh_6iiup")
 skeleton = NodePath("")

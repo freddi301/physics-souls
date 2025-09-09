@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://bdjfatji1rirt"]
+[gd_scene load_steps=18 format=3 uid="uid://bdjfatji1rirt"]
 
 [ext_resource type="Script" uid="uid://bq6268gcvvbmm" path="res://demo2/player/player.gd" id="1_tgr2d"]
 [ext_resource type="Script" uid="uid://bkp3axh6yi7p" path="res://demo2/player/commands.gd" id="2_64m6b"]
@@ -37,11 +37,6 @@ properties/4/replication_mode = 1
 properties/5/path = NodePath(".:attack_stage")
 properties/5/spawn = true
 properties/5/replication_mode = 1
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_at583"]
-friction = 0.8
-bounce = 1.0
-absorbent = true
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1xnum"]
 
@@ -107,7 +102,6 @@ replication_config = SubResource("SceneReplicationConfig_64m6b")
 [node name="TorsoRigidBody3D" type="RigidBody3D" parent="BodyParts" node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 mass = 80.0
-physics_material_override = SubResource("PhysicsMaterial_at583")
 continuous_cd = true
 script = ExtResource("4_1xnum")
 player = NodePath("../..")

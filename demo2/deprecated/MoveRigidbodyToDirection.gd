@@ -1,7 +1,7 @@
 
 var linear_velocity: Vector3 # of rigidbody
 var mass: float # of rigidbody
-var target_velocity: Vector3 # direction * speed
+var target_velocity: Vector3 # direction * max_speed
 var max_acceleration: float = INF
 var max_force: float = INF
 
@@ -14,6 +14,6 @@ func get_impulse() -> Vector3:
 	if delta_velocity.length() > max_delta_velocity:
 		delta_velocity = delta_velocity.normalized() * max_delta_velocity
 	var impulse = delta_velocity * mass
-	if impulse.length() > max_force:
+	if impulse.length() > max_force * delta_time:
 		impulse = impulse.normalized() * max_force * delta_time
 	return impulse

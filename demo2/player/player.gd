@@ -3,8 +3,8 @@ extends Node3D
 const BodyPart = preload("res://demo2/player/BodyPart.gd")
 const Commands = preload("res://demo2/player/commands.gd")
 
-const MoveRigidbodyToDirection = preload("res://demo2/physics/MoveRigidbodyToDirection.gd")
-const MoveRigidbodyToPosition = preload("res://demo2/physics/MoveRigidbodyToPosition.gd")
+const MoveRigidbodyToDirection = preload("res://demo2/deprecated/MoveRigidbodyToDirection.gd")
+const MoveRigidbodyToPosition = preload("res://demo2/deprecated/MoveRigidbodyToPosition.gd")
 const RotateRigidbodyToRotation = preload("res://demo2/physics/RotateRigidbodyToRotation.gd")
 
 @onready var commands: Commands = %Commands

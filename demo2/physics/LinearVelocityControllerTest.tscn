@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dph3jc1gd8043"]
+
+[ext_resource type="Script" uid="uid://d0y44ybuemkrv" path="res://demo2/physics/LinearVelocityControllerTest.gd" id="1_e4u25"]
+
+[node name="VelocityControllerTest" type="Node3D"]
+script = ExtResource("1_e4u25")
