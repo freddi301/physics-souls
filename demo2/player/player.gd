@@ -5,7 +5,10 @@ const Commands = preload("res://demo2/player/commands.gd")
 
 const MoveRigidbodyToDirection = preload("res://demo2/deprecated/MoveRigidbodyToDirection.gd")
 const MoveRigidbodyToPosition = preload("res://demo2/deprecated/MoveRigidbodyToPosition.gd")
-const RotateRigidbodyToRotation = preload("res://demo2/physics/RotateRigidbodyToRotation.gd")
+const RotateRigidbodyToRotation = preload("res://demo2/deprecated/RotateRigidbodyToRotation.gd")
+
+const LinearPositionController = preload("res://demo2/physics/LinearPositionController.gd")
+const AngularRotationController = preload("res://demo2/physics/AngularRotationController.gd")
 
 @onready var commands: Commands = %Commands
 @onready var is_remote_controlled_player = name == "Remote_" + str(multiplayer.get_unique_id())
@@ -20,8 +23,8 @@ func _ready() -> void:
 	%IdLabel.text = name
 	
 	assert(total_weight == 80)
-
-#@onready var physics_delta: float = 1.0 / Engine.physics_ticks_per_second
+	
+	weapon_ready()
 
 func _physics_process(delta: float) -> void:
 	
@@ -42,7 +45,7 @@ func _physics_process(delta: float) -> void:
 			
 		set_weapon_positioning()
 			
-		do_weapon_movement()
+		weapon_physics_process(delta)
 
 # ---
 # Camera
@@ -78,6 +81,46 @@ func camera_physics_process(delta) -> void:
 @onready var total_weight = torso_rigidbody.mass
 
 # ---
+# Weapons
+# ---
+
+var reference_weapon_mass = 2.0 # heavy longsword, so the force remains same for different weight weapons 
+var weapon_speed_scale = 4.0 # helper to tweak gameplay speed
+var weapon_linear_speed = 1.0 * weapon_speed_scale # should take 1 sec from left to right
+var weapon_angular_speed = deg_to_rad(90) * weapon_speed_scale # should take 1 sec doing a 90deg turn
+var weapon_acceleration_scale = (1.0 / (1.0 / 60.0)) # (1.0 / delta) means goes to full speed in 1 frame
+var weapon_linear_acceleration = weapon_linear_speed * weapon_acceleration_scale
+var weapon_angular_acceleration = weapon_angular_speed * weapon_acceleration_scale
+
+@export var weapon_rigidbody: RigidBody3D
+@onready var weapon_linear_controller: LinearPositionController
+@onready var weapon_angular_controller: AngularRotationController
+
+func weapon_ready() -> void:
+	weapon_linear_controller = LinearPositionController.new()
+	weapon_linear_controller.rigidbody = weapon_rigidbody
+	add_child(weapon_linear_controller)
+	weapon_angular_controller = AngularRotationController.new()
+	weapon_angular_controller.rigidbody = weapon_rigidbody
+	add_child(weapon_angular_controller)
+
+func weapon_physics_process(delta: float) -> void:
+	
+	weapon_linear_controller.target_position = torso_rigidbody.global_transform * commands.weapon_position
+	weapon_linear_controller.max_linear_speed = weapon_linear_speed
+	weapon_linear_controller.max_linear_acceleration = weapon_linear_acceleration
+	weapon_linear_controller.max_linear_force = weapon_linear_acceleration * reference_weapon_mass
+	# TODO apply inverse impulse to torso
+	# TODO apply torso movement to weapon
+	
+	weapon_angular_controller.target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion() * commands.weapon_rotation
+	weapon_angular_controller.max_angular_speed = weapon_angular_speed
+	weapon_angular_controller.max_angular_acceleration = weapon_angular_acceleration
+	weapon_angular_controller.max_angular_force = weapon_angular_acceleration * reference_weapon_mass
+	# TODO apply inverse impulse to torso
+	# TODO apply torso movement to weapon
+
+# ---
 # Movement
 # ---
 
@@ -87,11 +130,8 @@ var leg_length = 1.24
 # Horizontal movement
 # ---
 
-# Husain Bolt
-var peak_movement_speed = 12.4
-var peak_movement_acceleration = 9.5
-var peak_movement_power = 2600
-var average_movement_power = 815
+var peak_movement_speed = weapon_linear_speed
+var peak_movement_acceleration = weapon_linear_acceleration
 	
 func do_horizontal_movement(ground: RigidbodyRaycastHit) -> void:
 	
@@ -113,10 +153,8 @@ func do_horizontal_movement(ground: RigidbodyRaycastHit) -> void:
 # Vertical movement
 # ---
 
-# D.J. Stephens
 var peak_jump_speed = 5
 var peak_jump_acceleration = 20
-var peak_jump_power = 4700
 
 func do_vertical_movement(ground: RigidbodyRaycastHit, ground_distance: float) -> void:
 	
@@ -167,9 +205,8 @@ func get_ground() -> RigidbodyRaycastHit:
 # Angular movement
 # ---
 
-# athletic turn
-var peak_angular_speed = deg_to_rad(600)
-var peak_angular_acceleration = deg_to_rad(2000)
+var peak_angular_speed = weapon_angular_speed
+var peak_angular_acceleration = weapon_angular_acceleration
 
 func do_angular_movement() -> void:
 	
@@ -184,39 +221,7 @@ func do_angular_movement() -> void:
 
 	torso_rigidbody.apply_torque_impulse(angular_movement.get_impulse())
 
-# ---
-# Weapons
-# ---
 
-@export var weapon_rigidbody: RigidBody3D
-
-func do_weapon_movement() -> void:
-	
-	var movement = MoveRigidbodyToPosition.new()
-	movement.current_position = weapon_rigidbody.global_position
-	movement.linear_velocity = weapon_rigidbody.linear_velocity - torso_rigidbody.linear_velocity
-	movement.mass = weapon_rigidbody.mass
-	movement.gravity = weapon_rigidbody.get_gravity()
-	movement.target_position = torso_rigidbody.global_transform * commands.weapon_position
-	movement.max_speed = 15
-	movement.max_acceleration = 50
-	movement.max_force = movement.max_acceleration * 2
-	
-	var impulse = movement.get_impulse()
-	weapon_rigidbody.apply_impulse(impulse, Vector3.ZERO)
-	#torso_rigidbody.apply_central_impulse(-impulse)
-	
-	var turning = RotateRigidbodyToRotation.new()
-	turning.current_rotation_quaternion = weapon_rigidbody.global_basis.get_rotation_quaternion()
-	turning.target_rotation_quaternion = torso_rigidbody.global_basis.get_rotation_quaternion() * commands.weapon_rotation
-	turning.current_angular_velocity = weapon_rigidbody.angular_velocity
-	turning.current_inertia = weapon_rigidbody.get_inverse_inertia_tensor().inverse()
-	turning.max_angular_speed = deg_to_rad(180 * (1 / 0.4))
-	turning.max_angular_acceleration = deg_to_rad(7000)
-	turning.max_angular_force = turning.max_angular_acceleration * 2
-	
-	weapon_rigidbody.apply_torque_impulse(turning.get_impulse())
-	
 # ---
 # Weapon moves
 # ---
@@ -274,8 +279,8 @@ func set_weapon_positioning() -> void:
 # ---
 
 @onready var health_indicator: MeshInstance3D = %HealthIndicator
-var max_health = 200
-var current_health = max_health
+var max_health: float = 200.0
+var current_health: float = max_health
 var health_fraction: float:
 	get:
 		return current_health / max_health

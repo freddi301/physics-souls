@@ -1,3 +1,4 @@
+# TODO recheck if get_discrete_approximate is enough
 
 static func get_continuous(acceleration: float, distance: float) -> float:
 	if acceleration <= 0.0 or distance <= 0.0:
@@ -13,7 +14,7 @@ static func get_discrete_approximate(acceleration: float, distance: float, delta
 	stopping_speed = max(0.0, stopping_speed)
 	return stopping_speed
 
-
+# this at the moment produces a lot of vibration
 static func get_discrete_iterative(acceleration: float, distance: float, delta: float, iterations: int = 8) -> float:
 	if acceleration <= 0.0 or distance <= 0.0 or delta <= 0.0:
 		return 0.0

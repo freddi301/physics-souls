@@ -103,6 +103,7 @@ replication_config = SubResource("SceneReplicationConfig_64m6b")
 unique_name_in_owner = true
 mass = 80.0
 continuous_cd = true
+linear_damp_mode = 1
 script = ExtResource("4_1xnum")
 player = NodePath("../..")
 

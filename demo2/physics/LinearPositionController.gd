@@ -28,11 +28,10 @@ func _physics_process(delta: float) -> void:
 	var linear_to_target = target_position - current_position
 	var linear_direction = linear_to_target.normalized()
 	var linear_distance = linear_to_target.length()
-	var stopping_speed = StoppingSpeed.new()
-	stopping_speed.acceleration = max_linear_acceleration
-	stopping_speed.distance = linear_distance
 	var target_linear_speed = StoppingSpeed.get_discrete_approximate(max_linear_acceleration, linear_distance, delta)
 	target_linear_speed = min(target_linear_speed, max_linear_speed)
+	var damping = clamp(linear_distance / (max_linear_acceleration / 4800), 0, 1)
+	target_linear_speed *= damping
 	var target_linear_velocity = linear_direction * target_linear_speed
 	var mass = rigidbody.mass
 	var delta_linear_velocity = target_linear_velocity - current_linear_velocity - external_delta_linear_velocity
