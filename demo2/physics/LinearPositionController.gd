@@ -8,6 +8,8 @@ extends Node
 
 @onready var expected_linear_velocity = rigidbody.linear_velocity
 
+const StoppingSpeed = preload("res://demo2/physics/StoppingSpeed.gd")
+
 func _physics_process(delta: float) -> void:
 	
 	assert(rigidbody is RigidBody3D)
@@ -26,7 +28,10 @@ func _physics_process(delta: float) -> void:
 	var linear_to_target = target_position - current_position
 	var linear_direction = linear_to_target.normalized()
 	var linear_distance = linear_to_target.length()
-	var target_linear_speed = stopping_speed_discrete_approximate(max_linear_acceleration, linear_distance, delta)
+	var stopping_speed = StoppingSpeed.new()
+	stopping_speed.acceleration = max_linear_acceleration
+	stopping_speed.distance = linear_distance
+	var target_linear_speed = StoppingSpeed.get_discrete_approximate(max_linear_acceleration, linear_distance, delta)
 	target_linear_speed = min(target_linear_speed, max_linear_speed)
 	var target_linear_velocity = linear_direction * target_linear_speed
 	var mass = rigidbody.mass
@@ -39,6 +44,7 @@ func _physics_process(delta: float) -> void:
 	if linear_impulse.length() > max_linear_impulse:
 		linear_impulse = linear_impulse.normalized() * max_linear_impulse
 	expected_linear_velocity = current_linear_velocity + linear_impulse / mass
+	rigidbody.apply_central_impulse(linear_impulse)
 	#print("---")
 	#print("current_position ", current_position)
 	#print("current_linear_velocity ", current_linear_velocity)
@@ -48,37 +54,3 @@ func _physics_process(delta: float) -> void:
 	#print("stopping_speed_continuous ", stopping_speed_continuous(max_linear_acceleration, linear_distance))
 	#print("stopping_speed_discrete_approximate ", stopping_speed_discrete_approximate(max_linear_acceleration, linear_distance, delta))
 	#print("stopping_speed_discrete_iterative ", stopping_speed_discrete_iterative(max_linear_acceleration, linear_distance, delta))
-	rigidbody.apply_central_impulse(linear_impulse)
-
-
-static func stopping_speed_continuous(acceleration: float, distance: float) -> float:
-	if acceleration <= 0.0 or distance <= 0.0:
-		return 0.0
-	return sqrt(2.0 * acceleration * distance)
-
-
-static func stopping_speed_discrete_approximate(acceleration: float, distance: float, delta: float) -> float:
-	if acceleration <= 0.0 or distance <= 0.0 or delta <= 0.0:
-		return 0.0
-	var acceleration_step = acceleration * delta
-	var stopping_speed = (-acceleration_step + sqrt(acceleration_step * acceleration_step + 8.0 * acceleration * distance)) * 0.5
-	stopping_speed = max(0.0, stopping_speed)
-	return stopping_speed
-
-
-static func stopping_speed_discrete_iterative(acceleration: float, distance: float, delta: float, iterations: int = 8) -> float:
-	if acceleration <= 0.0 or distance <= 0.0 or delta <= 0.0:
-		return 0.0
-	var stopping_speed = sqrt(2.0 * acceleration * distance)
-	for iteration_index in range(iterations):
-		var number_of_steps = int(round(stopping_speed / (acceleration * delta)))
-		if number_of_steps <= 0:
-			number_of_steps = 1
-		var corrected_stopping_speed = sqrt(
-			2.0 * acceleration * distance / (1.0 + 1.0 / float(number_of_steps))
-		)
-		if is_equal_approx(corrected_stopping_speed, stopping_speed):
-			stopping_speed = corrected_stopping_speed
-			break
-		stopping_speed = corrected_stopping_speed
-	return stopping_speed
