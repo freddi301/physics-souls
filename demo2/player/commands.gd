@@ -10,10 +10,10 @@ var torso_target_rotation: Quaternion # world
 var weapon_target_position: Vector3 = Vector3.FORWARD * 0.5 # relative to torso
 var weapon_target_rotation: Quaternion = Quaternion.IDENTITY # relative to torso
 
-func _ready() -> void:
+func _physics_process(_delta: float) -> void:
+	
 	if player.is_remote_controlled_player:
 		set_multiplayer_authority(multiplayer.get_unique_id())
-
-func _physics_process(_delta: float) -> void:
+	
 	if player.is_remote_controlled_player || player.is_splitscreen_player:
 		camera_rotation = player.camera.yaw_basis.get_rotation_quaternion()

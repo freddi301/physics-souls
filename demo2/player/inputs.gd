@@ -43,6 +43,7 @@ func handle_keyboard_movement() -> void:
 	if movement_magnitude > 0.0:
 		player.commands.torso_target_position = player.torso_rigidbody.global_position + player.commands.camera_rotation * movement_vector.normalized() * movement_magnitude * movement_displacement 
 	if Input.is_key_pressed(KEY_SHIFT) && Input.is_key_pressed(KEY_CTRL):
+		# TODO fix this for multiplayer, the rotation is weird
 		player.commands.torso_target_rotation = player.commands.camera_rotation
 
 func handle_keyboard_rotation() -> void:

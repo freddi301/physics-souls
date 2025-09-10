@@ -18,6 +18,10 @@ config/features=PackedStringArray("4.4", "GL Compatibility")
 
 settings/addon_root_folder="res://addons/debug_draw_3d"
 
+[dotnet]
+
+project/assembly_name="Physics Souls"
+
 [input]
 
 test={

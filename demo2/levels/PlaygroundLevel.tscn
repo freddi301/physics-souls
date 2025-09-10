@@ -1,9 +1,9 @@
 [gd_scene load_steps=17 format=3 uid="uid://npprkys2qy6l"]
 
-[ext_resource type="Script" uid="uid://tmtlweh7o31x" path="res://demo2/RigidbodyMultiplayerSynchronizer.gd" id="1_ow4uh"]
-[ext_resource type="PackedScene" uid="uid://bjj437130dm10" path="res://demo2/toys/ball.tscn" id="2_0elmy"]
-[ext_resource type="PackedScene" uid="uid://cw7ckordkle4u" path="res://demo2/toys/teeter-totter.tscn" id="3_020o4"]
-[ext_resource type="PackedScene" uid="uid://tlkmocpcwwit" path="res://demo2/toys/ramp.tscn" id="3_rs5a5"]
+[ext_resource type="PackedScene" uid="uid://bjj437130dm10" path="res://demo2/toys/ball.tscn" id="1_q2ir8"]
+[ext_resource type="PackedScene" uid="uid://tlkmocpcwwit" path="res://demo2/toys/ramp.tscn" id="2_16e4h"]
+[ext_resource type="PackedScene" uid="uid://cw7ckordkle4u" path="res://demo2/toys/teeter-totter.tscn" id="3_h4h56"]
+[ext_resource type="Script" uid="uid://tmtlweh7o31x" path="res://demo2/RigidbodyMultiplayerSynchronizer.gd" id="4_3c7s3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ow4uh"]
 
@@ -40,7 +40,7 @@ size = Vector3(10, 10, 5)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vmup3"]
 points = PackedVector3Array(-4.92488, -4.9245, -2.5, 0.146807, 4.70639, 2.46691, 0.146807, 4.70639, -2.38754, 4.92545, -4.92546, -2.5, 0.624762, -5, 2.46134, -4.77097, -4.77062, 2.5, 4.77154, -4.77155, 2.5, -0.147134, 4.70573, 2.46657, -0.147134, 4.70573, -2.3872, -4.70492, -4.40983, 2.46594, 4.70527, -4.41055, 2.46583, -4.70492, -4.40983, -2.38657, 4.70527, -4.41055, -2.38646)
 
-[node name="PlaygroundMap" type="Node3D"]
+[node name="PlaygroundLevel" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_mfidr")
@@ -62,13 +62,13 @@ mesh = SubResource("BoxMesh_mfidr")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("ConvexPolygonShape3D_hgd2q")
 
-[node name="Ball" parent="." instance=ExtResource("2_0elmy")]
+[node name="Ball" parent="." instance=ExtResource("1_q2ir8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.324383, 1.2603, -8.10154)
 
-[node name="Ramp" parent="." instance=ExtResource("3_rs5a5")]
+[node name="Ramp" parent="." instance=ExtResource("2_16e4h")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -11.6372, 1, -3.86105)
 
-[node name="Teeter-totter" parent="." instance=ExtResource("3_020o4")]
+[node name="Teeter-totter" parent="." instance=ExtResource("3_h4h56")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.03814, 0.555046, 0.547671)
 
 [node name="Wall" type="Node3D" parent="."]
@@ -85,7 +85,7 @@ shape = SubResource("ConvexPolygonShape3D_ow4uh")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Wall/RigidBody3D"]
 replication_config = SubResource("SceneReplicationConfig_m2ujc")
-script = ExtResource("1_ow4uh")
+script = ExtResource("4_3c7s3")
 
 [node name="SteepSlope" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9618, 6.26631, -15.1095)
@@ -104,4 +104,4 @@ shape = SubResource("ConvexPolygonShape3D_vmup3")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="SteepSlope/RigidBody3D"]
 replication_config = SubResource("SceneReplicationConfig_m2ujc")
-script = ExtResource("1_ow4uh")
+script = ExtResource("4_3c7s3")

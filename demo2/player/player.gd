@@ -62,10 +62,12 @@ const AngularRotationController = preload("res://demo2/physics/AngularRotationCo
 func weapon_ready() -> void:
 	
 	weapon_linear_controller = LinearPositionController.new()
+	weapon_linear_controller.name = "WeaponLinearPositionController"
 	weapon_linear_controller.rigidbody = weapon_rigidbody
 	add_child(weapon_linear_controller)
 	
 	weapon_angular_controller = AngularRotationController.new()
+	weapon_angular_controller.name = "WeaponAngularRotationController"
 	weapon_angular_controller.rigidbody = weapon_rigidbody
 	add_child(weapon_angular_controller)
 
@@ -104,10 +106,12 @@ var peak_movement_angular_force = peak_movement_angular_acceleration * body_weig
 func torso_ready() -> void:
 	
 	torso_linear_controller = LinearPositionController.new()
+	torso_linear_controller.name = "TorsoLinearPositionController"
 	torso_linear_controller.rigidbody = torso_rigidbody
 	add_child(torso_linear_controller)
 	
 	torso_angular_controller = AngularRotationController.new()
+	torso_angular_controller.name = "TorsoAngularRotationController"
 	torso_angular_controller.rigidbody = torso_rigidbody
 	add_child(torso_angular_controller)
 
@@ -125,7 +129,7 @@ func torso_physics_process(_delta: float) -> void:
 	
 	#var speed_along_antigravity = torso_rigidbody.linear_velocity.dot(-gravity_direction)
 	
-	# TODO linear position controller speed acceleration force should be global direction vectors
+	# TODO linear position controller speed acceleration force limits should be global direction vectors
 	
 	var target_ground = get_ground(commands.torso_target_position)
 	if target_ground:

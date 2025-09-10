@@ -16,8 +16,6 @@ Moves have stages
 Do the move that has the closest stage 0 positioning (based on weapon position, maybe on head_camera)
 Make the stages so you don't hit yourself
 
-## fix multpylaer keyboard commands
-
 ## Make the rigidbodymultiplyaersynchornizer more advanced with rpc and timestamp interpolation
 
 ## lock on system

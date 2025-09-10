@@ -11,10 +11,8 @@ extends Node
 # Damping factor (0 = no damping, 1 = full damping)
 @export_range(0, 1) var damping_factor: float = 0.1
 
-#@export var max_speed = INF TODO
 @export var max_acceleration = INF
 @export var max_force = INF
-#@export var max_power = INF TODO
 
 func _physics_process(delta: float) -> void:
 	

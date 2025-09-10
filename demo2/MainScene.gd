@@ -11,13 +11,16 @@ var IP_ADDRESS = "127.0.0.1"
 var PORT = 8084
 var MAX_CLIENTS = 8
 
-var LevelMapScene = preload("res://demo2/maps/PlaygroundMap.tscn")
-var current_map = null
-func load_map() -> void:
-	if current_map:
-		current_map.free()
-	current_map = LevelMapScene.instantiate()
-	add_child(current_map)
+var LevelScene = preload("res://demo2/levels/PlaygroundLevel.tscn")
+
+func load_level() -> void:
+	var instance_name = "Level"
+	var current_level = get_node_or_null("./" + instance_name)
+	if current_level:
+		current_level.free()
+	var level_instance = LevelScene.instantiate()
+	level_instance.name = instance_name
+	add_child(level_instance)
 
 @onready var sub_viewport_container_left: SubViewportContainer = %SubViewportContainerLeft
 @onready var sub_viewport_container_right: SubViewportContainer = %SubViewportContainerRight
@@ -57,7 +60,7 @@ func stop() -> void:
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	for player_instance in players.get_children():
 		player_instance.free()
-	load_map()
+	load_level()
 
 func _ready():
 	get_window().position.x = DEBUG_INSTANCE_POSITION_X.to_int()
