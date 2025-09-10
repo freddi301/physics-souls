@@ -131,6 +131,7 @@ func torso_physics_process(_delta: float) -> void:
 	
 	# TODO linear position controller speed acceleration force limits should be global direction vectors
 	
+	# TODO fix slopes
 	var target_ground = get_ground(commands.torso_target_position)
 	if target_ground:
 		var target_ground_distance = target_ground.contact_position.distance_to(commands.torso_target_position)

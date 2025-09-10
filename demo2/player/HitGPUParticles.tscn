@@ -1,6 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dvmedvjhkhsna"]
-
-[ext_resource type="Script" uid="uid://gvgvevx1rby7" path="res://demo2/player/hit_gpu_particles_3d.gd" id="1_nyhth"]
+[gd_scene load_steps=4 format=3 uid="uid://dvmedvjhkhsna"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_at583"]
 lifetime_randomness = 0.5
@@ -17,7 +15,7 @@ material = SubResource("StandardMaterial3D_at583")
 size = Vector2(0.1, 0.1)
 orientation = 2
 
-[node name="WeaponHitGPUParticles3D" type="GPUParticles3D"]
+[node name="HitGPUParticles3D" type="GPUParticles3D"]
 emitting = false
 amount = 12
 lifetime = 2.0
@@ -27,4 +25,3 @@ fixed_fps = 60
 transform_align = 1
 process_material = SubResource("ParticleProcessMaterial_at583")
 draw_pass_1 = SubResource("PlaneMesh_1xnum")
-script = ExtResource("1_nyhth")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://bdjfatji1rirt"]
+[gd_scene load_steps=20 format=3 uid="uid://bdjfatji1rirt"]
 
 [ext_resource type="Script" uid="uid://bq6268gcvvbmm" path="res://demo2/player/Player.gd" id="1_tgr2d"]
 [ext_resource type="Script" uid="uid://bkp3axh6yi7p" path="res://demo2/player/Commands.gd" id="2_64m6b"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://c1l6q4keny8ic" path="res://demo2/player/BodyPart.gd" id="4_1xnum"]
 [ext_resource type="Script" uid="uid://tmtlweh7o31x" path="res://demo2/RigidbodyMultiplayerSynchronizer.gd" id="4_r41rc"]
 [ext_resource type="PackedScene" uid="uid://b47tpg1n53dih" path="res://demo2/weapons/longsword/Longsword.tscn" id="5_at583"]
+[ext_resource type="PackedScene" uid="uid://dvmedvjhkhsna" path="res://demo2/player/HitGPUParticles.tscn" id="7_vl56f"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1iva8"]
 properties/0/path = NodePath(".:position")
@@ -100,13 +101,14 @@ replication_config = SubResource("SceneReplicationConfig_64m6b")
 
 [node name="BodyParts" type="Node3D" parent="."]
 
-[node name="TorsoRigidBody3D" type="RigidBody3D" parent="BodyParts" node_paths=PackedStringArray("player")]
+[node name="TorsoRigidBody3D" type="RigidBody3D" parent="BodyParts" node_paths=PackedStringArray("player", "particles")]
 unique_name_in_owner = true
 mass = 80.0
 continuous_cd = true
 linear_damp_mode = 1
 script = ExtResource("4_1xnum")
 player = NodePath("../..")
+particles = NodePath("HitGPUParticles3D")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="BodyParts/TorsoRigidBody3D"]
 replication_config = SubResource("SceneReplicationConfig_1xnum")
@@ -123,6 +125,8 @@ text = "PlayerId"
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.03423, 0)
 mesh = SubResource("CylinderMesh_l5eqo")
+
+[node name="HitGPUParticles3D" parent="BodyParts/TorsoRigidBody3D" instance=ExtResource("7_vl56f")]
 
 [node name="HeadMeshInstance3D" type="MeshInstance3D" parent="BodyParts/TorsoRigidBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.439339, 0)

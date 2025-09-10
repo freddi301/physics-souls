@@ -17,6 +17,7 @@ Do the move that has the closest stage 0 positioning (based on weapon position, 
 Make the stages so you don't hit yourself
 
 ## Make the rigidbodymultiplyaersynchornizer more advanced with rpc and timestamp interpolation
+inspiration https://gafferongames.com/
 
 ## lock on system
 - toggle lock on with right stick
