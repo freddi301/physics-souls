@@ -1,7 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://b47tpg1n53dih"]
+[gd_scene load_steps=10 format=3 uid="uid://b47tpg1n53dih"]
 
 [ext_resource type="Script" uid="uid://e11lwock33dn" path="res://demo2/weapons/WeaponRigidbody.gd" id="1_pg8rd"]
+[ext_resource type="Script" uid="uid://borka2hr8d6do" path="res://demo2/utils/EditorOnly.gd" id="2_pg8rd"]
 [ext_resource type="Material" uid="uid://bgdvoq1qa3g10" path="res://demo2/weapons/steel_standard_material_3d.tres" id="3_w3y0e"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_d15a6"]
+size = Vector3(0.1, 0.1, 0.1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_e4eh0"]
 material = ExtResource("3_w3y0e")
@@ -39,11 +43,12 @@ max_contacts_reported = 16
 linear_damp_mode = 1
 script = ExtResource("1_pg8rd")
 
-[node name="ReflectionProbe" type="ReflectionProbe" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
-update_mode = 1
-size = Vector3(0.02, 0.06, 1)
-box_projection = true
+[node name="Hints" type="Node3D" parent="."]
+script = ExtResource("2_pg8rd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Hints"]
+transform = Transform3D(-1, -8.74228e-08, 0, 8.74228e-08, -1, 0, 0, 0, 1, 0, 0, -0.5)
+mesh = SubResource("PrismMesh_d15a6")
 
 [node name="BladeMeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0.002, -0.5)
@@ -53,6 +58,12 @@ skeleton = NodePath("")
 [node name="BladeCollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0.002, -0.5)
 shape = SubResource("ConvexPolygonShape3D_e4eh0")
+
+[node name="BaldeReflectionProbe" type="ReflectionProbe" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+update_mode = 1
+size = Vector3(0.02, 0.06, 1)
+box_projection = true
 
 [node name="GuardMeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, 0.0129828)

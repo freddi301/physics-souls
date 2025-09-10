@@ -19,6 +19,7 @@ Make the stages so you don't hit yourself
 ## Make the rigidbodymultiplyaersynchornizer more advanced with rpc and timestamp interpolation or replay
 inspiration https://gafferongames.com/
 inspiration https://github.com/albertok/godot-rocket-league
+inspiration https://gitlab.com/snopek-games/godot-rollback-netcode
 
 ## lock on system
 - toggle lock on with right stick
