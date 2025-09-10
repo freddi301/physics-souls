@@ -1,12 +1,19 @@
-[gd_scene load_steps=5 format=3 uid="uid://bjj437130dm10"]
+[gd_scene load_steps=6 format=3 uid="uid://bjj437130dm10"]
 
 [ext_resource type="Script" uid="uid://d1slopnf5gftc" path="res://demo2/physics/MultiplayerRigidBody3D.gd" id="1_66dbf"]
+[ext_resource type="Shader" uid="uid://dfxkcvbmdfr7q" path="res://demo2/utils/placeholder_shader_material.gdshader" id="2_bsbed"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mfidr"]
-albedo_color = Color(0.869348, 0.387106, 0.38081, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hnw7n"]
+render_priority = 0
+shader = ExtResource("2_bsbed")
+shader_parameter/fill_color = Color(0.870588, 0.388235, 0.380392, 1)
+shader_parameter/primary_grid_size = 1.0
+shader_parameter/primary_line_color = Color(1, 1, 1, 1)
+shader_parameter/secondary_grid_size = 0.1
+shader_parameter/secondary_line_color = Color(1, 1, 1, 0.5)
 
 [sub_resource type="SphereMesh" id="SphereMesh_hgd2q"]
-material = SubResource("StandardMaterial3D_mfidr")
+material = SubResource("ShaderMaterial_hnw7n")
 radius = 1.0
 height = 2.0
 
