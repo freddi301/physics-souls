@@ -9,6 +9,7 @@ func _ready() -> void:
 	commands.torso_target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()
 
 func _physics_process(delta: float) -> void:
+	head_mesh.rotation = commands.camera_rotation.get_euler()
 	torso_physics_process(delta)
 	weapon_physics_process(delta)
 
@@ -40,6 +41,8 @@ var is_splitscreen_player: bool:
 var leg_length: float = 1.24
 var arm_length: float = 0.5
 var body_weight: float = 80.0
+
+@onready var head_mesh: MeshInstance3D = %HeadMeshInstance3D
 
 # ---
 # Weapons

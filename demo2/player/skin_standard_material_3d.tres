@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ct8jap1miyfn2"]
+
+[resource]
+albedo_color = Color(0.9, 0.675, 0.63, 1)
+metallic_specular = 0.7
+roughness = 0.7
+subsurf_scatter_enabled = true
+subsurf_scatter_strength = 0.4
+subsurf_scatter_skin_mode = true
+subsurf_scatter_transmittance_enabled = true

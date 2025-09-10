@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cr3nqdudtvpmy"]
+
+[ext_resource type="Shader" uid="uid://dfxkcvbmdfr7q" path="res://demo2/utils/placeholder_shader_material.gdshader" id="1_p3myp"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_p3myp")
+shader_parameter/fill_color = Color(0.2494, 0.31046, 0.86, 1)
+shader_parameter/primary_grid_size = 1.0
+shader_parameter/primary_line_color = Color(1, 1, 1, 1)
+shader_parameter/secondary_grid_size = 0.1
+shader_parameter/secondary_line_color = Color(0.5, 0.5, 0.5, 1)
