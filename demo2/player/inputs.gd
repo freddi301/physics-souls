@@ -5,7 +5,7 @@ const Commands = preload("res://demo2/player/Commands.gd")
 
 @export var player: Player
 
-var movement_displacement: float = 2.0
+var movement_displacement: float = 1.0
 
 func _input(event: InputEvent) -> void:
 	

@@ -1,9 +1,9 @@
-[gd_scene load_steps=17 format=3 uid="uid://npprkys2qy6l"]
+[gd_scene load_steps=16 format=3 uid="uid://npprkys2qy6l"]
 
 [ext_resource type="PackedScene" uid="uid://bjj437130dm10" path="res://demo2/toys/ball.tscn" id="1_q2ir8"]
 [ext_resource type="PackedScene" uid="uid://tlkmocpcwwit" path="res://demo2/toys/ramp.tscn" id="2_16e4h"]
 [ext_resource type="PackedScene" uid="uid://cw7ckordkle4u" path="res://demo2/toys/teeter-totter.tscn" id="3_h4h56"]
-[ext_resource type="Script" uid="uid://tmtlweh7o31x" path="res://demo2/RigidbodyMultiplayerSynchronizer.gd" id="4_3c7s3"]
+[ext_resource type="Script" uid="uid://d1slopnf5gftc" path="res://demo2/physics/MultiplayerRigidBody3D.gd" id="4_q2ir8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ow4uh"]
 
@@ -32,8 +32,6 @@ size = Vector3(10, 10, 5)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ow4uh"]
 points = PackedVector3Array(-4.92448, -4.92352, -2.5, 4.77059, 4.76966, 2.5, 4.77059, -4.76966, 2.5, 4.92448, 4.92352, -2.5, -4.77059, 4.76966, 2.5, 4.92448, -4.92352, -2.5, -4.92448, 4.92352, -2.5, -4.77059, -4.76966, 2.5)
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_m2ujc"]
-
 [sub_resource type="PrismMesh" id="PrismMesh_ow4uh"]
 size = Vector3(10, 10, 5)
 
@@ -52,13 +50,13 @@ shadow_enabled = true
 
 [node name="Terrain" type="Node3D" parent="."]
 
-[node name="RigidBody3D" type="StaticBody3D" parent="Terrain"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Terrain"]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/RigidBody3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/StaticBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("BoxMesh_mfidr")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/RigidBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/StaticBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("ConvexPolygonShape3D_hgd2q")
 
@@ -76,6 +74,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.19378, 5.34851, -13.5241)
 
 [node name="RigidBody3D" type="RigidBody3D" parent="Wall"]
 mass = 1000.0
+script = ExtResource("4_q2ir8")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wall/RigidBody3D"]
 mesh = SubResource("BoxMesh_ow4uh")
@@ -83,16 +82,13 @@ mesh = SubResource("BoxMesh_ow4uh")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall/RigidBody3D"]
 shape = SubResource("ConvexPolygonShape3D_ow4uh")
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Wall/RigidBody3D"]
-replication_config = SubResource("SceneReplicationConfig_m2ujc")
-script = ExtResource("4_3c7s3")
-
 [node name="SteepSlope" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9618, 6.26631, -15.1095)
 
 [node name="RigidBody3D" type="RigidBody3D" parent="SteepSlope"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
 mass = 1000.0
+script = ExtResource("4_q2ir8")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SteepSlope/RigidBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.31735, 0, 0)
@@ -101,7 +97,3 @@ mesh = SubResource("PrismMesh_ow4uh")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SteepSlope/RigidBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.31735, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_vmup3")
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="SteepSlope/RigidBody3D"]
-replication_config = SubResource("SceneReplicationConfig_m2ujc")
-script = ExtResource("4_3c7s3")

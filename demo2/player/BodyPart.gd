@@ -1,11 +1,12 @@
-extends RigidBody3D
+extends "res://demo2/physics/MultiplayerRigidBody3D.gd"
 
 const Player = preload("res://demo2/player/Player.gd")
 @export var player: Player
 @export var particles: GPUParticles3D
 	
 func on_damage(hit_position: Vector3, amount: float) -> void:
-	if amount < 5:
+	
+	if amount < 0.1:
 		return
 		
 	particles.global_position = hit_position

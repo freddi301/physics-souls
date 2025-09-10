@@ -9,9 +9,8 @@ func _ready() -> void:
 	commands.torso_target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()
 
 func _physics_process(delta: float) -> void:
-	if health_fraction > 0.0:
-		torso_physics_process(delta)
-		weapon_physics_process(delta)
+	torso_physics_process(delta)
+	weapon_physics_process(delta)
 
 # ---
 # Camera
@@ -45,7 +44,7 @@ var body_weight: float = 80.0
 var weapon_speed_scale: float = 4.0 # helper to tweak gameplay speed
 var weapon_linear_speed: float = 2.0 * arm_length * weapon_speed_scale # should take 1 sec from left to right
 var weapon_angular_speed: float = deg_to_rad(90) * weapon_speed_scale # should take 1 sec doing a 90deg turn
-var weapon_acceleration_scale: float = (1.0 / (1.0 / 60.0)) # (1.0 / delta) means goes to full speed in 1 frame
+var weapon_acceleration_scale: float = 1.0 / 0.2 #(1.0 / (1.0 / 60.0)) # (1.0 / delta) means goes to full speed in 1 frame
 var weapon_linear_acceleration: float = weapon_linear_speed * weapon_acceleration_scale
 var weapon_angular_acceleration: float = weapon_angular_speed * weapon_acceleration_scale
 var reference_weapon_mass: float = 2.0 # heavy longsword, so the force remains same for different weight weapons
@@ -73,6 +72,7 @@ func weapon_ready() -> void:
 
 func weapon_physics_process(_delta: float) -> void:
 	
+	weapon_linear_controller.enabled = health_fraction > 0.0
 	weapon_linear_controller.target_position = torso_rigidbody.global_transform * commands.weapon_target_position
 	weapon_linear_controller.max_linear_speed = weapon_linear_speed
 	weapon_linear_controller.max_linear_acceleration = weapon_linear_acceleration
@@ -80,6 +80,7 @@ func weapon_physics_process(_delta: float) -> void:
 	# TODO apply inverse impulse to torso
 	# TODO apply torso movement to weapon
 	
+	weapon_angular_controller.enabled = health_fraction > 0.0
 	weapon_angular_controller.target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion() * commands.weapon_target_rotation
 	weapon_angular_controller.max_angular_speed = weapon_angular_speed
 	weapon_angular_controller.max_angular_acceleration = weapon_angular_acceleration
@@ -124,7 +125,7 @@ func torso_physics_process(_delta: float) -> void:
 	var gravity = torso_rigidbody.get_gravity()
 	var gravity_direction = gravity.normalized()
 	
-	if is_on_ground:
+	if is_on_ground && health_fraction > 0.0:
 		torso_rigidbody.apply_central_force(-gravity * body_weight)
 	
 	#var speed_along_antigravity = torso_rigidbody.linear_velocity.dot(-gravity_direction)
@@ -138,12 +139,13 @@ func torso_physics_process(_delta: float) -> void:
 		var standing_offset = -gravity_direction * (leg_length * 0.8 - target_ground_distance) 
 		commands.torso_target_position += standing_offset
 	
-	torso_linear_controller.enabled = is_on_ground
+	torso_linear_controller.enabled = is_on_ground && health_fraction > 0.0
 	torso_linear_controller.target_position = commands.torso_target_position
 	torso_linear_controller.max_linear_speed = peak_horizontal_movement_linear_speed
 	torso_linear_controller.max_linear_acceleration = peak_horizontal_movement_linear_acceleration
 	torso_linear_controller.max_linear_force = peak_horizontal_movement_linear_acceleration * body_weight
 	
+	torso_linear_controller.enabled = health_fraction > 0.0
 	torso_angular_controller.target_rotation = commands.torso_target_rotation
 	torso_angular_controller.max_angular_speed = peak_movement_angular_speed
 	torso_angular_controller.max_angular_acceleration = peak_movement_angular_acceleration
@@ -180,7 +182,7 @@ func get_ground(from: Vector3) -> PhysicsBodyRaycastHit:
 
 @onready var health_indicator: MeshInstance3D = %HealthIndicator
 var max_health: float = 200.0
-var current_health: float = max_health
+@export var current_health: float = max_health
 var health_fraction: float:
 	get:
 		return current_health / max_health

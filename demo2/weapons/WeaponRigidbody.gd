@@ -1,4 +1,4 @@
-extends RigidBody3D
+extends "res://demo2/physics/MultiplayerRigidBody3D.gd"
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	

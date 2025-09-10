@@ -1,10 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://b47tpg1n53dih"]
+[gd_scene load_steps=8 format=3 uid="uid://b47tpg1n53dih"]
 
 [ext_resource type="Script" uid="uid://e11lwock33dn" path="res://demo2/weapons/WeaponRigidbody.gd" id="1_pg8rd"]
-[ext_resource type="Script" uid="uid://tmtlweh7o31x" path="res://demo2/RigidbodyMultiplayerSynchronizer.gd" id="2_d15a6"]
 [ext_resource type="Material" uid="uid://bgdvoq1qa3g10" path="res://demo2/weapons/steel_standard_material_3d.tres" id="3_w3y0e"]
-
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_mcbp8"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_e4eh0"]
 material = ExtResource("3_w3y0e")
@@ -41,10 +38,6 @@ contact_monitor = true
 max_contacts_reported = 16
 linear_damp_mode = 1
 script = ExtResource("1_pg8rd")
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
-replication_config = SubResource("SceneReplicationConfig_mcbp8")
-script = ExtResource("2_d15a6")
 
 [node name="ReflectionProbe" type="ReflectionProbe" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)

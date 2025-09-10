@@ -1,15 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://cw7ckordkle4u"]
+[gd_scene load_steps=6 format=3 uid="uid://cw7ckordkle4u"]
 
-[ext_resource type="Script" uid="uid://tmtlweh7o31x" path="res://demo2/RigidbodyMultiplayerSynchronizer.gd" id="1_18u8m"]
-
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_mvl2w"]
+[ext_resource type="Script" uid="uid://d1slopnf5gftc" path="res://demo2/physics/MultiplayerRigidBody3D.gd" id="1_18u8m"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_18u8m"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mvl2w"]
 points = PackedVector3Array(-0.5, -0.5, -0.5, 0.0146517, 0.470697, 0.470697, 0.0735213, 0.352957, 0.47061, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.0146517, 0.470697, -0.470697, 0.5, -0.5, 0.5, -0.0146517, 0.470697, 0.470697, 0.0146517, 0.470697, -0.470697)
-
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_hasfy"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_mvl2w"]
 size = Vector3(4, 0.1, 1)
@@ -21,9 +17,6 @@ points = PackedVector3Array(2.03175, 0.108712, 0.547619, -2.03175, -0.0817274, -
 
 [node name="BaseRigidBody3D" type="RigidBody3D" parent="."]
 mass = 100.0
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="BaseRigidBody3D"]
-replication_config = SubResource("SceneReplicationConfig_mvl2w")
 script = ExtResource("1_18u8m")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="BaseRigidBody3D"]
@@ -35,9 +28,6 @@ shape = SubResource("ConvexPolygonShape3D_mvl2w")
 [node name="StickRigidBody3D" type="RigidBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.619666, 0)
 mass = 10.0
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="StickRigidBody3D"]
-replication_config = SubResource("SceneReplicationConfig_hasfy")
 script = ExtResource("1_18u8m")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StickRigidBody3D"]
