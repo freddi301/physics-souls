@@ -30,15 +30,21 @@ func _physics_process(delta: float) -> void:
 	var current_angular_velocity: Vector3 = rigidbody.angular_velocity
 	var current_inertia: Basis = rigidbody.get_inverse_inertia_tensor().inverse()
 	var external_delta_angular_velocity = current_angular_velocity - expected_angular_velocity
+	external_delta_angular_velocity *= 0.0 # TODO reenable
 	if target_rotation.dot(current_rotation) < 0.0:
 		target_rotation = -target_rotation
 	var delta_rotation = target_rotation * current_rotation.inverse()
 	var angular_distance = delta_rotation.get_angle()
 	var rotation_axis = delta_rotation.get_axis()
+	#var target_angular_speed = StoppingSpeed.get_continuous(max_angular_acceleration, angular_distance)
+	#var target_angular_speed = StoppingSpeed.get_continuous_damped(max_angular_acceleration, angular_distance)
 	var target_angular_speed = StoppingSpeed.get_discrete_approximate(max_angular_acceleration, angular_distance, delta)
+	#var target_angular_speed = StoppingSpeed.get_discrete_iterative(max_angular_acceleration, angular_distance, delta)
 	target_angular_speed = min(target_angular_speed, max_angular_speed)
 	var target_angular_velocity = rotation_axis * target_angular_speed
-	var delta_angular_velocity = target_angular_velocity - current_angular_velocity - external_delta_angular_velocity
+	var damping = pow(clamp(angular_distance, 0.0, 0.2) * 5.0, 2) # TODO tune or remove this damping
+	target_angular_velocity *= damping
+	var delta_angular_velocity = target_angular_velocity - current_angular_velocity * 0.5 - external_delta_angular_velocity # TODO remove this damping current_angular_velocity * 0.5
 	var max_angular_delta = max_angular_acceleration * delta
 	if delta_angular_velocity.length() > max_angular_delta:
 		delta_angular_velocity = delta_angular_velocity.normalized() * max_angular_delta

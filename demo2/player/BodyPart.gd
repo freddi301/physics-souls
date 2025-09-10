@@ -10,7 +10,8 @@ func on_damage(hit_position: Vector3, amount: float) -> void:
 		return
 		
 	particles.global_position = hit_position
-	particles.amount = int(amount)
+	particles.amount = max(1, int(amount))
+	particles.emitting = true
 	particles.restart()
 	
 	player.change_health(-amount)

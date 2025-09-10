@@ -115,8 +115,8 @@ class CheckDistanceFormula extends Outer:
 	func check(time: float) -> void:
 		var current_speed = rigidbody.linear_velocity.length()
 		var expected_speed = time * acceleration
-		print("CURRENT SPEED ", current_speed)
-		print("EXPECTED SPEED ", expected_speed)
+		#print("CURRENT SPEED ", current_speed)
+		#print("EXPECTED SPEED ", expected_speed)
 		var current_distance = rigidbody.global_position.length()
 		var expected_continous_distance = 0.5 * acceleration * pow(time, 2)
 		var expected_discrete_distance = expected_continous_distance * (1.0 + 1.0 / (round(time / outer.physics_delta) if time > 0 else 1))
