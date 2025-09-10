@@ -9,7 +9,7 @@ func _ready() -> void:
 	commands.torso_target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()
 
 func _physics_process(delta: float) -> void:
-	head_mesh.rotation = commands.camera_rotation.get_euler()
+	head_mesh.global_rotation = commands.camera_rotation.get_euler()
 	torso_physics_process(delta)
 	weapon_physics_process(delta)
 
