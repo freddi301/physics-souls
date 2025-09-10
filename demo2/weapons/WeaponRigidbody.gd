@@ -36,8 +36,11 @@ func check_colliding_damageables(state: PhysicsDirectBodyState3D) -> void:
 			
 			var impact_energy = 0.5 * mass * pow(impact_speed, 2)
 			
+			# this accounts for impact or press damage
 			if impact_speed < 0: # body is entering
 				impact_energy_sum += impact_energy
+			# TODO encode thrust damage
+			# TODO encode cut damage
 		
 		var total_impact_energy = impact_energy_sum / contact_indexes.size()
 		

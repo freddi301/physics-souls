@@ -58,8 +58,8 @@ func split_screen() -> void:
 func stop() -> void:
 	multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
-	for player_instance in players.get_children():
-		player_instance.free()
+	for player in players.get_children():
+		player.free()
 	load_level()
 
 func _ready():
@@ -67,23 +67,24 @@ func _ready():
 	get_window().position.y = DEBUG_INSTANCE_POSITION_Y.to_int()
 	multiplayer.peer_connected.connect(on_player_connected)
 	multiplayer.peer_disconnected.connect(on_player_disconnected)
+	players.child_entered_tree.connect(on_player_added)
 	start_server()
 
 @onready var players: Node3D = %Players
 
 func on_player_connected(id):
 	if multiplayer.is_server():
-		var player_instance: Player = PlayerScene.instantiate()
-		player_instance.name = "Remote_" + str(id)
-		player_instance.position = Vector3(0, 5, 0)
-		players.add_child(player_instance)
-		player_instance.commands.set_multiplayer_authority(id)
+		var player: Player = PlayerScene.instantiate()
+		player.name = "Remote_" + str(id)
+		player.position = Vector3(0, 5, 0)
+		players.add_child(player)
+		player.commands.set_multiplayer_authority(id)
 
 func add_local_player(id):
-	var player_instance: Player = PlayerScene.instantiate()
-	player_instance.name = "Local_" + str(id)
-	player_instance.position = Vector3(2 * id, 3, 0)
-	players.add_child(player_instance)
+	var player: Player = PlayerScene.instantiate()
+	player.name = "Local_" + str(id)
+	player.position = Vector3(2 * id, 3, 0)
+	players.add_child(player)
 		
 func on_player_disconnected(id):
 	if multiplayer.is_server():
@@ -94,14 +95,12 @@ const CopyCamera3D = preload("res://demo2/camera/CopyCamera3D.gd")
 @onready var camera_right: CopyCamera3D = %Camera3DRight
 @onready var camera_full: CopyCamera3D = %Camera3DFull
 
-func _physics_process(_delta: float) -> void:
-	var player_left: Player = players.get_node_or_null("Local_1")
-	if player_left != null:
-		camera_left.target_camera = player_left.camera.camera
-	var player_right: Player = players.get_node_or_null("Local_2")
-	if player_right != null:
-		camera_right.target_camera = player_right.camera.camera
+func on_player_added(player: Player) -> void:
+	await get_tree().process_frame # wait for child _ready() is done
+	if player.name == "Local_1":
+		camera_left.target_camera = player.camera.camera
+	if player.name == "Local_2":
+		camera_right.target_camera = player.camera.camera
 	if multiplayer.multiplayer_peer.get_connection_status() != MultiplayerPeer.CONNECTION_DISCONNECTED:
-		var me: Player = players.get_node_or_null("Remote_" + str(multiplayer.get_unique_id()))
-		if me != null:
-			camera_full.target_camera = me.camera.camera
+		if player.name == "Remote_" + str(multiplayer.get_unique_id()):
+			camera_full.target_camera = player.camera.camera

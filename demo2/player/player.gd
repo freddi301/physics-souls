@@ -26,8 +26,12 @@ const PlayerCamera = preload("res://demo2/player/PlayerCamera.gd")
 const Commands = preload("res://demo2/player/Commands.gd")
 
 @onready var commands: Commands = %Commands
-@onready var is_remote_controlled_player = name == "Remote_" + str(multiplayer.get_unique_id())
-@onready var is_splitscreen_player = name.substr(0, 6) == "Local_"
+var is_remote_controlled_player: bool:
+	get:
+		return name == "Remote_" + str(multiplayer.get_unique_id())
+var is_splitscreen_player: bool:
+	get:
+		return name.substr(0, 6) == "Local_"
 
 # ---
 # Body parts
