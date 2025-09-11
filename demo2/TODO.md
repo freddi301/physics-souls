@@ -1,12 +1,13 @@
 # dev roadmap
 
+## refactor angularrotationconroller as in linearcontroller
+
 ## add body position and rotation, camera rotation change for attacks
 
 ## refactor game speed
 Base movement speed and acceleration based on zornhau, 180deg sword rotation (90h+90v), 1 meter sword handle movement, 90sdeg body rotation, 1m body movement, must happen in 1sec, 1/4 accelerate, 1/4 decelerate, 2/4 Max speed. The sword force for movement and rotation is relative to the body, but add body speed mass over so if sword is still respect to body the sword pushes with whole body force. So sword actual speed is based relative to the body 
 
 ## refactor physics
-Fix linear and angular controllers for rapier
 Apply angular velocity from torso to weapon
 Forces on weapon on position ZERO (handle)
 Optionally Redo the torque forces for weapon (calculate the force to apply from handle)

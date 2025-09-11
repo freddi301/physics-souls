@@ -57,7 +57,7 @@ var weapon_acceleration_scale: float = 1.0 / 0.5  # (1.0 / 0.2) means goes to fu
 var weapon_linear_acceleration: float = weapon_linear_speed * weapon_acceleration_scale
 var weapon_angular_acceleration: float = weapon_angular_speed * weapon_acceleration_scale
 var reference_weapon_mass: float = 2.0 # heavy longsword, so the force remains same for different weight weapons
-var weapon_linear_force: float = weapon_linear_acceleration * reference_weapon_mass
+var weapon_linear_force: float = weapon_linear_acceleration * reference_weapon_mass + 9.8 * reference_weapon_mass
 var weapon_angular_force: float = weapon_angular_acceleration * reference_weapon_mass
 
 const LinearPositionController = preload("res://demo2/physics/LinearPositionController.gd")
@@ -175,7 +175,7 @@ func get_ground(from: Vector3) -> PhysicsBodyRaycastHit:
 	var gravity_direction = torso_rigidbody.get_gravity().normalized()
 	var to = from + gravity_direction * 100
 	var query = PhysicsRayQueryParameters3D.create(from, to)
-	query.exclude = [torso_rigidbody]
+	query.exclude = [torso_rigidbody, weapon_rigidbody]
 	var result = space_state.intersect_ray(query)
 	if result:
 		var hit = PhysicsBodyRaycastHit.new()
