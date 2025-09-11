@@ -9,7 +9,7 @@ extends Node
 
 @onready var expected_angular_velocity = rigidbody.angular_velocity
 
-const StoppingSpeed = preload("res://demo2/physics/StoppingSpeed.gd")
+const StoppingSpeed = preload("res://demo2/physics/Stopping.gd")
 
 func _physics_process(delta: float) -> void:
 	
@@ -22,7 +22,7 @@ func _physics_process(delta: float) -> void:
 	assert(max_angular_acceleration >= 0.0)
 	assert(max_angular_force >= 0.0)
 	
-	# TODO optionally implemnt formulas for objects with damping
+	# TODO optionally implement formulas for objects with damping
 	assert(rigidbody.linear_damp == 0.0)
 	assert(rigidbody.linear_damp_mode == RigidBody3D.DAMP_MODE_REPLACE)
 	
@@ -38,7 +38,7 @@ func _physics_process(delta: float) -> void:
 	var rotation_axis = delta_rotation.get_axis()
 	#var target_angular_speed = StoppingSpeed.get_continuous(max_angular_acceleration, angular_distance)
 	#var target_angular_speed = StoppingSpeed.get_continuous_damped(max_angular_acceleration, angular_distance)
-	var target_angular_speed = StoppingSpeed.get_discrete_approximate(max_angular_acceleration, angular_distance, delta)
+	var target_angular_speed = StoppingSpeed.get_speed_discrete(max_angular_acceleration, angular_distance, delta)
 	#var target_angular_speed = StoppingSpeed.get_discrete_iterative(max_angular_acceleration, angular_distance, delta)
 	target_angular_speed = min(target_angular_speed, max_angular_speed)
 	var target_angular_velocity = rotation_axis * target_angular_speed
@@ -54,4 +54,3 @@ func _physics_process(delta: float) -> void:
 		torque_impulse = torque_impulse.normalized() * max_angular_impulse
 	expected_angular_velocity = current_angular_velocity + torque_impulse * current_inertia.inverse()
 	rigidbody.apply_torque_impulse(torque_impulse)
-	#print("current_rotation ", current_rotation.get_euler() * (180.0 / PI))
