@@ -99,7 +99,7 @@ func weapon_physics_process(_delta: float) -> void:
 	
 	weapon_linear_controller.enabled = is_weapon_nearby && is_alive
 	weapon_linear_controller.target_position = torso_rigidbody.global_transform * commands.weapon_target_position
-	weapon_linear_controller.max_linear_speed = weapon_linear_speed # TODO make this vector3, and add torso speed because weapon is moving respect to torso
+	weapon_linear_controller.max_linear_velocity = Vector3.ONE * weapon_linear_speed
 	weapon_linear_controller.max_linear_acceleration = weapon_linear_acceleration
 	weapon_linear_controller.max_linear_force = weapon_linear_force
 	# TODO apply inverse impulse to torso
@@ -168,7 +168,7 @@ func torso_physics_process(_delta: float) -> void:
 	
 	torso_linear_controller.enabled = is_on_ground && is_alive
 	torso_linear_controller.target_position = commands.torso_target_position
-	torso_linear_controller.max_linear_speed = movement_linear_speed
+	torso_linear_controller.max_linear_velocity = Vector3.ONE * movement_linear_speed
 	torso_linear_controller.max_linear_acceleration = movement_linear_acceleration
 	torso_linear_controller.max_linear_force = movement_linear_force
 	
