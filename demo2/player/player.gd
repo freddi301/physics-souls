@@ -80,6 +80,7 @@ func weapon_ready() -> void:
 	
 	weapon_linear_controller = LinearPositionController.new()
 	weapon_linear_controller.name = "WeaponLinearPositionController"
+	weapon_linear_controller.parent_rigidbody = torso_rigidbody
 	weapon_linear_controller.rigidbody = weapon_rigidbody
 	add_child(weapon_linear_controller)
 	

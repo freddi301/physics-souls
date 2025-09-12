@@ -3,6 +3,7 @@ extends Node
 const MathUtils = preload("res://demo2/utils/MathUtils.gd")
 const Stopping = preload("res://demo2/physics/Stopping.gd")
 
+@export var parent_rigidbody: RigidBody3D
 @export var rigidbody: RigidBody3D
 @export var target_position: Vector3
 @export var max_linear_velocity: Vector3 = Vector3.ONE
@@ -10,7 +11,13 @@ const Stopping = preload("res://demo2/physics/Stopping.gd")
 @export var max_linear_force: float = 100.0
 @export var enabled: bool = true
 
-@onready var expected_linear_velocity: Vector3 = rigidbody.linear_velocity
+var current_linear_velocity: Vector3:
+	get:
+		if parent_rigidbody:
+			return rigidbody.linear_velocity - parent_rigidbody.linear_velocity
+		return rigidbody.linear_velocity
+
+@onready var expected_linear_velocity: Vector3 = current_linear_velocity
 
 func _physics_process(delta: float) -> void:
 	
@@ -25,14 +32,13 @@ func _physics_process(delta: float) -> void:
 	assert(rigidbody.linear_damp_mode == RigidBody3D.DAMP_MODE_REPLACE)
 	
 	if !enabled:
-		expected_linear_velocity = rigidbody.linear_velocity
+		expected_linear_velocity = current_linear_velocity
 		return
 	
 	var current_position: Vector3 = rigidbody.global_position
 	var linear_delta_space: Vector3 = target_position - current_position
 	var linear_distance: float = linear_delta_space.length()
 	var linear_direction: Vector3 = linear_delta_space.normalized()
-	var current_linear_velocity: Vector3 = rigidbody.linear_velocity
 
 	var target_linear_speed_along: float = linear_distance / delta # in one frame
 	target_linear_speed_along = MathUtils.vector3_clamp_lengths(
