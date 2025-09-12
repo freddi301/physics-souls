@@ -73,9 +73,15 @@ points = PackedVector3Array(0.225, 0.317188, 0.122711, -0.220873, -0.316952, -0.
 material = ExtResource("7_6piki")
 size = Vector3(0.25, 0.9, 0.15)
 
-[node name="Player" type="Node3D" node_paths=PackedStringArray("weapon_rigidbody")]
+[node name="Player" type="Node3D" node_paths=PackedStringArray("id_label", "camera", "commands", "head_mesh", "weapon_rigidbody", "torso_rigidbody", "health_indicator")]
 script = ExtResource("1_tgr2d")
+id_label = NodePath("BodyParts/TorsoRigidBody3D/Other/IdLabel")
+camera = NodePath("CameraPivot")
+commands = NodePath("Commands")
+head_mesh = NodePath("BodyParts/TorsoRigidBody3D/HeadMeshInstance3D")
 weapon_rigidbody = NodePath("Weapons/Longsword")
+torso_rigidbody = NodePath("BodyParts/TorsoRigidBody3D")
+health_indicator = NodePath("BodyParts/TorsoRigidBody3D/Other/HealthIndicator")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_1iva8")
@@ -84,11 +90,12 @@ replication_config = SubResource("SceneReplicationConfig_1iva8")
 script = ExtResource("3_1iva8")
 player = NodePath("..")
 
-[node name="CameraPivot" type="Node3D" parent="." node_paths=PackedStringArray("player")]
-unique_name_in_owner = true
+[node name="CameraPivot" type="Node3D" parent="." node_paths=PackedStringArray("player", "camera", "pivot")]
 transform = Transform3D(1, 0, 0, 0, 0.798635, 0.601814, 0, -0.601814, 0.798635, 0, 0.5, 0)
 script = ExtResource("3_l5eqo")
 player = NodePath("..")
+camera = NodePath("SpringArm3D/Area3D/Camera3D")
+pivot = NodePath(".")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
 spring_length = 1.2
@@ -99,11 +106,9 @@ spring_length = 1.2
 shape = SubResource("SphereShape3D_at583")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D/Area3D"]
-unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 2.98023e-08, 0, -2.98023e-08, 1, 0, 0.37, -0.37)
 
 [node name="Commands" type="Node" parent="." node_paths=PackedStringArray("player")]
-unique_name_in_owner = true
 script = ExtResource("2_64m6b")
 player = NodePath("..")
 
@@ -113,7 +118,6 @@ replication_config = SubResource("SceneReplicationConfig_64m6b")
 [node name="BodyParts" type="Node3D" parent="."]
 
 [node name="TorsoRigidBody3D" type="RigidBody3D" parent="BodyParts" node_paths=PackedStringArray("player", "particles")]
-unique_name_in_owner = true
 mass = 80.0
 continuous_cd = true
 linear_damp_mode = 1
@@ -124,22 +128,19 @@ particles = NodePath("Other/HitGPUParticles3D")
 [node name="Other" type="Node3D" parent="BodyParts/TorsoRigidBody3D"]
 
 [node name="IdLabel" type="Label3D" parent="BodyParts/TorsoRigidBody3D/Other"]
-unique_name_in_owner = true
 transform = Transform3D(-1, -6.18173e-08, 6.18173e-08, 0, 0.707107, 0.707107, -8.74228e-08, 0.707107, -0.707107, 0, -0.9, -0.310313)
 modulate = Color(1, 1, 1, 0.470588)
 outline_modulate = Color(0, 0, 0, 0.470588)
 text = "PlayerId"
 
 [node name="HealthIndicator" type="MeshInstance3D" parent="BodyParts/TorsoRigidBody3D/Other"]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.03423, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.568167, 0)
 mesh = SubResource("CylinderMesh_l5eqo")
 skeleton = NodePath("../..")
 
 [node name="HitGPUParticles3D" parent="BodyParts/TorsoRigidBody3D/Other" instance=ExtResource("7_vl56f")]
 
 [node name="HeadMeshInstance3D" type="MeshInstance3D" parent="BodyParts/TorsoRigidBody3D"]
-unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.439339, 0)
 mesh = SubResource("BoxMesh_at583")
 

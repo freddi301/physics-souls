@@ -7,8 +7,8 @@ var input_delta: Vector3 = Vector3.ZERO
 const Player = preload("res://demo2/player/Player.gd")
 
 @export var player: Player
-@onready var camera: Camera3D = %Camera3D
-@onready var pivot: Node3D = %CameraPivot
+@export var camera: Camera3D
+@export var pivot: Node3D
 @onready var pivot_offset: Vector3 = pivot.position;
 
 # only during physics process

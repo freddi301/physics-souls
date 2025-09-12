@@ -3,21 +3,22 @@ extends Control
 const MainScene = preload("res://demo2/MainScene.gd")
 
 @export var main_scene : MainScene
+@export var status_label: Label
 
 func _process(_delta: float) -> void:
 	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
-		%StatusLabel.text = "Offline"
+		status_label.text = "Offline"
 	else:
 		if multiplayer.multiplayer_peer.get_connection_status() != MultiplayerPeer.CONNECTION_DISCONNECTED && multiplayer.is_server():
-			%StatusLabel.text = "Hosting"
+			status_label.text = "Hosting"
 		else:
 			match multiplayer.multiplayer_peer.get_connection_status():
 				MultiplayerPeer.CONNECTION_DISCONNECTED:
-					%StatusLabel.text = "Disconnected"
+					status_label.text = "Disconnected"
 				MultiplayerPeer.CONNECTION_CONNECTING:
-					%StatusLabel.text = "Connecting"
+					status_label.text = "Connecting"
 				MultiplayerPeer.CONNECTION_CONNECTED:
-					%StatusLabel.text = "Connected"
+					status_label.text = "Connected"
 
 func _on_host_button_pressed() -> void:
 	main_scene.start_server()

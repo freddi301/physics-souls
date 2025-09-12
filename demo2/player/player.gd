@@ -1,14 +1,14 @@
 extends Node3D
 
+@export var id_label: Label3D
+
 func _ready() -> void:
-	%IdLabel.text = name
+	id_label.text = name
 	commands.torso_target_position = torso_rigidbody.global_position
 	commands.torso_target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()
 	assert(torso_rigidbody.mass == body_weight)
 	torso_ready()
 	weapon_ready()
-
-
 
 func _physics_process(delta: float) -> void:
 	head_mesh.global_rotation = commands.camera_rotation.get_euler()
@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 # ---
 
 const PlayerCamera = preload("res://demo2/player/PlayerCamera.gd")
-@onready var camera: PlayerCamera = %CameraPivot
+@export var camera: PlayerCamera
 
 # ---
 # Commands
@@ -29,7 +29,7 @@ const PlayerCamera = preload("res://demo2/player/PlayerCamera.gd")
 
 const Commands = preload("res://demo2/player/Commands.gd")
 
-@onready var commands: Commands = %Commands
+@export var commands: Commands
 var is_remote_controlled_player: bool:
 	get:
 		return name == "Remote_" + str(multiplayer.get_unique_id())
@@ -45,14 +45,13 @@ var leg_length: float = 1.24
 var arm_length: float = 0.5
 var body_weight: float = 80.0
 
-@onready var head_mesh: MeshInstance3D = %HeadMeshInstance3D
+@export var head_mesh: MeshInstance3D
 
 # ---
 # Weapons
 # ---
 
-# TODO speed acceleration and force should be vector3 because the limits are not the same for every axis
-
+# TODO linear and angular speed, acceleration and force should be vector3 because the limits are not the same for every axis
 var weapon_speed_scale: float = 2.0 # helper to tweak gameplay speed
 var weapon_linear_speed: float = 2.0 * arm_length * weapon_speed_scale # should take 1 sec from left to right
 var weapon_angular_speed: float = deg_to_rad(90) * weapon_speed_scale # should take 1 sec doing a 90deg turn
@@ -103,8 +102,6 @@ func weapon_physics_process(_delta: float) -> void:
 	weapon_linear_controller.max_linear_velocity = Vector3.ONE * weapon_linear_speed
 	weapon_linear_controller.max_linear_acceleration = weapon_linear_acceleration
 	weapon_linear_controller.max_linear_force = weapon_linear_force
-	# TODO apply inverse impulse to torso
-	# TODO apply torso movement to weapon
 	
 	weapon_angular_controller.enabled = is_weapon_nearby && is_alive
 	weapon_angular_controller.target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion() * commands.weapon_target_rotation
@@ -118,7 +115,7 @@ func weapon_physics_process(_delta: float) -> void:
 # Movement
 # ---
 
-@onready var torso_rigidbody: RigidBody3D = %TorsoRigidBody3D
+@export var torso_rigidbody: RigidBody3D
 @onready var torso_linear_controller: LinearPositionController
 @onready var torso_angular_controller: AngularRotationController
 
@@ -127,7 +124,7 @@ var movement_linear_speed: float = weapon_linear_speed
 var movement_linear_acceleration: float = movement_linear_speed * weapon_acceleration_scale
 var movement_linear_force: float = movement_linear_acceleration * body_weight
 var movement_angular_speed: float = weapon_angular_speed
-var movement_angular_acceleration: float = movement_angular_speed * weapon_acceleration_scale
+var movement_angular_acceleration: float = movement_angular_speed * weapon_acceleration_scale # TODO IMPORTANT max acceleration alogn gravity should be zero, i cant attract myself to the ground
 var movement_angular_force: float = movement_angular_acceleration * body_weight
 #@onready var movement_angular_force: float = AngularRotationController.get_max_angular_force( # TODO rescale on body_weight or reference body shape
 	#torso_rigidbody.get_inverse_inertia_tensor().inverse(),
@@ -218,12 +215,13 @@ func joint_physics_process(delta: float) -> void:
 	weapon_rigidbody.apply_central_impulse(weapon_displacement * weapon_rigidbody.mass)
 	last_torso_position = torso_rigidbody.global_position
 	last_weapon_displacement = torso_velocity_delta
+	# TODO apply inverse impulse to torso
 
 # ---
 # Health
 # ---
 
-@onready var health_indicator: MeshInstance3D = %HealthIndicator
+@export var health_indicator: MeshInstance3D
 var max_health: float = 200.0
 @export var current_health: float = max_health
 var health_fraction: float:
@@ -254,8 +252,8 @@ func do_action(action_name: String) -> void:
 			var player_next = stage.get_node("Player")
 			var torso_next: RigidBody3D = player_next.find_child("TorsoRigidBody3D")
 			var weapon_next: RigidBody3D = player_next.find_child("Longsword")
-			commands.torso_target_position = torso_rigidbody.global_position + torso_next.position
-			commands.torso_target_rotation = torso_next.basis.get_rotation_quaternion()
+			commands.torso_target_position = torso_rigidbody.global_position + camera.yaw_basis * torso_next.position
+			commands.torso_target_rotation = camera.yaw_basis.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
 			commands.weapon_target_position = torso_next.basis.inverse() * (weapon_next.position - torso_next.position)
 			commands.weapon_target_rotation = (torso_next.basis.inverse() * weapon_next.basis).get_rotation_quaternion()
 

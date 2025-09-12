@@ -22,9 +22,9 @@ func load_level() -> void:
 	level_instance.name = instance_name
 	add_child(level_instance)
 
-@onready var sub_viewport_container_left: SubViewportContainer = %SubViewportContainerLeft
-@onready var sub_viewport_container_right: SubViewportContainer = %SubViewportContainerRight
-@onready var sub_viewport_container_full: SubViewportContainer = %SubViewportContainerFull
+@export var sub_viewport_container_left: SubViewportContainer
+@export var sub_viewport_container_right: SubViewportContainer
+@export var sub_viewport_container_full: SubViewportContainer
 
 func start_server() -> void:
 	stop()
@@ -70,7 +70,7 @@ func _ready():
 	players.child_entered_tree.connect(on_player_added)
 	start_server()
 
-@onready var players: Node3D = %Players
+@export var players: Node3D
 
 func on_player_connected(id):
 	if multiplayer.is_server():
@@ -91,9 +91,9 @@ func on_player_disconnected(id):
 		players.get_node("Remote_" + str(id)).free()
 
 const CopyCamera3D = preload("res://demo2/camera/CopyCamera3D.gd")
-@onready var camera_left: CopyCamera3D = %Camera3DLeft
-@onready var camera_right: CopyCamera3D = %Camera3DRight
-@onready var camera_full: CopyCamera3D = %Camera3DFull
+@export var camera_left: CopyCamera3D
+@export var camera_right: CopyCamera3D
+@export var camera_full: CopyCamera3D
 
 func on_player_added(player: Player) -> void:
 	await get_tree().process_frame # wait for child _ready() is done
