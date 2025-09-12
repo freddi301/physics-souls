@@ -5,6 +5,7 @@ const Player = preload("res://demo2/player/Player.gd")
 @export var player: Player
 
 var camera_rotation: Quaternion = Quaternion.IDENTITY # world
+var movement: Vector3 # relative to camera and torso magnitude 0.0 - 1.0
 var torso_target_position: Vector3 # world
 var torso_target_rotation: Quaternion # world
 var weapon_target_position: Vector3 = Vector3.FORWARD * 0.5 # relative to torso

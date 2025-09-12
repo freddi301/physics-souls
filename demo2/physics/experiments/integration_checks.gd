@@ -176,13 +176,13 @@ class StoppingSpeedTimeFormulaCheck extends Outer:
 	var rigidbody: RigidBody3D = RigidBody3D.new()
 	func check() -> void:
 		var current_distance = rigidbody.global_position.length()
-		if rigidbody.linear_velocity.is_equal_approx(Vector3(0.0,0.0,0.0)):
+		if rigidbody.linear_velocity.is_equal_approx(Vector3(0.0, 0.0, 0.0)):
 			assert(current_distance < distance || is_equal_approx(current_distance, distance))
 			
-		# TODO check stopping time
+	# TO_DO check stopping time
 	func _ready() -> void:
-		print("stopping_speed ", stopping_speed, " continous ", sqrt(2.0*acceleration*distance))
-		print("stopping_time ", stopping_time, " continous ", sqrt(2.0*acceleration*distance) / acceleration)
+		print("stopping_speed ", stopping_speed, " continous ", sqrt(2.0 * acceleration * distance))
+		print("stopping_time ", stopping_time, " continous ", sqrt(2.0 * acceleration * distance) / acceleration)
 		rigidbody.linear_velocity = Vector3.FORWARD * stopping_speed
 		rigidbody.mass = 2.0
 		rigidbody.gravity_scale = 0

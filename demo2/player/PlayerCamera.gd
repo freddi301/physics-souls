@@ -26,11 +26,15 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 
+	player.head_mesh.global_rotation = player.commands.camera_rotation.get_euler()
+
 	pivot.rotation.y += input_delta.y * sensitivity * delta
-	var reference_yaw: float = player.torso_rigidbody.global_transform.basis.get_euler().y
-	var relative_yaw: float = wrapf(pivot.rotation.y - reference_yaw, -PI, PI)
-	relative_yaw = clamp(relative_yaw, -deg_to_rad(90 * 1.5), deg_to_rad(80 * 1.5))
-	pivot.rotation.y = reference_yaw + relative_yaw
+
+	# for now disabled because it glithes weapon moves
+	# var reference_yaw: float = player.torso_rigidbody.global_transform.basis.get_euler().y
+	# var relative_yaw: float = wrapf(pivot.rotation.y - reference_yaw, -PI, PI)
+	# relative_yaw = clamp(relative_yaw, -deg_to_rad(175), deg_to_rad(175))
+	# pivot.rotation.y = reference_yaw + relative_yaw
 
 	pivot.rotation.x += input_delta.x * sensitivity * delta
 	pivot.rotation.x = clamp(pivot.rotation.x, -deg_to_rad(85), deg_to_rad(85))

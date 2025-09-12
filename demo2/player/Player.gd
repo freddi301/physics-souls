@@ -10,7 +10,6 @@ func _ready() -> void:
 	weapon_ready()
 
 func _physics_process(delta: float) -> void:
-	head_mesh.global_rotation = commands.camera_rotation.get_euler()
 	torso_physics_process(delta)
 	weapon_physics_process(delta)
 	joint_physics_process(delta)
@@ -158,9 +157,11 @@ func torso_physics_process(_delta: float) -> void:
 	if ground && ground.physics_body is RigidBody3D:
 		ground.physics_body.apply_force(torso_rigidbody.get_gravity() * total_weight, ground.contact_offset)
 	
-	# TODO linear position controller speed acceleration force limits should be global direction vectors
-	
-	# TODO fix slopes
+	var should_walk = !was_there_recent_action
+	if should_walk:
+		var movement_direction = (camera.yaw_basis * commands.movement).normalized()
+		commands.torso_target_position = torso_rigidbody.global_position + movement_direction * 0.10
+
 	var target_ground = get_ground(commands.torso_target_position)
 	if target_ground:
 		var target_ground_distance = target_ground.contact_position.distance_to(commands.torso_target_position)
@@ -169,9 +170,10 @@ func torso_physics_process(_delta: float) -> void:
 	
 	torso_linear_controller.enabled = is_on_ground && is_alive
 	torso_linear_controller.target_position = commands.torso_target_position
-	torso_linear_controller.max_linear_velocity = Vector3.ONE * movement_linear_speed
+	torso_linear_controller.max_linear_velocity = Vector3.ONE * movement_linear_speed * (commands.movement.length() if should_walk else 1.0)
 	torso_linear_controller.max_linear_acceleration = movement_linear_acceleration
 	torso_linear_controller.max_linear_force = movement_linear_force
+	torso_linear_controller.braking = !should_walk
 	
 	torso_angular_controller.enabled = is_alive
 	torso_angular_controller.target_rotation = commands.torso_target_rotation
@@ -275,7 +277,13 @@ var total_weight: float:
 
 # TODO make this better
 
+var last_action_timestamp: int = 0
+var was_there_recent_action: bool:
+	get:
+		return Time.get_ticks_msec() - last_action_timestamp < 1000
+
 func do_action(action_name: String) -> void:
+	last_action_timestamp = Time.get_ticks_msec()
 	var moveset: Node3D = load("res://demo2/weapons/longsword/LongswordMoveset.tscn").instantiate()
 	#print("ACTION")
 	for action in moveset.get_children():
@@ -284,10 +292,11 @@ func do_action(action_name: String) -> void:
 			if stage.name != action_name:
 				continue
 			var player_next = stage.get_node("Player")
-			var torso_next: RigidBody3D = player_next.find_child("TorsoRigidBody3D")
+			var torso_next: RigidBody3D = player_next.torso_rigidbody # player_next.find_child("TorsoRigidBody3D")
 			var weapon_next: RigidBody3D = player_next.find_child("Longsword")
-			commands.torso_target_position = torso_rigidbody.global_position + camera.yaw_basis * torso_next.position
-			commands.torso_target_rotation = camera.yaw_basis.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
+			var action_basis = Basis.looking_at(camera.yaw_basis * commands.movement.normalized()) if commands.movement.length() > 0.1 else camera.yaw_basis
+			commands.torso_target_position = torso_rigidbody.global_position + action_basis * torso_next.position
+			commands.torso_target_rotation = action_basis.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
 			commands.weapon_target_position = torso_next.basis.inverse() * (weapon_next.position - torso_next.position)
 			commands.weapon_target_rotation = (torso_next.basis.inverse() * weapon_next.basis).get_rotation_quaternion()
 

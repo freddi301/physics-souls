@@ -1,5 +1,3 @@
-# TODO recheck if get_discrete_approximate is enough
-
 # here for reference, doesnt work wihtout more damping at call site
 static func get_speed_continous(acceleration: float, distance: float) -> float:
 	if acceleration <= 0.0 or distance <= 0.0:

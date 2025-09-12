@@ -14,7 +14,7 @@ func _input(event: InputEvent) -> void:
 		device_index += 1
 		var is_splitscreen_player = player.name == "Local_" + str(device_index)
 		if player.is_remote_controlled_player || is_splitscreen_player:
-			handle_joypad(device_id)
+			handle_joypad(device_id, event)
 			
 	if player.is_remote_controlled_player || player.name == "Local_1":
 		if event is InputEventKey: # so it does not override joypad
@@ -35,15 +35,10 @@ func handle_keyboard_movement() -> void:
 		movement_vector.x -= 1
 	if Input.is_key_pressed(KEY_D):
 		movement_vector.x += 1
-	var movement_magnitude = 0.0
+	var movement_magnitude = 1.0
 	if Input.is_key_pressed(KEY_SHIFT):
-		movement_magnitude = 1.0
-	if Input.is_key_pressed(KEY_CTRL):
 		movement_magnitude = 0.5
-	if movement_magnitude > 0.0:
-		player.commands.torso_target_position = player.torso_rigidbody.global_position + player.commands.camera_rotation * movement_vector.normalized() * movement_magnitude * movement_displacement 
-	if Input.is_key_pressed(KEY_SHIFT) && Input.is_key_pressed(KEY_CTRL):
-		player.commands.torso_target_rotation = player.commands.camera_rotation
+	player.commands.movement = Vector3(movement_vector.x, 0.0, movement_vector.z).normalized() * movement_magnitude
 
 func handle_keyboard_rotation() -> void:
 	
@@ -57,6 +52,10 @@ func handle_keyboard_rotation() -> void:
 	if Input.is_key_pressed(KEY_F):
 		camera_vector.x -= 1
 	player.camera.input_delta = camera_vector
+
+	if Input.is_key_pressed(KEY_SHIFT) && Input.is_key_pressed(KEY_CTRL):
+		# TODO lockon to nearest enemy
+		pass
 		
 func handle_keyboard_weapon() -> void:
 	if Input.is_key_pressed(KEY_G):
@@ -64,23 +63,25 @@ func handle_keyboard_weapon() -> void:
 	if Input.is_key_pressed(KEY_V):
 		player.do_action("End")
 
-func handle_joypad(device_id) -> void:
+func handle_joypad(device_id, event: InputEvent) -> void:
 
 	var movement_x = Input.get_joy_axis(device_id, JOY_AXIS_LEFT_X)
 	var movement_z = Input.get_joy_axis(device_id, JOY_AXIS_LEFT_Y)
-	if Input.is_joy_button_pressed(device_id, JOY_BUTTON_LEFT_STICK):
-		player.commands.torso_target_position = player.torso_rigidbody.global_position + player.commands.camera_rotation * Vector3(movement_x, 0, movement_z) * movement_displacement
+	player.commands.movement = Vector3(movement_x, 0.0, movement_z)
 	
 	var camera_y = Input.get_joy_axis(device_id, JOY_AXIS_RIGHT_X)
 	var camera_x = Input.get_joy_axis(device_id, JOY_AXIS_RIGHT_Y)
 	player.camera.input_delta = Vector3(-camera_x, -camera_y, 0)
+
 	if Input.is_joy_button_pressed(device_id, JOY_BUTTON_RIGHT_STICK):
-		player.commands.torso_target_rotation = player.commands.camera_rotation
+		# TODO lockon to nearest enemy
+		pass
 	
-	if Input.is_joy_button_pressed(device_id, JOY_BUTTON_B):
-		player.do_action("Start")
-	if Input.is_joy_button_pressed(device_id, JOY_BUTTON_X):
-		player.do_action("End")
+	if event is InputEventJoypadButton && !event.is_echo():
+		if Input.is_joy_button_pressed(device_id, JOY_BUTTON_B):
+			player.do_action("Start")
+		if Input.is_joy_button_pressed(device_id, JOY_BUTTON_X):
+			player.do_action("End")
 
 # O< U> Y^ Hv
 func handle_keyboard_weapon_movement_debug() -> void:
@@ -99,24 +100,24 @@ func handle_keyboard_weapon_movement_debug() -> void:
 		player.commands.weapon_target_position = Vector3(0.6, 0, -0.3)
 	
 	if Input.is_key_pressed(KEY_Y) && Input.is_key_pressed(KEY_O) && Input.is_key_pressed(KEY_U):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(1,0,0), deg_to_rad(45))
+		player.commands.weapon_target_rotation = Quaternion(Vector3(1, 0, 0), deg_to_rad(45))
 	elif Input.is_key_pressed(KEY_H) && Input.is_key_pressed(KEY_O) && Input.is_key_pressed(KEY_U):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(-1,0,0), deg_to_rad(45))
+		player.commands.weapon_target_rotation = Quaternion(Vector3(-1, 0, 0), deg_to_rad(45))
 	elif Input.is_key_pressed(KEY_O) && Input.is_key_pressed(KEY_U):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(0,0,1), deg_to_rad(0))
+		player.commands.weapon_target_rotation = Quaternion(Vector3(0, 0, 1), deg_to_rad(0))
 	elif Input.is_key_pressed(KEY_Y) && Input.is_key_pressed(KEY_O):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(1,-1,0).normalized(), deg_to_rad(85))
+		player.commands.weapon_target_rotation = Quaternion(Vector3(1, -1, 0).normalized(), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_Y) && Input.is_key_pressed(KEY_U):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(1,1,0).normalized(), deg_to_rad(85))
+		player.commands.weapon_target_rotation = Quaternion(Vector3(1, 1, 0).normalized(), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_H) && Input.is_key_pressed(KEY_O):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(-1,-1,0).normalized(), deg_to_rad(85))
+		player.commands.weapon_target_rotation = Quaternion(Vector3(-1, -1, 0).normalized(), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_H) && Input.is_key_pressed(KEY_U):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(-1,1,0).normalized(), deg_to_rad(85))
+		player.commands.weapon_target_rotation = Quaternion(Vector3(-1, 1, 0).normalized(), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_O):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(0,-1,0), deg_to_rad(85))
+		player.commands.weapon_target_rotation = Quaternion(Vector3(0, -1, 0), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_U):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(0,1,0), deg_to_rad(85))
+		player.commands.weapon_target_rotation = Quaternion(Vector3(0, 1, 0), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_Y):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(1,0,0), deg_to_rad(85))
+		player.commands.weapon_target_rotation = Quaternion(Vector3(1, 0, 0), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_H):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(0,0,1), deg_to_rad(0))
+		player.commands.weapon_target_rotation = Quaternion(Vector3(0, 0, 1), deg_to_rad(0))

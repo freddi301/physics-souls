@@ -11,6 +11,7 @@ const Stopping = preload("res://demo2/physics/Stopping.gd")
 @export var enabled: bool = true
 
 @export var parent_rigidbody: RigidBody3D
+@export var braking: bool = true
 
 var current_linear_velocity: Vector3:
 	get:
@@ -47,12 +48,14 @@ func _physics_process(delta: float) -> void:
 		max_linear_velocity
 	).length()
 	var mass: float = rigidbody.mass
-	var stopping_linear_speed_along: float = Stopping.get_speed_discrete(
-		min(max_linear_acceleration, max_linear_force / mass),
-		linear_distance,
-		delta
-	) * 0.9
-	target_linear_speed_along = min(target_linear_speed_along, stopping_linear_speed_along)
+
+	if braking:
+		var stopping_linear_speed_along: float = Stopping.get_speed_discrete(
+			min(max_linear_acceleration, max_linear_force / mass),
+			linear_distance,
+			delta
+		) * 0.9
+		target_linear_speed_along = min(target_linear_speed_along, stopping_linear_speed_along)
 	
 	var target_linear_velocity: Vector3 = linear_direction * target_linear_speed_along
 	var delta_linear_velocity: Vector3 = target_linear_velocity - current_linear_velocity
