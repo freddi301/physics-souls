@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dli41nyq27sk7" path="res://demo2/MainScene.gd" id="1_1lsxy"]
 [ext_resource type="PackedScene" uid="uid://benkhd6sltvlf" path="res://demo2/ui/networking_ui.tscn" id="1_6ya1w"]
-[ext_resource type="Script" path="res://demo2/camera/CopyCamera3D.gd" id="3_growm"]
+[ext_resource type="Script" uid="uid://cejcvajtshuia" path="res://demo2/camera/CopyCamera3D.gd" id="3_growm"]
 
 [node name="MainScene" type="Node3D" node_paths=PackedStringArray("sub_viewport_container_left", "sub_viewport_container_right", "sub_viewport_container_full", "players", "camera_left", "camera_right", "camera_full")]
 script = ExtResource("1_1lsxy")

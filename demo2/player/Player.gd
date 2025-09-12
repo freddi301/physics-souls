@@ -5,7 +5,7 @@ extends Node3D
 func _ready() -> void:
 	id_label.text = name
 	commands.torso_target_position = torso_rigidbody.global_position
-	commands.torso_target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()	
+	commands.torso_target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()
 	torso_ready()
 	weapon_ready()
 
@@ -54,7 +54,7 @@ var weapon_speed_scale: float = 2.0 # helper to tweak gameplay speed
 var weapon_linear_speed: float = 2.0 * arm_length * weapon_speed_scale # should take 1 sec from left to right
 var weapon_angular_speed: float = deg_to_rad(90) * weapon_speed_scale # should take 1 sec doing a 90deg turn
 #var weapon_acceleration_scale: float = (1.0 / (1.0 / 60.0)) # (1.0 / delta) means goes to full speed in 1 frame
-var weapon_acceleration_scale: float = 1.0 / 0.2  # (1.0 / 0.2) means goes to full speed in 0.2 seconds
+var weapon_acceleration_scale: float = 1.0 / 0.2 # (1.0 / 0.2) means goes to full speed in 0.2 seconds
 #var weapon_acceleration_scale: float = 1.0 / 10.0
 var weapon_linear_acceleration: float = weapon_linear_speed * weapon_acceleration_scale
 var weapon_angular_acceleration: float = weapon_angular_speed * weapon_acceleration_scale
@@ -164,7 +164,7 @@ func torso_physics_process(_delta: float) -> void:
 	var target_ground = get_ground(commands.torso_target_position)
 	if target_ground:
 		var target_ground_distance = target_ground.contact_position.distance_to(commands.torso_target_position)
-		var standing_offset = -gravity_direction * (leg_length * 0.8 - target_ground_distance) 
+		var standing_offset = -gravity_direction * (leg_length * 0.8 - target_ground_distance)
 		commands.torso_target_position += standing_offset
 	
 	torso_linear_controller.enabled = is_on_ground && is_alive
