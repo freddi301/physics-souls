@@ -77,7 +77,10 @@ func handle_joypad(device_id) -> void:
 	if Input.is_joy_button_pressed(device_id, JOY_BUTTON_RIGHT_STICK):
 		player.commands.torso_target_rotation = player.commands.camera_rotation
 	
-	#if Input.is_joy_button_pressed(device_id, JOY_BUTTON_A):
+	if Input.is_joy_button_pressed(device_id, JOY_BUTTON_B):
+		player.do_action("Start")
+	if Input.is_joy_button_pressed(device_id, JOY_BUTTON_X):
+		player.do_action("End")
 
 # O< U> Y^ Hv
 func handle_keyboard_weapon_movement_debug() -> void:

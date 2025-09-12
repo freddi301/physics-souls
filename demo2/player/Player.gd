@@ -205,18 +205,32 @@ func get_ground(from: Vector3) -> PhysicsBodyRaycastHit:
 # Joint
 # ---
 
-@onready var last_torso_position = torso_rigidbody.global_position
-var last_weapon_displacement = Vector3.ZERO
+@onready var last_torso_position: Vector3 = torso_rigidbody.global_position
+var last_weapon_linear_displacement = Vector3.ZERO
+
+@onready var last_torso_rotation: Quaternion = torso_rigidbody.global_basis.get_rotation_quaternion()
+@onready var last_weapon_position: Vector3 = weapon_rigidbody.global_position - torso_rigidbody.global_position
+var last_weapon_angular_displacement = Vector3.ZERO
 
 func joint_physics_process(delta: float) -> void:
-	var torso_space_delta = torso_rigidbody.global_position - last_torso_position
-	var torso_velocity_delta = torso_space_delta / delta
-	var weapon_displacement = torso_velocity_delta - last_weapon_displacement
-	weapon_rigidbody.apply_central_impulse(weapon_displacement * weapon_rigidbody.mass)
+	var torso_linear_space_delta = torso_rigidbody.global_position - last_torso_position
+	var torso_linear_velocity_delta = torso_linear_space_delta / delta
+	var weapon_linear_displacement = torso_linear_velocity_delta - last_weapon_linear_displacement
+	weapon_rigidbody.apply_central_impulse(weapon_linear_displacement * weapon_rigidbody.mass)
+	last_weapon_linear_displacement = torso_linear_velocity_delta
 	last_torso_position = torso_rigidbody.global_position
-	last_weapon_displacement = torso_velocity_delta
 	# TODO apply inverse impulse to torso
-
+	
+	var torso_angular_space_delta = torso_rigidbody.global_basis.get_rotation_quaternion() * last_torso_rotation.inverse()
+	var rotated_weapon_position = torso_angular_space_delta * last_weapon_position
+	var weapon_angular_velocity_delta = (rotated_weapon_position - last_weapon_position) / delta
+	var weapon_angular_displacement = weapon_angular_velocity_delta - last_weapon_angular_displacement
+	weapon_rigidbody.apply_central_impulse(weapon_angular_displacement * weapon_rigidbody.mass)
+	last_weapon_angular_displacement = weapon_angular_velocity_delta
+	last_torso_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()
+	last_weapon_position = weapon_rigidbody.global_position - torso_rigidbody.global_position
+	# TODO apply inverse impulse to torso
+	
 # ---
 # Health
 # ---
