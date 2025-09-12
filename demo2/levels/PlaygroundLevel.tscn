@@ -6,16 +6,18 @@
 [ext_resource type="Script" uid="uid://d1slopnf5gftc" path="res://demo2/physics/MultiplayerRigidBody3D.gd" id="4_q2ir8"]
 [ext_resource type="Shader" uid="uid://dfxkcvbmdfr7q" path="res://demo2/utils/placeholder_shader_material.gdshader" id="5_16e4h"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ow4uh"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_16e4h"]
 
-[sub_resource type="Sky" id="Sky_vmup3"]
-sky_material = SubResource("ProceduralSkyMaterial_ow4uh")
+[sub_resource type="Sky" id="Sky_h4h56"]
+sky_material = SubResource("ProceduralSkyMaterial_16e4h")
 
-[sub_resource type="Environment" id="Environment_mfidr"]
+[sub_resource type="Environment" id="Environment_3c7s3"]
 background_mode = 2
-sky = SubResource("Sky_vmup3")
+sky = SubResource("Sky_h4h56")
+ambient_light_source = 3
+reflected_light_source = 2
 
-[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_hgd2q"]
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_obge3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_16e4h"]
 render_priority = 0
@@ -52,12 +54,11 @@ points = PackedVector3Array(-4.92488, -4.9245, -2.5, 0.146807, 4.70639, 2.46691,
 [node name="PlaygroundLevel" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_mfidr")
-camera_attributes = SubResource("CameraAttributesPhysical_hgd2q")
+environment = SubResource("Environment_3c7s3")
+camera_attributes = SubResource("CameraAttributesPractical_obge3")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.524531, 0.267171, -0.808386, -0.145426, 0.963649, 0.224124, 0.83888, 0, 0.544317, 0, 0, 0)
-shadow_enabled = true
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 0, 0)
 
 [node name="Terrain" type="Node3D" parent="."]
 
