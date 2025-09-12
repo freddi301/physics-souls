@@ -1,17 +1,25 @@
-[gd_scene load_steps=6 format=3 uid="uid://cw7ckordkle4u"]
+[gd_scene load_steps=8 format=3 uid="uid://cw7ckordkle4u"]
 
 [ext_resource type="Script" uid="uid://d1slopnf5gftc" path="res://demo2/physics/MultiplayerRigidBody3D.gd" id="1_18u8m"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_18u8m"]
+albedo_color = Color(0.41265, 0.387, 0.9, 1)
+
 [sub_resource type="PrismMesh" id="PrismMesh_18u8m"]
+material = SubResource("StandardMaterial3D_18u8m")
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mvl2w"]
-points = PackedVector3Array(-0.5, -0.5, -0.5, 0.0146517, 0.470697, 0.470697, 0.0735213, 0.352957, 0.47061, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.0146517, 0.470697, -0.470697, 0.5, -0.5, 0.5, -0.0146517, 0.470697, 0.470697, 0.0146517, 0.470697, -0.470697)
+points = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hasfy"]
+albedo_color = Color(0.411765, 0.388235, 0.901961, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_mvl2w"]
+material = SubResource("StandardMaterial3D_hasfy")
 size = Vector3(4, 0.1, 1)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_18u8m"]
-points = PackedVector3Array(2.03175, 0.108712, 0.547619, -2.03175, -0.0817274, -0.531746, -2.03175, 0.108712, -0.531746, 2.03175, -0.0817274, -0.531746, -2.03175, -0.0817274, 0.547619, -2.03175, 0.108712, 0.547619, 2.03175, 0.108712, -0.531746, 2.03175, -0.0817274, 0.547619)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xkska"]
+points = PackedVector3Array(-2, -0.05, -0.5, -2, 0.05, -0.5, 2, -0.05, -0.5, -2, -0.05, 0.5, -2, 0.05, 0.5, 2, 0.05, -0.5, 2, -0.05, 0.5, 2, 0.05, 0.5)
 
 [node name="Teeter-totter" type="Node3D"]
 
@@ -34,4 +42,4 @@ script = ExtResource("1_18u8m")
 mesh = SubResource("BoxMesh_mvl2w")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StickRigidBody3D"]
-shape = SubResource("ConvexPolygonShape3D_18u8m")
+shape = SubResource("ConvexPolygonShape3D_xkska")

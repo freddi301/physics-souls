@@ -13,7 +13,7 @@ const StoppingSpeed = preload("res://demo2/physics/Stopping.gd")
 @onready var expected_angular_velocity = rigidbody.angular_velocity
 
 # TODO remove this temporary hack
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	
 	var current_rotation: Quaternion = rigidbody.global_transform.basis.get_rotation_quaternion()
 	var delta_quaternion: Quaternion = target_rotation * current_rotation.inverse()
@@ -69,7 +69,7 @@ func _physics_process_to_refactor(delta: float) -> void:
 	var target_angular_velocity = angular_direction * target_angular_speed_along
 	var delta_angular_velocity = target_angular_velocity - current_angular_velocity
 	delta_angular_velocity = MathUtils.vector3_clamp_length(delta_angular_velocity, max_angular_acceleration * delta)
-	var external_delta_angular_velocity = current_angular_velocity - expected_angular_velocity
+	#var external_delta_angular_velocity = current_angular_velocity - expected_angular_velocity
 	#delta_angular_velocity -= external_delta_angular_velocity # TODO reenable
 	delta_angular_velocity = MathUtils.vector3_clamp_length(
 		delta_angular_velocity,
