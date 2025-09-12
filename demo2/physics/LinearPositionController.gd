@@ -63,6 +63,6 @@ func _physics_process(delta: float) -> void:
 	
 	var linear_impulse: Vector3 = delta_linear_velocity * mass
 	assert(linear_impulse.length() < max_linear_force * delta + 0.001)
-	expected_linear_velocity = current_linear_velocity + linear_impulse / mass 
+	expected_linear_velocity = current_linear_velocity + linear_impulse / mass
 	
 	rigidbody.apply_central_impulse(linear_impulse)
