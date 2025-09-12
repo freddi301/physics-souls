@@ -3,13 +3,14 @@ extends Node
 const MathUtils = preload("res://demo2/utils/MathUtils.gd")
 const Stopping = preload("res://demo2/physics/Stopping.gd")
 
-@export var parent_rigidbody: RigidBody3D
 @export var rigidbody: RigidBody3D
 @export var target_position: Vector3
 @export var max_linear_velocity: Vector3 = Vector3.ONE
 @export var max_linear_acceleration: float = 100.0
 @export var max_linear_force: float = 100.0
 @export var enabled: bool = true
+
+@export var parent_rigidbody: RigidBody3D
 
 var current_linear_velocity: Vector3:
 	get:
@@ -63,5 +64,5 @@ func _physics_process(delta: float) -> void:
 	var linear_impulse: Vector3 = delta_linear_velocity * mass
 	assert(linear_impulse.length() < max_linear_force * delta + 0.001)
 	expected_linear_velocity = current_linear_velocity + linear_impulse / mass 
-	rigidbody.apply_central_impulse(linear_impulse)
 	
+	rigidbody.apply_central_impulse(linear_impulse)

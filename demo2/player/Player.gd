@@ -5,8 +5,7 @@ extends Node3D
 func _ready() -> void:
 	id_label.text = name
 	commands.torso_target_position = torso_rigidbody.global_position
-	commands.torso_target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()
-	assert(torso_rigidbody.mass == body_weight)
+	commands.torso_target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()	
 	torso_ready()
 	weapon_ready()
 
@@ -43,7 +42,6 @@ var is_splitscreen_player: bool:
 
 var leg_length: float = 1.24
 var arm_length: float = 0.5
-var body_weight: float = 80.0
 
 @export var head_mesh: MeshInstance3D
 
@@ -75,6 +73,10 @@ const AngularRotationController = preload("res://demo2/physics/AngularRotationCo
 @onready var weapon_linear_controller: LinearPositionController
 @onready var weapon_angular_controller: AngularRotationController
 
+var is_weapon_nearby: bool:
+	get:
+		return weapon_rigidbody.global_position.distance_to(torso_rigidbody.global_position) < arm_length * 2.0
+
 func weapon_ready() -> void:
 	
 	weapon_linear_controller = LinearPositionController.new()
@@ -89,8 +91,6 @@ func weapon_ready() -> void:
 	add_child(weapon_angular_controller)
 
 func weapon_physics_process(_delta: float) -> void:
-	
-	var is_weapon_nearby = weapon_rigidbody.global_position.distance_to(torso_rigidbody.global_position) < arm_length * 4.0
 	
 	var gravity = torso_rigidbody.get_gravity()
 		
@@ -122,10 +122,10 @@ func weapon_physics_process(_delta: float) -> void:
 # TODO speed acceleration and force should be vector3 because the limits are not the same for every axis
 var movement_linear_speed: float = weapon_linear_speed
 var movement_linear_acceleration: float = movement_linear_speed * weapon_acceleration_scale
-var movement_linear_force: float = movement_linear_acceleration * body_weight
+@onready var movement_linear_force: float = movement_linear_acceleration * body_weight
 var movement_angular_speed: float = weapon_angular_speed
 var movement_angular_acceleration: float = movement_angular_speed * weapon_acceleration_scale # TODO IMPORTANT max acceleration alogn gravity should be zero, i cant attract myself to the ground
-var movement_angular_force: float = movement_angular_acceleration * body_weight
+@onready var movement_angular_force: float = movement_angular_acceleration * body_weight
 #@onready var movement_angular_force: float = AngularRotationController.get_max_angular_force( # TODO rescale on body_weight or reference body shape
 	#torso_rigidbody.get_inverse_inertia_tensor().inverse(),
 	#movement_angular_acceleration
@@ -153,7 +153,10 @@ func torso_physics_process(_delta: float) -> void:
 	var gravity_direction = gravity.normalized()
 	
 	if is_on_ground && health_fraction > 0.0:
-		torso_rigidbody.apply_central_force(-gravity * min(torso_rigidbody.mass, body_weight))
+		torso_rigidbody.apply_central_force(-gravity * body_weight)
+	
+	if ground && ground.physics_body is RigidBody3D:
+		ground.physics_body.apply_force(torso_rigidbody.get_gravity() * total_weight, ground.contact_offset)
 	
 	# TODO linear position controller speed acceleration force limits should be global direction vectors
 	
@@ -175,9 +178,6 @@ func torso_physics_process(_delta: float) -> void:
 	torso_angular_controller.max_angular_speed = movement_angular_speed
 	torso_angular_controller.max_angular_acceleration = movement_angular_acceleration
 	torso_angular_controller.max_angular_force = movement_angular_force
-	
-	# TODO apply inverse force to the ground
-	#if ground.physics_body is StaticBody3D || ground.physics_body.mass > 100: # ugly fix to !walk on swords
 
 class PhysicsBodyRaycastHit:
 	var physics_body: PhysicsBody3D
@@ -234,6 +234,26 @@ func change_health(health_delta: float) -> void:
 	current_health = clamp(current_health + health_delta, 0, max_health)
 	health_indicator.scale.x = health_fraction
 	health_indicator.scale.z = health_fraction
+
+# ---
+# Weight
+# ---
+
+var body_weight: float:
+	get:
+		var total: float = 0.0
+		total += torso_rigidbody.mass
+		assert(total == 80.0)
+		return total
+var equipment_weight: float:
+	get:
+		var total: float = 0.0
+		if weapon_rigidbody && is_weapon_nearby:
+			total += weapon_rigidbody.mass
+		return total
+var total_weight: float:
+	get:
+		return body_weight + equipment_weight
 
 # ---
 # Weapon moves

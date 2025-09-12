@@ -98,7 +98,7 @@ camera = NodePath("SpringArm3D/Area3D/Camera3D")
 pivot = NodePath(".")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
-spring_length = 1.2
+spring_length = 2.0
 
 [node name="Area3D" type="Area3D" parent="CameraPivot/SpringArm3D"]
 
