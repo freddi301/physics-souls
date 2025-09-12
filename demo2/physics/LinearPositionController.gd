@@ -1,18 +1,16 @@
 extends Node
 
 const MathUtils = preload("res://demo2/utils/MathUtils.gd")
+const Stopping = preload("res://demo2/physics/Stopping.gd")
 
 @export var rigidbody: RigidBody3D
 @export var target_position: Vector3
 @export var max_linear_speed: float = 1.0
 @export var max_linear_acceleration: float = 100.0
 @export var max_linear_force: float = 100.0
-
 @export var enabled: bool = true
 
 @onready var expected_linear_velocity: Vector3 = rigidbody.linear_velocity
-
-const Stopping = preload("res://demo2/physics/Stopping.gd")
 
 func _physics_process(delta: float) -> void:
 	
@@ -30,7 +28,6 @@ func _physics_process(delta: float) -> void:
 		expected_linear_velocity = rigidbody.linear_velocity
 		return
 	
-	
 	var current_position = rigidbody.global_position
 	var linear_delta_space = target_position - current_position
 	var linear_distance = linear_delta_space.length()
@@ -41,7 +38,7 @@ func _physics_process(delta: float) -> void:
 	target_linear_speed_along = min(target_linear_speed_along, max_linear_speed)
 	var mass = rigidbody.mass
 	var stopping_linear_speed_along = Stopping.get_speed_discrete(
-		max(0.0, min(max_linear_acceleration, max_linear_force / mass)),
+		min(max_linear_acceleration, max_linear_force / mass),
 		linear_distance,
 		delta
 	) * 0.9

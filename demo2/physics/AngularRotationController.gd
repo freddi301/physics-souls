@@ -1,20 +1,18 @@
 extends Node
 
+const MathUtils = preload("res://demo2/utils/MathUtils.gd")
+const StoppingSpeed = preload("res://demo2/physics/Stopping.gd")
+
 @export var rigidbody: RigidBody3D
 @export var target_rotation: Quaternion
-@export var max_angular_speed: float = deg_to_rad(180)
-@export var max_angular_acceleration: float = deg_to_rad(180) * 100
-@export var max_angular_force: float = deg_to_rad(180) * 100
+@export var max_angular_speed: float = deg_to_rad(180) * 1.0
+@export var max_angular_acceleration: float = deg_to_rad(180) * 100.0
+@export var max_angular_force: float = deg_to_rad(180) * 100.0
 @export var enabled: bool = true
 
 @onready var expected_angular_velocity = rigidbody.angular_velocity
 
-const StoppingSpeed = preload("res://demo2/physics/Stopping.gd")
-
 func _physics_process(delta: float) -> void:
-	
-	if !enabled:
-		return
 	
 	assert(rigidbody is RigidBody3D)
 	assert(target_rotation is Quaternion)
@@ -26,31 +24,54 @@ func _physics_process(delta: float) -> void:
 	assert(rigidbody.linear_damp == 0.0)
 	assert(rigidbody.linear_damp_mode == RigidBody3D.DAMP_MODE_REPLACE)
 	
-	var current_rotation: Quaternion = rigidbody.global_basis.get_rotation_quaternion()
-	var current_angular_velocity: Vector3 = rigidbody.angular_velocity
-	var current_inertia: Basis = rigidbody.get_inverse_inertia_tensor().inverse()
-	var external_delta_angular_velocity = current_angular_velocity - expected_angular_velocity
-	external_delta_angular_velocity *= 0.0 # TODO reenable
+	if !enabled:
+		expected_angular_velocity = rigidbody.angular_velocity
+		return
+	
+	var current_rotation = rigidbody.global_basis.get_rotation_quaternion()
 	if target_rotation.dot(current_rotation) < 0.0:
 		target_rotation = -target_rotation
-	var delta_rotation = target_rotation * current_rotation.inverse()
-	var angular_distance = delta_rotation.get_angle()
-	var rotation_axis = delta_rotation.get_axis()
-	#var target_angular_speed = StoppingSpeed.get_continuous(max_angular_acceleration, angular_distance)
-	#var target_angular_speed = StoppingSpeed.get_continuous_damped(max_angular_acceleration, angular_distance)
-	var target_angular_speed = StoppingSpeed.get_speed_discrete(max_angular_acceleration, angular_distance, delta)
-	#var target_angular_speed = StoppingSpeed.get_discrete_iterative(max_angular_acceleration, angular_distance, delta)
-	target_angular_speed = min(target_angular_speed, max_angular_speed)
-	var target_angular_velocity = rotation_axis * target_angular_speed
-	var damping = pow(clamp(angular_distance, 0.0, 0.2) * 5.0, 2) # TODO tune or remove this damping
-	target_angular_velocity *= damping
-	var delta_angular_velocity = target_angular_velocity - current_angular_velocity * 0.5 - external_delta_angular_velocity # TODO remove this damping current_angular_velocity * 0.5
-	var max_angular_delta = max_angular_acceleration * delta
-	if delta_angular_velocity.length() > max_angular_delta:
-		delta_angular_velocity = delta_angular_velocity.normalized() * max_angular_delta
-	var torque_impulse = delta_angular_velocity * current_inertia
-	var max_angular_impulse = max_angular_force * delta
-	if torque_impulse.length() > max_angular_impulse:
-		torque_impulse = torque_impulse.normalized() * max_angular_impulse
-	expected_angular_velocity = current_angular_velocity + torque_impulse * current_inertia.inverse()
-	rigidbody.apply_torque_impulse(torque_impulse)
+	var angular_delta_space = target_rotation * current_rotation.inverse()
+	var angular_distance = angular_delta_space.get_angle()
+	var angular_direction = angular_delta_space.get_axis()
+	var current_angular_velocity = rigidbody.angular_velocity
+	
+	var target_angular_speed_along = angular_distance / delta # in one frame
+	target_angular_speed_along = min(target_angular_speed_along, max_angular_speed)
+	var current_inverse_inertia = rigidbody.get_inverse_inertia_tensor()
+	var current_inertia = current_inverse_inertia.inverse()
+	var stopping_angular_speed_along = StoppingSpeed.get_speed_discrete(
+	 	min(
+			max_angular_acceleration,
+			(current_inverse_inertia * angular_direction * max_angular_force).length()
+		),
+		angular_distance,
+		delta
+	) * 0.9
+	target_angular_speed_along = min(target_angular_speed_along, stopping_angular_speed_along)
+
+	var target_angular_velocity = angular_direction * target_angular_speed_along
+	var delta_angular_velocity = target_angular_velocity - current_angular_velocity
+	delta_angular_velocity = MathUtils.vector3_clamp_length(delta_angular_velocity, max_angular_acceleration * delta)
+	var external_delta_angular_velocity = current_angular_velocity - expected_angular_velocity
+	#delta_angular_velocity -= external_delta_angular_velocity # TODO reenable
+	delta_angular_velocity = MathUtils.vector3_clamp_length(
+		delta_angular_velocity,
+		(current_inverse_inertia * delta_angular_velocity.normalized() * max_angular_force).length() * delta
+	)
+
+	var angular_impulse = current_inertia * delta_angular_velocity
+	assert(angular_impulse.length() < max_angular_force * delta + 0.001)
+	expected_angular_velocity = current_angular_velocity + current_inverse_inertia * angular_impulse
+	rigidbody.apply_torque_impulse(angular_impulse)
+	
+	
+static func get_max_angular_force(inertia: Basis, target_acceleration: float) -> float:
+	"""
+	Returns a scalar max angular force that guarantees the given angular acceleration
+	in any rotation direction.
+	"""
+	# For simplicity, approximate max eigenvalue with max diagonal element
+	# (good conservative estimate)
+	var inertia_max = max(inertia[0][0], inertia[1][1], inertia[2][2])
+	return inertia_max * target_acceleration
