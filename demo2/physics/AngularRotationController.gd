@@ -12,7 +12,23 @@ const StoppingSpeed = preload("res://demo2/physics/Stopping.gd")
 
 @onready var expected_angular_velocity = rigidbody.angular_velocity
 
+# TODO remove this temporary hack
 func _physics_process(delta: float) -> void:
+	
+	var current_rotation: Quaternion = rigidbody.global_transform.basis.get_rotation_quaternion()
+	var delta_quaternion: Quaternion = target_rotation * current_rotation.inverse()
+	var angle = delta_quaternion.get_angle()
+	var axis = delta_quaternion.get_axis()
+	if angle > PI:
+		angle -= TAU
+	if abs(angle) < 0.001:
+		return
+	var torque: Vector3 = axis * min(angle, max_angular_acceleration) * rigidbody.mass * 2.0
+	torque -= rigidbody.angular_velocity * rigidbody.mass
+	rigidbody.apply_torque(torque)
+
+
+func _physics_process_to_refactor(delta: float) -> void:
 	
 	assert(rigidbody is RigidBody3D)
 	assert(target_rotation is Quaternion)

@@ -1,6 +1,8 @@
 # dev roadmap
 
-## add body position and rotation, camera rotation change for attacks
+## make max speed for linear controller a vector 3
+
+## add torso velocity to max linear speed of weapon controller
 
 ## fix angularrotationconroller formula
 

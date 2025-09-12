@@ -76,7 +76,7 @@ func on_player_connected(id):
 	if multiplayer.is_server():
 		var player: Player = PlayerScene.instantiate()
 		player.name = "Remote_" + str(id)
-		player.position = Vector3(0, 5, 0)
+		player.position = Vector3(0, 1, 0)
 		players.add_child(player)
 		player.commands.set_multiplayer_authority(id)
 

@@ -8,11 +8,14 @@ func _ready() -> void:
 	torso_ready()
 	weapon_ready()
 
+
+
 func _physics_process(delta: float) -> void:
 	head_mesh.global_rotation = commands.camera_rotation.get_euler()
 	torso_physics_process(delta)
 	weapon_physics_process(delta)
-
+	joint_physics_process(delta)
+	
 # ---
 # Camera
 # ---
@@ -50,7 +53,7 @@ var body_weight: float = 80.0
 
 # TODO speed acceleration and force should be vector3 because the limits are not the same for every axis
 
-var weapon_speed_scale: float = 4.0 # helper to tweak gameplay speed
+var weapon_speed_scale: float = 2.0 # helper to tweak gameplay speed
 var weapon_linear_speed: float = 2.0 * arm_length * weapon_speed_scale # should take 1 sec from left to right
 var weapon_angular_speed: float = deg_to_rad(90) * weapon_speed_scale # should take 1 sec doing a 90deg turn
 #var weapon_acceleration_scale: float = (1.0 / (1.0 / 60.0)) # (1.0 / delta) means goes to full speed in 1 frame
@@ -96,7 +99,7 @@ func weapon_physics_process(_delta: float) -> void:
 	
 	weapon_linear_controller.enabled = is_weapon_nearby && is_alive
 	weapon_linear_controller.target_position = torso_rigidbody.global_transform * commands.weapon_target_position
-	weapon_linear_controller.max_linear_speed = weapon_linear_speed
+	weapon_linear_controller.max_linear_speed = weapon_linear_speed # TODO make this vector3, and add torso speed because weapon is moving respect to torso
 	weapon_linear_controller.max_linear_acceleration = weapon_linear_acceleration
 	weapon_linear_controller.max_linear_force = weapon_linear_force
 	# TODO apply inverse impulse to torso
@@ -201,6 +204,21 @@ func get_ground(from: Vector3) -> PhysicsBodyRaycastHit:
 		return null
 
 # ---
+# Joint
+# ---
+
+@onready var last_torso_position = torso_rigidbody.global_position
+var last_weapon_displacement = Vector3.ZERO
+
+func joint_physics_process(delta: float) -> void:
+	var torso_space_delta = torso_rigidbody.global_position - last_torso_position
+	var torso_velocity_delta = torso_space_delta / delta
+	var weapon_displacement = torso_velocity_delta - last_weapon_displacement
+	weapon_rigidbody.apply_central_impulse(weapon_displacement * weapon_rigidbody.mass)
+	last_torso_position = torso_rigidbody.global_position
+	last_weapon_displacement = torso_velocity_delta
+
+# ---
 # Health
 # ---
 
@@ -222,14 +240,24 @@ func change_health(health_delta: float) -> void:
 # Weapon moves
 # ---
 
-# TODO refactor to own file
+# TODO make this better
 
-#class WeaponPositioning:
-	#var position: Vector3
-	#var rotation: Quaternion
-	#func _init(position: Vector3, rotation: Quaternion) -> void:
-		#self.position = position
-		#self.rotation = rotation
+func do_action(action_name: String) -> void:
+	var moveset: Node3D = load("res://demo2/weapons/longsword/LongswordMoveset.tscn").instantiate()
+	#print("ACTION")
+	for action in moveset.get_children():
+		#print("action ", action.name)
+		for stage in action.get_children():
+			if stage.name != action_name:
+				continue
+			var player_next = stage.get_node("Player")
+			var torso_next: RigidBody3D = player_next.find_child("TorsoRigidBody3D")
+			var weapon_next: RigidBody3D = player_next.find_child("Longsword")
+			commands.torso_target_position = torso_rigidbody.global_position + torso_next.position
+			commands.torso_target_rotation = torso_next.basis.get_rotation_quaternion()
+			commands.weapon_target_position = torso_next.basis.inverse() * (weapon_next.position - torso_next.position)
+			commands.weapon_target_rotation = (torso_next.basis.inverse() * weapon_next.basis).get_rotation_quaternion()
+
 #
 #func positionin_distance(positioning: WeaponPositioning) -> float:
 	#var position_distance = (torso_rigidbody.global_transform * positioning.position).distance_to(weapon_rigidbody.global_position) / 1.2
@@ -243,29 +271,3 @@ func change_health(health_delta: float) -> void:
 			#closest = positioning
 	#return closest
 #
-#var wp: WeaponPositioning:
-	#set(value):
-		#commands.weapon_position = value.position
-		#commands.weapon_rotation = value.rotation
-#
-#
-#var wp_a = WeaponPositioning.new(Vector3( 0.5,  0.4, -0.4), Quaternion(Vector3( 1, -1,  0).normalized(), deg_to_rad(90)))
-#var wp_b = WeaponPositioning.new(Vector3(-0.5, -0.4, -0.4), Quaternion(Vector3( 0,  0,  1).normalized(), deg_to_rad(0)))
-#var wp_c = WeaponPositioning.new(Vector3( 0.5,  0.4, -0.4), Quaternion(Vector3( 0,  0,  1).normalized(), deg_to_rad(0)))
-#
-#func set_weapon_positioning() -> void:
-	#match commands.attack:
-		#Commands.Attack.Square:
-			#match commands.attack_stage:
-				#0:
-					#var closest = get_closest([wp_a, wp_b, wp_c])
-					#match closest:
-						#wp_a:
-							#commands.attack_stage = 1
-							#wp = wp_b
-						#wp_b:
-							#commands.attack_stage = 1
-							#wp = wp_c
-						#wp_c:
-							#commands.attack_stage = 1
-							#wp = wp_a

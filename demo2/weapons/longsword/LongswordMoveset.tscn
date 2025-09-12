@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhse35ikb32qr"]
+
+[ext_resource type="PackedScene" uid="uid://bdjfatji1rirt" path="res://demo2/player/Player.tscn" id="1_8kh6b"]
+
+[node name="LongswordMoveset" type="Node3D"]
+
+[node name="Zornhau" type="Node3D" parent="."]
+
+[node name="Start" type="Node3D" parent="Zornhau"]
+
+[node name="Player" parent="Zornhau/Start" instance=ExtResource("1_8kh6b")]
+
+[node name="TorsoRigidBody3D" parent="Zornhau/Start/Player/BodyParts" index="0"]
+transform = Transform3D(0.619642, 0, -0.784885, 0, 1, 0, 0.784885, 0, 0.619642, 0, 0, 0)
+
+[node name="Longsword" parent="Zornhau/Start/Player/Weapons" index="0"]
+transform = Transform3D(0.967414, -0.0621677, -0.24545, -0.253201, -0.237526, -0.937801, 0, 0.96939, -0.245527, 0.486329, 0.507171, -0.0364399)
+
+[node name="End" type="Node3D" parent="Zornhau"]
+
+[node name="Player" parent="Zornhau/End" instance=ExtResource("1_8kh6b")]
+
+[node name="TorsoRigidBody3D" parent="Zornhau/End/Player/BodyParts" index="0"]
+transform = Transform3D(0.602651, 0, 0.798005, 0, 1, 0, -0.798005, 0, 0.602651, 0, 0, -1.09497)
+
+[node name="Longsword" parent="Zornhau/End/Player/Weapons" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.295172, 0, -1.39626)
+
+[editable path="Zornhau/Start/Player"]
+[editable path="Zornhau/End/Player"]

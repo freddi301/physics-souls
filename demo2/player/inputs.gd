@@ -59,8 +59,10 @@ func handle_keyboard_rotation() -> void:
 	player.camera.input_delta = camera_vector
 		
 func handle_keyboard_weapon() -> void:
-	pass
-	#if Input.is_key_pressed(KEY_G):
+	if Input.is_key_pressed(KEY_G):
+		player.do_action("Start")
+	if Input.is_key_pressed(KEY_V):
+		player.do_action("End")
 
 func handle_joypad(device_id) -> void:
 
