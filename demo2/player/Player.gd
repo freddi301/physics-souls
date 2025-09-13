@@ -77,7 +77,7 @@ const AngularRotationController = preload("res://demo2/physics/AngularRotationCo
 
 var is_weapon_nearby: bool:
 	get:
-		return weapon_rigidbody.global_position.distance_to(torso_rigidbody.global_position) < arm_length * 2.0
+		return weapon_rigidbody.global_position.distance_to(torso_rigidbody.global_position) < arm_length * 3.0
 
 func weapon_ready() -> void:
 	
@@ -168,7 +168,7 @@ func torso_physics_process(_delta: float) -> void:
 	var target_ground = get_ground(commands.torso_target_position)
 	if target_ground:
 		var target_ground_distance = target_ground.contact_position.distance_to(commands.torso_target_position)
-		var standing_offset = -gravity_direction * (leg_length * 0.8 - target_ground_distance)
+		var standing_offset = -gravity_direction * (leg_length * 0.99 - target_ground_distance)
 		commands.torso_target_position += standing_offset
 	
 	torso_linear_controller.enabled = is_on_ground && is_alive
@@ -241,7 +241,7 @@ func joint_physics_process(delta: float) -> void:
 # ---
 
 @export var health_indicator: MeshInstance3D
-var max_health: float = 200.0
+var max_health: float = 100.0
 @export var current_health: float = max_health
 var health_fraction: float:
 	get:

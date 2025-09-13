@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d1slopnf5gftc" path="res://demo2/physics/MultiplayerRigidBody3D.gd" id="1_1di2h"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgd2q"]
-albedo_color = Color(0.72647, 0.790549, 0.576985, 1)
+albedo_color = Color(0.344658, 0.586622, 0.29782, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_pfkwb"]
 material = SubResource("StandardMaterial3D_hgd2q")

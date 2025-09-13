@@ -26,7 +26,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 
-	player.head_mesh.global_rotation = player.commands.camera_rotation.get_euler()
+	# todo reenable
+	#player.head_mesh.global_rotation = player.commands.camera_rotation.get_euler()
 
 	pivot.rotation.y += input_delta.y * sensitivity * delta
 

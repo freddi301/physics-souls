@@ -6,8 +6,12 @@ const Player = preload("res://demo2/player/Player.gd")
 	
 func on_damage(hit_position: Vector3, amount: float) -> void:
 	
-	if amount < 0.1:
+	print("damaged ", player.name, " for ", amount)
+
+	amount *= 1000
+	if amount < 1.0 || !player.is_alive:
 		return
+
 		
 	particles.global_position = hit_position
 	particles.amount = max(1, int(amount))

@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://fcowh31ao5f4"]
+
+[ext_resource type="Script" uid="uid://cejcvajtshuia" path="res://demo2/camera/CopyCamera3D.gd" id="1_0542s"]
+[ext_resource type="Shader" uid="uid://dt1spxhejqfnp" path="res://demo2/camera/outline.gdshader" id="2_tfkdm"]
+[ext_resource type="Script" uid="uid://nbhfg633jgvf" path="res://demo2/camera/SetScreenSizeShader.gd" id="3_yjqdg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0542s"]
+render_priority = 0
+shader = ExtResource("2_tfkdm")
+shader_parameter/screen_size = Vector2(0, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_1lsxy"]
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="TargetCamera3D" type="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 0.945382, 0.325964, 0, -0.325964, 0.945382, 0, 0, 0)
+script = ExtResource("1_0542s")
+
+[node name="PostProcessMeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_0542s")
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_1lsxy")
+script = ExtResource("3_yjqdg")
