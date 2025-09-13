@@ -30,13 +30,33 @@ func _physics_process(delta: float) -> void:
 
 	pivot.rotation.y += input_delta.y * sensitivity * delta
 
-	# for now disabled because it glithes weapon moves
-	# var reference_yaw: float = player.torso_rigidbody.global_transform.basis.get_euler().y
-	# var relative_yaw: float = wrapf(pivot.rotation.y - reference_yaw, -PI, PI)
-	# relative_yaw = clamp(relative_yaw, -deg_to_rad(175), deg_to_rad(175))
-	# pivot.rotation.y = reference_yaw + relative_yaw
-
 	pivot.rotation.x += input_delta.x * sensitivity * delta
 	pivot.rotation.x = clamp(pivot.rotation.x, -deg_to_rad(85), deg_to_rad(85))
 
 	pivot.global_position = player.torso_rigidbody.global_position + pivot_offset
+
+	if lockon_target:
+		var look_rotation = Basis.looking_at(lockon_target.global_position - pivot.global_position, -player.torso_rigidbody.get_gravity().normalized()).get_euler()
+		pivot.rotation.y = lerp_angle(pivot.rotation.y, look_rotation.y, sensitivity * delta)
+		if lockon_target.position.distance_to(player.torso_rigidbody.global_position) > max_lockon_distance:
+			lockon_target = null
+
+var max_lockon_distance: float = 20.0
+var lockon_target: Node3D
+func lockon() -> void:
+	if lockon_target:
+		lockon_target = null
+		return
+	var targets = get_tree().get_nodes_in_group("lockon_target")
+	var closest_target: Node3D
+	var closest_distance: float = INF
+	for target in targets:
+		if target == player.torso_rigidbody:
+			continue
+		var distance = target.position.distance_to(player.torso_rigidbody.global_position)
+		if distance > max_lockon_distance:
+			continue
+		if distance < closest_distance:
+			closest_target = target
+			closest_distance = distance
+	lockon_target = closest_target

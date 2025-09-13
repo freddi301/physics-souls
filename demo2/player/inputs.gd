@@ -54,10 +54,11 @@ func handle_keyboard_rotation() -> void:
 	player.camera.input_delta = camera_vector
 
 	if Input.is_key_pressed(KEY_SHIFT) && Input.is_key_pressed(KEY_CTRL):
-		# TODO lockon to nearest enemy
+		player.camera.lockon()
 		pass
 		
 func handle_keyboard_weapon() -> void:
+	
 	if Input.is_key_pressed(KEY_G):
 		player.do_action("Start")
 	if Input.is_key_pressed(KEY_V):
@@ -73,15 +74,17 @@ func handle_joypad(device_id, event: InputEvent) -> void:
 	var camera_x = Input.get_joy_axis(device_id, JOY_AXIS_RIGHT_Y)
 	player.camera.input_delta = Vector3(-camera_x, -camera_y, 0)
 
-	if Input.is_joy_button_pressed(device_id, JOY_BUTTON_RIGHT_STICK):
-		# TODO lockon to nearest enemy
-		pass
-	
-	if event is InputEventJoypadButton && !event.is_echo():
-		if Input.is_joy_button_pressed(device_id, JOY_BUTTON_B):
-			player.do_action("Start")
-		if Input.is_joy_button_pressed(device_id, JOY_BUTTON_X):
-			player.do_action("End")
+	if event.is_pressed() && !event.is_echo():
+
+		if Input.is_joy_button_pressed(device_id, JOY_BUTTON_RIGHT_STICK):
+			player.camera.lockon()
+			pass
+		
+		if event is InputEventJoypadButton:
+			if Input.is_joy_button_pressed(device_id, JOY_BUTTON_B):
+				player.do_action("Start")
+			if Input.is_joy_button_pressed(device_id, JOY_BUTTON_X):
+				player.do_action("End")
 
 # O< U> Y^ Hv
 func handle_keyboard_weapon_movement_debug() -> void:

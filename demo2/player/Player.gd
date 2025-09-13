@@ -1,9 +1,12 @@
 extends Node3D
 
+const Player = preload("res://demo2/player/Player.gd")
+
 @export var id_label: Label3D
 
 func _ready() -> void:
 	id_label.text = name
+	torso_rigidbody.add_to_group("lockon_target")
 	commands.torso_target_position = torso_rigidbody.global_position
 	commands.torso_target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()
 	torso_ready()
@@ -291,7 +294,7 @@ func do_action(action_name: String) -> void:
 		for stage in action.get_children():
 			if stage.name != action_name:
 				continue
-			var player_next = stage.get_node("Player")
+			var player_next: Player = stage.get_node("Player")
 			var torso_next: RigidBody3D = player_next.torso_rigidbody # player_next.find_child("TorsoRigidBody3D")
 			var weapon_next: RigidBody3D = player_next.find_child("Longsword")
 			var action_basis = Basis.looking_at(camera.yaw_basis * commands.movement.normalized()) if commands.movement.length() > 0.1 else camera.yaw_basis
