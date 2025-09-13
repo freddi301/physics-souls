@@ -60,9 +60,13 @@ func handle_keyboard_rotation() -> void:
 func handle_keyboard_weapon() -> void:
 	
 	if Input.is_key_pressed(KEY_G):
-		player.do_action("Start")
+		player.do_action("Triangle")
 	if Input.is_key_pressed(KEY_V):
-		player.do_action("End")
+		player.do_action("Square")
+	if Input.is_key_pressed(KEY_B):
+		player.do_action("Circle")
+	if Input.is_key_pressed(KEY_SPACE):
+		player.do_action("Cross")
 
 func handle_joypad(device_id, event: InputEvent) -> void:
 
@@ -82,9 +86,13 @@ func handle_joypad(device_id, event: InputEvent) -> void:
 		
 		if event is InputEventJoypadButton:
 			if Input.is_joy_button_pressed(device_id, JOY_BUTTON_B):
-				player.do_action("Start")
+				player.do_action("Circle")
 			if Input.is_joy_button_pressed(device_id, JOY_BUTTON_X):
-				player.do_action("End")
+				player.do_action("Square")
+			if Input.is_joy_button_pressed(device_id, JOY_BUTTON_A):
+				player.do_action("Cross")
+			if Input.is_joy_button_pressed(device_id, JOY_BUTTON_Y):
+				player.do_action("Triangle")
 
 # O< U> Y^ Hv
 func handle_keyboard_weapon_movement_debug() -> void:

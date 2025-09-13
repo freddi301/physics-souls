@@ -11,6 +11,8 @@ func _ready() -> void:
 	commands.torso_target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()
 	torso_ready()
 	weapon_ready()
+	camera.lockon.call_deferred()
+	do_action.call_deferred("Cross")
 
 func _physics_process(delta: float) -> void:
 	torso_physics_process(delta)
@@ -61,8 +63,8 @@ var weapon_acceleration_scale: float = 1.0 / 0.2 # (1.0 / 0.2) means goes to ful
 var weapon_linear_acceleration: float = weapon_linear_speed * weapon_acceleration_scale
 var weapon_angular_acceleration: float = weapon_angular_speed * weapon_acceleration_scale
 var reference_weapon_mass: float = 2.0 # heavy longsword, so the force remains same for different weight weapons
-var weapon_linear_force: float = weapon_linear_acceleration * reference_weapon_mass
-var weapon_angular_force: float = weapon_angular_acceleration * reference_weapon_mass
+var weapon_linear_force: float = (weapon_linear_acceleration * 5) * reference_weapon_mass
+var weapon_angular_force: float = (weapon_angular_acceleration * deg_to_rad(90)) * reference_weapon_mass
 #@onready var weapon_angular_force: float = AngularRotationController.get_max_angular_force( # TODO rescale on reference_weapon inertia
 	#weapon_rigidbody.get_inverse_inertia_tensor().inverse(),
 	#weapon_angular_acceleration
@@ -291,17 +293,16 @@ func do_action(action_name: String) -> void:
 	#print("ACTION")
 	for action in moveset.get_children():
 		#print("action ", action.name)
-		for stage in action.get_children():
-			if stage.name != action_name:
-				continue
-			var player_next: Player = stage.get_node("Player")
-			var torso_next: RigidBody3D = player_next.torso_rigidbody # player_next.find_child("TorsoRigidBody3D")
-			var weapon_next: RigidBody3D = player_next.find_child("Longsword")
-			var action_basis = Basis.looking_at(camera.yaw_basis * commands.movement.normalized()) if commands.movement.length() > 0.1 else camera.yaw_basis
-			commands.torso_target_position = torso_rigidbody.global_position + action_basis * torso_next.position
-			commands.torso_target_rotation = action_basis.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
-			commands.weapon_target_position = torso_next.basis.inverse() * (weapon_next.position - torso_next.position)
-			commands.weapon_target_rotation = (torso_next.basis.inverse() * weapon_next.basis).get_rotation_quaternion()
+		if action.name != action_name:
+			continue
+		var player_next: Player = action.get_node("Player")
+		var torso_next: RigidBody3D = player_next.torso_rigidbody # player_next.find_child("TorsoRigidBody3D")
+		var weapon_next: RigidBody3D = player_next.find_child("Longsword")
+		var action_basis = Basis.looking_at(camera.yaw_basis * commands.movement.normalized()) if commands.movement.length() > 0.1 else camera.yaw_basis
+		commands.torso_target_position = torso_rigidbody.global_position + action_basis * torso_next.position # maybe add later * commands.movement.length()
+		commands.torso_target_rotation = action_basis.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
+		commands.weapon_target_position = torso_next.basis.inverse() * (weapon_next.position - torso_next.position)
+		commands.weapon_target_rotation = (torso_next.basis.inverse() * weapon_next.basis).get_rotation_quaternion()
 
 #
 #func positionin_distance(positioning: WeaponPositioning) -> float:

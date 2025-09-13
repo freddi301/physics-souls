@@ -23,8 +23,8 @@ func _physics_process(_delta: float) -> void:
 		angle -= TAU
 	if abs(angle) < 0.001:
 		return
-	var torque: Vector3 = axis * min(angle, max_angular_acceleration) * rigidbody.mass * 2.0
-	torque -= rigidbody.angular_velocity * rigidbody.mass
+	var torque: Vector3 = axis * min(angle * 5.0, max_angular_acceleration) * rigidbody.mass
+	torque -= rigidbody.angular_velocity * rigidbody.mass * (PI - angle)
 	rigidbody.apply_torque(torque)
 
 

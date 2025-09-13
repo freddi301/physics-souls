@@ -4,27 +4,50 @@
 
 [node name="LongswordMoveset" type="Node3D"]
 
-[node name="Zornhau" type="Node3D" parent="."]
+[node name="Triangle" type="Node3D" parent="."]
+visible = false
 
-[node name="Start" type="Node3D" parent="Zornhau"]
+[node name="Player" parent="Triangle" instance=ExtResource("1_8kh6b")]
 
-[node name="Player" parent="Zornhau/Start" instance=ExtResource("1_8kh6b")]
+[node name="TorsoRigidBody3D" parent="Triangle/Player/BodyParts" index="1"]
+transform = Transform3D(0.577758, 0, -0.816208, 0, 1, 0, 0.816208, 0, 0.577758, 0, 0, -1)
 
-[node name="TorsoRigidBody3D" parent="Zornhau/Start/Player/BodyParts" index="1"]
-transform = Transform3D(0.619642, 0, -0.784885, 0, 1, 0, 0.784885, 0, 0.619642, 0, 0, 0)
+[node name="Longsword" parent="Triangle/Player/Weapons" index="0"]
+transform = Transform3D(0.993774, 0.106487, 0.0327811, -0.109506, 0.987767, 0.11102, -0.0205579, -0.113918, 0.993278, 0.00968108, 0.156675, -1.61606)
 
-[node name="Longsword" parent="Zornhau/Start/Player/Weapons" index="0"]
-transform = Transform3D(0.888993, -0.112432, -0.443903, -0.457921, -0.218271, -0.861781, -5.41757e-09, 0.96939, -0.245527, 0.373346, 0.662451, 0.0451283)
+[node name="Square" type="Node3D" parent="."]
+visible = false
 
-[node name="End" type="Node3D" parent="Zornhau"]
+[node name="Player" parent="Square" instance=ExtResource("1_8kh6b")]
 
-[node name="Player" parent="Zornhau/End" instance=ExtResource("1_8kh6b")]
+[node name="TorsoRigidBody3D" parent="Square/Player/BodyParts" index="1"]
+transform = Transform3D(0.473366, 0, 0.880866, 0, 1, 0, -0.880866, 0, 0.473366, 0, 0, -1)
 
-[node name="TorsoRigidBody3D" parent="Zornhau/End/Player/BodyParts" index="1"]
-transform = Transform3D(0.602651, 0, 0.798005, 0, 1, 0, -0.798005, 0, 0.602651, 0, 0, -1.09497)
+[node name="Longsword" parent="Square/Player/Weapons" index="0"]
+transform = Transform3D(0.33179, 0.766687, 0.549642, -0.912322, 0.112572, 0.393697, 0.239968, -0.632075, 0.736815, -0.374475, 0.0196018, -1.35809)
 
-[node name="Longsword" parent="Zornhau/End/Player/Weapons" index="0"]
-transform = Transform3D(0.958765, 0, -0.284199, -0.106219, 0.92753, -0.358337, 0.263603, 0.373749, 0.889283, -0.295172, -0.252324, -1.39626)
+[node name="Circle" type="Node3D" parent="."]
+visible = false
 
-[editable path="Zornhau/Start/Player"]
-[editable path="Zornhau/End/Player"]
+[node name="Player" parent="Circle" instance=ExtResource("1_8kh6b")]
+
+[node name="TorsoRigidBody3D" parent="Circle/Player/BodyParts" index="1"]
+transform = Transform3D(0.401692, 0, -0.915775, 0, 1, 0, 0.915775, 0, 0.401692, 0, 0, 0.682447)
+
+[node name="Longsword" parent="Circle/Player/Weapons" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.0448573, -0.998993, 0, 0.998993, 0.0448573, 0.25047, 0.187489, 0.619997)
+
+[node name="Cross" type="Node3D" parent="."]
+
+[node name="Player" parent="Cross" instance=ExtResource("1_8kh6b")]
+
+[node name="TorsoRigidBody3D" parent="Cross/Player/BodyParts" index="1"]
+transform = Transform3D(0.660985, 0, 0.7504, 0, 1, 0, -0.7504, 0, 0.660985, 0, 0, 0.560397)
+
+[node name="Longsword" parent="Cross/Player/Weapons" index="0"]
+transform = Transform3D(0.404359, 0.724509, -0.558194, -0.163169, 0.657669, 0.735423, 0.899928, -0.206295, 0.384152, -0.295755, 0.403064, 0.321394)
+
+[editable path="Triangle/Player"]
+[editable path="Square/Player"]
+[editable path="Circle/Player"]
+[editable path="Cross/Player"]

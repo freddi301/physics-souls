@@ -1,8 +1,25 @@
 # dev roadmap
 
+## fix angularrotationconroller formula
+
+write a integration test
+
 ## continue moveset code
 
-## fix angularrotationconroller formula
+assign poses to 4 buttons
+do the attack displacement part proportional to movement.length()
+
+later the poses are chosen based on current pose
+
+maybe make stages for attacks
+
+## improve character mesh
+
+edit in blender to make i 1.80 meter tall
+fix baricenter to leg start adjust leg length
+make ragdoll
+rotate head to camera direction
+maybe move arms
 
 ## refactor game speed
 

@@ -5,10 +5,8 @@ const Player = preload("res://demo2/player/Player.gd")
 @export var particles: GPUParticles3D
 	
 func on_damage(hit_position: Vector3, amount: float) -> void:
-	
-	print("damaged ", player.name, " for ", amount)
 
-	amount *= 1000
+	amount *= 500
 	if amount < 1.0 || !player.is_alive:
 		return
 

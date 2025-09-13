@@ -20,6 +20,12 @@ float normal_diff(vec3 n1, vec3 n2) {
 }
 
 // TODO make this nicer
+// TODO refactor to bigger kernel
+// TODO refactor for smooth lines
+// TODO depth -> bigger lines
+// TODO normal -> bigger line
+// TODO color -> bigger line
+// TODO optionally add object id buffer (ask chatgpt)
 
 void fragment() {
 
