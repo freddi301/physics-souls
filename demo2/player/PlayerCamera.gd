@@ -48,6 +48,8 @@ func lockon() -> void:
 	if lockon_target:
 		lockon_target = null
 		return
+	lockon_target = get_closest_target()
+func get_closest_target():
 	var targets = get_tree().get_nodes_in_group("lockon_target")
 	var closest_target: Node3D
 	var closest_distance: float = INF
@@ -60,4 +62,4 @@ func lockon() -> void:
 		if distance < closest_distance:
 			closest_target = target
 			closest_distance = distance
-	lockon_target = closest_target
+	return closest_target

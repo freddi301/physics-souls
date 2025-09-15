@@ -2,12 +2,7 @@
 
 ## continue moveset code
 
-change movement system, cross button makes you move by 1 step, keep it to move freely
-remove movement without buttons
-
-make attacks auto aima and track
-the tarrget is lockon, otherwise closest enenmy, otherwise where pointing with right stick
-during physics process align final pose with enemy torso
+make attacks track
 
 poses are chosen based on current pose
 

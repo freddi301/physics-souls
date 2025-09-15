@@ -12,7 +12,6 @@ func _ready() -> void:
 	torso_ready()
 	weapon_ready()
 	camera.lockon.call_deferred()
-	do_action.call_deferred("Cross")
 
 func _physics_process(delta: float) -> void:
 	torso_physics_process(delta)
@@ -54,8 +53,8 @@ var arm_length: float = 0.5
 # ---
 
 # TODO linear and angular speed, acceleration and force should be vector3 because the limits are not the same for every axis
-#var weapon_speed_scale: float = (1.0 / 0.5) # helper to tweak gameplay speed
-var weapon_speed_scale: float = (1.0 / 1.0) # helper to tweak gameplay speed
+var weapon_speed_scale: float = (1.0 / 0.5) # helper to tweak gameplay speed
+#var weapon_speed_scale: float = (1.0 / 1.0) # helper to tweak gameplay speed
 var weapon_linear_speed: float = 2.0 * arm_length * weapon_speed_scale # should take 1 sec from left to right
 var weapon_angular_speed: float = deg_to_rad(180) * weapon_speed_scale # should take 1 sec doing a 90deg turn
 #var weapon_acceleration_scale: float = (1.0 / (1.0 / 60.0)) # (1.0 / delta) means goes to full speed in 1 frame
@@ -66,7 +65,7 @@ var weapon_angular_acceleration: float = weapon_angular_speed * weapon_accelerat
 var reference_weapon_mass: float = 2.0 # heavy longsword, so the force remains same for different weight weapons
 var weapon_linear_force: float = 2.0 * weapon_linear_acceleration * reference_weapon_mass
 #var weapon_angular_force: float = 2.0 * weapon_angular_acceleration * reference_weapon_mass
-@onready var weapon_angular_force: float = AngularRotationController.get_max_angular_force( # TODO rescale on reference_weapon inertia
+@onready var weapon_angular_force: float = 2.0 * AngularRotationController.get_max_angular_force( # TODO rescale on reference_weapon inertia
 	weapon_rigidbody.get_inverse_inertia_tensor().inverse(),
 	weapon_angular_acceleration
 )
@@ -80,7 +79,7 @@ const AngularRotationController = preload("res://demo2/physics/AngularRotationCo
 
 var is_weapon_nearby: bool:
 	get:
-		return weapon_rigidbody.global_position.distance_to(torso_rigidbody.global_position) < arm_length * 3.0
+		return weapon_rigidbody.global_position.distance_to(torso_rigidbody.global_position) < arm_length * 10.0
 
 func weapon_ready() -> void:
 	
@@ -297,11 +296,23 @@ func do_action(action_name: String) -> void:
 		var player_next: Player = action.get_node("Player")
 		var torso_next: RigidBody3D = player_next.torso_rigidbody
 		var weapon_next: RigidBody3D = player_next.find_child("Longsword")
-		var action_basis = Basis.looking_at(camera.yaw_basis * commands.movement.normalized()) if commands.movement.length() > 0.1 else camera.yaw_basis
-		commands.torso_target_position = torso_rigidbody.global_position + action_basis * torso_next.position
+		
+		var target_position: Vector3
+		if camera.lockon_target:
+			target_position = camera.lockon_target.global_position
+		else:
+			var closest_target = camera.get_closest_target()
+			if closest_target && closest_target.global_position.distance_to(torso_rigidbody.global_position) < 1.0:
+				target_position = closest_target.position
+			else:
+				target_position = torso_rigidbody.global_position + (camera.yaw_basis * commands.movement.normalized() if commands.movement.length() > 0.1 else camera.yaw_basis * Vector3.FORWARD)
+		
+		var action_basis = Basis.looking_at(target_position - torso_rigidbody.global_position);
+		commands.torso_target_position = target_position + action_basis * torso_next.position
 		commands.torso_target_rotation = action_basis.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
 		commands.weapon_target_position = torso_next.basis.inverse() * (weapon_next.position - torso_next.position)
 		commands.weapon_target_rotation = (torso_next.basis.inverse() * weapon_next.basis).get_rotation_quaternion()
+		
 
 #
 #func positionin_distance(positioning: WeaponPositioning) -> float:

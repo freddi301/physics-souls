@@ -10,21 +10,20 @@ visible = false
 [node name="Player" parent="Triangle" instance=ExtResource("1_8kh6b")]
 
 [node name="TorsoRigidBody3D" parent="Triangle/Player/BodyParts" index="1"]
-transform = Transform3D(0.577758, 0, -0.816208, 0, 1, 0, 0.816208, 0, 0.577758, 0, 0, -1)
+transform = Transform3D(0.459657, 0, 0.888096, 0, 1, 0, -0.888096, 0, 0.459657, 0, 0, 1.55031)
 
 [node name="Longsword" parent="Triangle/Player/Weapons" index="0"]
-transform = Transform3D(0.993774, 0.106487, 0.0327811, -0.109506, 0.987767, 0.11102, -0.0205579, -0.113918, 0.993278, 0.00968108, 0.156675, -1.61606)
+transform = Transform3D(1, 0, 0, 0, 0.970325, 0.241803, 0, -0.241803, 0.970325, 0, 0.212991, 0.833611)
 
 [node name="Square" type="Node3D" parent="."]
-visible = false
 
 [node name="Player" parent="Square" instance=ExtResource("1_8kh6b")]
 
 [node name="TorsoRigidBody3D" parent="Square/Player/BodyParts" index="1"]
-transform = Transform3D(0.473366, 0, 0.880866, 0, 1, 0, -0.880866, 0, 0.473366, 0, 0, -1)
+transform = Transform3D(0.803774, 0, 0.594935, 0, 1, 0, -0.594935, 0, 0.803774, 0, 0, 0.627688)
 
 [node name="Longsword" parent="Square/Player/Weapons" index="0"]
-transform = Transform3D(0.33179, 0.766687, 0.549642, -0.912322, 0.112572, 0.393697, 0.239968, -0.632075, 0.736815, -0.374475, 0.0196018, -1.35809)
+transform = Transform3D(0.850208, 0.392239, -0.351133, -0.378036, 0.919074, 0.111318, 0.366381, 0.0380976, 0.929685, -0.18659, -0.133676, 0.130479)
 
 [node name="Circle" type="Node3D" parent="."]
 visible = false
@@ -32,21 +31,20 @@ visible = false
 [node name="Player" parent="Circle" instance=ExtResource("1_8kh6b")]
 
 [node name="TorsoRigidBody3D" parent="Circle/Player/BodyParts" index="1"]
-transform = Transform3D(0.401692, 0, -0.915775, 0, 1, 0, 0.915775, 0, 0.401692, -0.024753, 0, -1.00039)
+transform = Transform3D(0.716935, 0, 0.69714, 0, 1, 0, -0.69714, 0, 0.716935, 0, 0, 2.82832)
 
 [node name="Longsword" parent="Circle/Player/Weapons" index="0"]
-transform = Transform3D(1, 0, 0, 0, 0.0448573, -0.998993, 0, 0.998993, 0.0448573, 0.225717, 0.187489, -1.06284)
+transform = Transform3D(1, 0, 0, 0, 0.0563792, -0.998409, 0, 0.998409, 0.0563792, 0.254681, 0.330725, 2.48488)
 
 [node name="Cross" type="Node3D" parent="."]
-visible = false
 
 [node name="Player" parent="Cross" instance=ExtResource("1_8kh6b")]
 
 [node name="TorsoRigidBody3D" parent="Cross/Player/BodyParts" index="1"]
-transform = Transform3D(0.660985, 0, 0.7504, 0, 1, 0, -0.7504, 0, 0.660985, 0, 0, -1.11053)
+transform = Transform3D(0.547446, 0, -0.836841, 0, 1, 0, 0.836841, 0, 0.547446, 0, 0, 2.51798)
 
 [node name="Longsword" parent="Cross/Player/Weapons" index="0"]
-transform = Transform3D(0.404359, 0.724509, -0.558194, -0.163169, 0.657669, 0.735423, 0.899928, -0.206295, 0.384152, -0.295755, 0.403064, -1.34953)
+transform = Transform3D(1, 0, 0, 0, 0.0341494, -0.999417, 0, 0.999417, 0.0341494, 0.296254, 0.301216, 2.57053)
 
 [editable path="Triangle/Player"]
 [editable path="Square/Player"]
