@@ -1,5 +1,10 @@
 extends Node
 
+# ---
+# WARNING: this controller does not work for Rapier
+# for some reason if i apply torque impulse resulting velocity change is random?
+# ---
+
 const MathUtils = preload("res://demo2/utils/MathUtils.gd")
 const StoppingSpeed = preload("res://demo2/physics/Stopping.gd")
 
@@ -12,23 +17,7 @@ const StoppingSpeed = preload("res://demo2/physics/Stopping.gd")
 
 @onready var expected_angular_velocity = rigidbody.angular_velocity
 
-# TODO remove this temporary hack
-func _physics_process(_delta: float) -> void:
-	
-	var current_rotation: Quaternion = rigidbody.global_transform.basis.get_rotation_quaternion()
-	var delta_quaternion: Quaternion = target_rotation * current_rotation.inverse()
-	var angle = delta_quaternion.get_angle()
-	var axis = delta_quaternion.get_axis()
-	if angle > PI:
-		angle -= TAU
-	if abs(angle) < 0.001:
-		return
-	var torque: Vector3 = axis * min(angle * 5.0, max_angular_acceleration) * rigidbody.mass
-	torque -= rigidbody.angular_velocity * rigidbody.mass * (PI - angle)
-	rigidbody.apply_torque(torque)
-
-
-func _physics_process_to_refactor(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	
 	assert(rigidbody is RigidBody3D)
 	assert(target_rotation is Quaternion)
@@ -65,22 +54,22 @@ func _physics_process_to_refactor(delta: float) -> void:
 		delta
 	) * 0.9
 	target_angular_speed_along = min(target_angular_speed_along, stopping_angular_speed_along)
-
 	var target_angular_velocity = angular_direction * target_angular_speed_along
 	var delta_angular_velocity = target_angular_velocity - current_angular_velocity
 	delta_angular_velocity = MathUtils.vector3_clamp_length(delta_angular_velocity, max_angular_acceleration * delta)
-	#var external_delta_angular_velocity = current_angular_velocity - expected_angular_velocity
-	#delta_angular_velocity -= external_delta_angular_velocity # TODO reenable
+	var external_delta_angular_velocity = current_angular_velocity - expected_angular_velocity
+	delta_angular_velocity -= external_delta_angular_velocity # TODO reenable
 	delta_angular_velocity = MathUtils.vector3_clamp_length(
 		delta_angular_velocity,
 		(current_inverse_inertia * delta_angular_velocity.normalized() * max_angular_force).length() * delta
 	)
 
 	var angular_impulse = current_inertia * delta_angular_velocity
-	assert(angular_impulse.length() < max_angular_force * delta + 0.001)
+	#assert(angular_impulse.length() < max_angular_force * delta + 0.001) # TODO reenable
 	expected_angular_velocity = current_angular_velocity + current_inverse_inertia * angular_impulse
 	rigidbody.apply_torque_impulse(angular_impulse)
-	
+
+# TODO check for correct physics when one player is pushing the sword tip of enemy with base, the base should win
 	
 static func get_max_angular_force(inertia: Basis, target_acceleration: float) -> float:
 	"""

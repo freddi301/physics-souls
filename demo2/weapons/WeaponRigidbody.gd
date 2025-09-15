@@ -1,5 +1,13 @@
 extends "res://demo2/physics/MultiplayerRigidBody3D.gd"
 
+# TODO redo sword model
+# TODO subdivide sword parts, assign different damage multiplier to parts
+
+func _ready() -> void:
+	var center_of_mass_helper: Node3D = get_node("CenterOfMass")
+	assert(center_of_mass_mode == CENTER_OF_MASS_MODE_CUSTOM)
+	assert(center_of_mass.is_equal_approx(center_of_mass_helper.position))
+
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	
 	check_colliding_damageables(state)

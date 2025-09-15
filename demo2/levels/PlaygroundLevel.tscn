@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://npprkys2qy6l"]
+[gd_scene load_steps=12 format=3 uid="uid://npprkys2qy6l"]
 
 [ext_resource type="PackedScene" uid="uid://cwrur8j2fseal" path="res://demo2/levels/BasicLightning.tscn" id="1_3c7s3"]
 [ext_resource type="PackedScene" uid="uid://bjj437130dm10" path="res://demo2/toys/ball.tscn" id="1_q2ir8"]
@@ -7,6 +7,7 @@
 [ext_resource type="Shader" uid="uid://dfxkcvbmdfr7q" path="res://demo2/utils/placeholder_shader_material.gdshader" id="5_16e4h"]
 [ext_resource type="PackedScene" uid="uid://c5tntams67u8h" path="res://demo2/toys/Wall.tscn" id="5_h4h56"]
 [ext_resource type="PackedScene" uid="uid://bopwp76exnk58" path="res://demo2/toys/SteepSlope.tscn" id="6_3c7s3"]
+[ext_resource type="PackedScene" uid="uid://bdjfatji1rirt" path="res://demo2/player/Player.tscn" id="8_obge3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_16e4h"]
 render_priority = 0
@@ -54,3 +55,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.96042, 5.26346, -7.71988)
 
 [node name="SteepSlope" parent="." instance=ExtResource("6_3c7s3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.42022, 5.29837, -11.4182)
+
+[node name="DummyPlayer" parent="." instance=ExtResource("8_obge3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.39563, 1.09042, 1.39869)

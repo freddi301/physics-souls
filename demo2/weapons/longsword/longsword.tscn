@@ -36,7 +36,7 @@ rings = 0
 [node name="Longsword" type="RigidBody3D"]
 mass = 1.5
 center_of_mass_mode = 1
-center_of_mass = Vector3(0, 0.5, 0)
+center_of_mass = Vector3(0, 0, -0.13)
 continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 16
@@ -59,12 +59,6 @@ skeleton = NodePath("")
 transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0.002, -0.5)
 shape = SubResource("ConvexPolygonShape3D_e4eh0")
 
-[node name="BaldeReflectionProbe" type="ReflectionProbe" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
-update_mode = 1
-size = Vector3(0.02, 0.06, 1)
-box_projection = true
-
 [node name="GuardMeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, 0.0129828)
 mesh = SubResource("CylinderMesh_e4eh0")
@@ -78,3 +72,6 @@ shape = SubResource("ConvexPolygonShape3D_6iiup")
 transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, 0.1992)
 mesh = SubResource("CylinderMesh_6iiup")
 skeleton = NodePath("")
+
+[node name="CenterOfMass" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.13)

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bfgogynn4w3x4"]
+
+[ext_resource type="Script" uid="uid://cuxrnuu7ox8cb" path="res://demo2/physics/experiments/testing/PhysicsTestSuite.gd" id="1_we0gn"]
+
+[node name="PhysicsTestSuite" type="Node3D"]
+script = ExtResource("1_we0gn")

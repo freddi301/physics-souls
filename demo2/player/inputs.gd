@@ -40,6 +40,8 @@ func handle_keyboard_movement() -> void:
 		movement_magnitude = 0.5
 	player.commands.movement = Vector3(movement_vector.x, 0.0, movement_vector.z).normalized() * movement_magnitude
 
+	# fix keyboard movement, player keeps going somewhere
+
 func handle_keyboard_rotation() -> void:
 	
 	var camera_vector = Vector3.ZERO
@@ -65,7 +67,7 @@ func handle_keyboard_weapon() -> void:
 		player.do_action("Square")
 	if Input.is_key_pressed(KEY_B):
 		player.do_action("Circle")
-	if Input.is_key_pressed(KEY_SPACE):
+	if Input.is_key_pressed(KEY_C):
 		player.do_action("Cross")
 
 func handle_joypad(device_id, event: InputEvent) -> void:

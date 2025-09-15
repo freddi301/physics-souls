@@ -83,7 +83,7 @@ func on_player_connected(id):
 func add_local_player(id):
 	var player: Player = PlayerScene.instantiate()
 	player.name = "Local_" + str(id)
-	player.position = Vector3(2 * id, 3, 0)
+	player.position = Vector3(2 * id, 1, 0)
 	players.add_child(player)
 		
 func on_player_disconnected(id):
