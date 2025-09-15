@@ -1,13 +1,5 @@
 # dev roadmap
 
-## continue moveset code
-
-make attacks track
-
-poses are chosen based on current pose
-
-maybe make stages for attacks
-
 ## improve character mesh
 
 edit in blender to make i 1.80 meter tall
@@ -16,6 +8,12 @@ make ragdoll / skeleton
 rotate head to camera direction IK
 maybe move arms IK
 maybe move legs IK
+
+## continue moveset code
+
+poses are chosen based on current pose
+
+maybe make stages for attacks
 
 ## refactor game speed
 

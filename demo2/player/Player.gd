@@ -17,6 +17,7 @@ func _physics_process(delta: float) -> void:
 	torso_physics_process(delta)
 	weapon_physics_process(delta)
 	joint_physics_process(delta)
+	action_physics_process(delta)
 	
 # ---
 # Camera
@@ -53,7 +54,7 @@ var arm_length: float = 0.5
 # ---
 
 # TODO linear and angular speed, acceleration and force should be vector3 because the limits are not the same for every axis
-var weapon_speed_scale: float = (1.0 / 0.5) # helper to tweak gameplay speed
+var weapon_speed_scale: float = (1.0 / 0.75) # helper to tweak gameplay speed
 #var weapon_speed_scale: float = (1.0 / 1.0) # helper to tweak gameplay speed
 var weapon_linear_speed: float = 2.0 * arm_length * weapon_speed_scale # should take 1 sec from left to right
 var weapon_angular_speed: float = deg_to_rad(180) * weapon_speed_scale # should take 1 sec doing a 90deg turn
@@ -289,9 +290,15 @@ var was_there_recent_action: bool:
 
 func do_action(action_name: String) -> void:
 	last_action_timestamp = Time.get_ticks_msec()
-	var moveset: Node3D = load("res://demo2/weapons/longsword/LongswordMoveset.tscn").instantiate()
+	commands.action = action_name
+
+@onready var moveset: Node3D = load("res://demo2/weapons/longsword/LongswordMoveset.tscn").instantiate()
+
+func action_physics_process(_delta: float) -> void:
+	if !was_there_recent_action:
+		commands.action = ""
 	for action in moveset.get_children():
-		if action.name != action_name:
+		if action.name != commands.action:
 			continue
 		var player_next: Player = action.get_node("Player")
 		var torso_next: RigidBody3D = player_next.torso_rigidbody
@@ -305,7 +312,7 @@ func do_action(action_name: String) -> void:
 			if closest_target && closest_target.global_position.distance_to(torso_rigidbody.global_position) < 1.0:
 				target_position = closest_target.position
 			else:
-				target_position = torso_rigidbody.global_position + (camera.yaw_basis * commands.movement.normalized() if commands.movement.length() > 0.1 else camera.yaw_basis * Vector3.FORWARD)
+				target_position = torso_rigidbody.global_position + (camera.yaw_basis * commands.movement.normalized() if commands.movement.length() > 0.1 else camera.yaw_basis * Vector3.FORWARD) * 2.0
 		
 		var action_basis = Basis.looking_at(target_position - torso_rigidbody.global_position);
 		commands.torso_target_position = target_position + action_basis * torso_next.position
