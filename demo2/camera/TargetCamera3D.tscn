@@ -1,13 +1,13 @@
-[gd_scene load_steps=6 format=3 uid="uid://fcowh31ao5f4"]
+[gd_scene load_steps=7 format=3 uid="uid://fcowh31ao5f4"]
 
 [ext_resource type="Script" uid="uid://cejcvajtshuia" path="res://demo2/camera/CopyCamera3D.gd" id="1_0542s"]
-[ext_resource type="Shader" uid="uid://dt1spxhejqfnp" path="res://demo2/camera/outline.gdshader" id="2_tfkdm"]
-[ext_resource type="Script" uid="uid://nbhfg633jgvf" path="res://demo2/camera/SetScreenSizeShader.gd" id="3_yjqdg"]
+[ext_resource type="Shader" uid="uid://cpk8yuqy1b0a2" path="res://demo2/postprocessing/watercolor.gdshader" id="2_0542s"]
+[ext_resource type="Script" uid="uid://borka2hr8d6do" path="res://demo2/utils/EditorOnly.gd" id="4_yjqdg"]
+[ext_resource type="PackedScene" uid="uid://npprkys2qy6l" path="res://demo2/levels/PlaygroundLevel.tscn" id="5_453gk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0542s"]
 render_priority = 0
-shader = ExtResource("2_tfkdm")
-shader_parameter/screen_size = Vector2(0, 0)
+shader = ExtResource("2_0542s")
 
 [sub_resource type="QuadMesh" id="QuadMesh_1lsxy"]
 flip_faces = true
@@ -21,4 +21,9 @@ script = ExtResource("1_0542s")
 material_override = SubResource("ShaderMaterial_0542s")
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_1lsxy")
-script = ExtResource("3_yjqdg")
+
+[node name="EditorPreview" type="Node3D" parent="."]
+script = ExtResource("4_yjqdg")
+remove_self = true
+
+[node name="PlaygroundLevel" parent="EditorPreview" instance=ExtResource("5_453gk")]

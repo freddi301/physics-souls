@@ -1,25 +1,18 @@
-[gd_scene load_steps=12 format=3 uid="uid://npprkys2qy6l"]
+[gd_scene load_steps=11 format=3 uid="uid://npprkys2qy6l"]
 
 [ext_resource type="PackedScene" uid="uid://cwrur8j2fseal" path="res://demo2/levels/BasicLightning.tscn" id="1_3c7s3"]
 [ext_resource type="PackedScene" uid="uid://bjj437130dm10" path="res://demo2/toys/ball.tscn" id="1_q2ir8"]
 [ext_resource type="PackedScene" uid="uid://tlkmocpcwwit" path="res://demo2/toys/ramp.tscn" id="2_16e4h"]
 [ext_resource type="PackedScene" uid="uid://cw7ckordkle4u" path="res://demo2/toys/teeter-totter.tscn" id="3_h4h56"]
-[ext_resource type="Shader" uid="uid://dfxkcvbmdfr7q" path="res://demo2/utils/placeholder_shader_material.gdshader" id="5_16e4h"]
 [ext_resource type="PackedScene" uid="uid://c5tntams67u8h" path="res://demo2/toys/Wall.tscn" id="5_h4h56"]
 [ext_resource type="PackedScene" uid="uid://bopwp76exnk58" path="res://demo2/toys/SteepSlope.tscn" id="6_3c7s3"]
 [ext_resource type="PackedScene" uid="uid://bdjfatji1rirt" path="res://demo2/player/Player.tscn" id="8_obge3"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_16e4h"]
-render_priority = 0
-shader = ExtResource("5_16e4h")
-shader_parameter/fill_color = Color(0.118608, 0.43, 0.0903, 1)
-shader_parameter/primary_grid_size = 1.0
-shader_parameter/primary_line_color = Color(1, 1, 1, 1)
-shader_parameter/secondary_grid_size = 0.1
-shader_parameter/secondary_line_color = Color(1, 1, 1, 0.5)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3c7s3"]
+albedo_color = Color(0.1054, 0.62, 0.13113, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_mfidr"]
-material = SubResource("ShaderMaterial_16e4h")
+material = SubResource("StandardMaterial3D_3c7s3")
 size = Vector3(30, 1, 200)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5aats"]
