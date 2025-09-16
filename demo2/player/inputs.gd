@@ -18,28 +18,30 @@ func _input(event: InputEvent) -> void:
 	if player.is_remote_controlled_player || player.name == "Local_1":
 		if event is InputEventKey: # so it does not override joypad
 			handle_keyboard_rotation()
-			if event.is_pressed() && !event.is_echo():
-				handle_keyboard_movement()
-				handle_keyboard_weapon()
-				handle_keyboard_weapon_movement_debug()
+			handle_keyboard_movement(event)
+			handle_keyboard_weapon(event)
+			handle_keyboard_weapon_movement_debug(event)
 				
-func handle_keyboard_movement() -> void:
+func handle_keyboard_movement(event: InputEvent) -> void:
 	
-	var movement_vector = Vector3.ZERO
-	if Input.is_key_pressed(KEY_W):
-		movement_vector.z -= 1
-	if Input.is_key_pressed(KEY_S):
-		movement_vector.z += 1
-	if Input.is_key_pressed(KEY_A):
-		movement_vector.x -= 1
-	if Input.is_key_pressed(KEY_D):
-		movement_vector.x += 1
-	var movement_magnitude = 1.0
-	if Input.is_key_pressed(KEY_SHIFT):
-		movement_magnitude = 0.5
-	player.humanoid.commands.movement_direction = player.camera.yaw_basis * Vector3(movement_vector.x, 0.0, movement_vector.z).normalized() * movement_magnitude
+	if event.is_pressed() && !event.is_echo():
+	
+		var movement_vector = Vector3.ZERO
+		if Input.is_key_pressed(KEY_W):
+			movement_vector.z -= 1
+		if Input.is_key_pressed(KEY_S):
+			movement_vector.z += 1
+		if Input.is_key_pressed(KEY_A):
+			movement_vector.x -= 1
+		if Input.is_key_pressed(KEY_D):
+			movement_vector.x += 1
+		var movement_magnitude = 1.0
+		if Input.is_key_pressed(KEY_SHIFT):
+			movement_magnitude = 0.5
+		player.humanoid.commands.movement_direction = player.camera.yaw_basis * Vector3(movement_vector.x, 0.0, movement_vector.z).normalized() * movement_magnitude
 
-	# fix keyboard movement, player keeps going somewhere
+	if !(Input.is_key_pressed(KEY_W) || Input.is_key_pressed(KEY_A) || Input.is_key_pressed(KEY_S) || Input.is_key_pressed(KEY_D)):
+		player.humanoid.commands.movement_direction = Vector3.ZERO
 
 func handle_keyboard_rotation() -> void:
 	
@@ -58,7 +60,10 @@ func handle_keyboard_rotation() -> void:
 		player.camera.lockon()
 		pass
 		
-func handle_keyboard_weapon() -> void:
+func handle_keyboard_weapon(event: InputEvent) -> void:
+	
+	if !(event.is_pressed() && !event.is_echo()):
+		return
 	
 	if Input.is_key_pressed(KEY_G):
 		player.do_action("Triangle")
@@ -96,8 +101,11 @@ func handle_joypad(device_id, event: InputEvent) -> void:
 				player.do_action("Triangle")
 
 # O< U> Y^ Hv
-func handle_keyboard_weapon_movement_debug() -> void:
+func handle_keyboard_weapon_movement_debug(event: InputEvent) -> void:
 
+	if !(event.is_pressed() && !event.is_echo()):
+		return
+		
 	if Input.is_key_pressed(KEY_K) && Input.is_key_pressed(KEY_L):
 		player.humanoid.commands.weapon_target_position = Vector3(0.4, 0.4, -0.3)
 	elif Input.is_key_pressed(KEY_K) && Input.is_key_pressed(KEY_J):

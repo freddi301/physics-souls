@@ -116,7 +116,6 @@ var movement_angular_acceleration: float = movement_angular_speed * weapon_accel
 func torso_ready() -> void:
 	
 	assert(torso_rigidbody.center_of_mass.is_equal_approx(Vector3.ZERO))
-	
 	torso_rigidbody.add_to_group("lockon_target")
 	commands.torso_target_position = torso_rigidbody.global_position
 	commands.torso_target_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()
@@ -145,11 +144,6 @@ func torso_physics_process(_delta: float) -> void:
 	
 	if ground && ground.physics_body is RigidBody3D:
 		ground.physics_body.apply_force(torso_rigidbody.get_gravity() * total_weight, ground.contact_offset)
-	
-	#var should_walk = !was_there_recent_action
-	#if should_walk:
-		#var movement_direction = (camera.yaw_basis * commands.movement).normalized()
-		#commands.torso_target_position = torso_rigidbody.global_position + movement_direction * 0.10
 
 	var target_ground = get_ground(commands.torso_target_position)
 	if target_ground:
@@ -159,10 +153,10 @@ func torso_physics_process(_delta: float) -> void:
 	
 	torso_linear_controller.enabled = is_on_ground && is_alive
 	torso_linear_controller.target_position = commands.torso_target_position
-	torso_linear_controller.max_linear_velocity = Vector3.ONE * movement_linear_speed # * (commands.movement.length() if should_walk else 1.0)
+	torso_linear_controller.max_linear_velocity = Vector3.ONE * movement_linear_speed * (commands.movement_direction.length() if commands.action == "Walk" else 1.0)
 	torso_linear_controller.max_linear_acceleration = movement_linear_acceleration
 	torso_linear_controller.max_linear_force = movement_linear_force
-	#torso_linear_controller.braking = !should_walk
+	torso_linear_controller.braking = commands.action != "Walk"
 	
 	torso_angular_controller.enabled = is_alive
 	torso_angular_controller.target_rotation = commands.torso_target_rotation
@@ -204,8 +198,9 @@ var last_weapon_linear_displacement = Vector3.ZERO
 var last_weapon_angular_displacement = Vector3.ZERO
 
 func joint_physics_process(delta: float) -> void:
-	if !is_weapon_nearby:
+	if !is_weapon_nearby || !is_alive:
 		return
+		
 	var torso_linear_space_delta = torso_rigidbody.global_position - last_torso_position
 	var torso_linear_velocity_delta = torso_linear_space_delta / delta
 	var weapon_linear_displacement = torso_linear_velocity_delta - last_weapon_linear_displacement
@@ -266,12 +261,14 @@ var total_weight: float:
 # AI
 # ---
 
-func get_closest_target():
+func get_closest_target() -> Node3D:
 	var targets = get_tree().get_nodes_in_group("lockon_target")
 	var closest_target: Node3D
 	var closest_distance: float = INF
 	for target in targets:
 		if target == torso_rigidbody:
+			continue
+		if target.get_parent() is Humanoid && !target.get_parent().is_alive:
 			continue
 		var distance = target.position.distance_to(torso_rigidbody.global_position)
 		if distance < closest_distance:
@@ -288,6 +285,7 @@ func get_closest_target():
 @onready var moveset: Node3D = load("res://demo2/weapons/longsword/LongswordMoveset.tscn").instantiate()
 
 func action_physics_process(_delta: float) -> void:
+	
 	for action in moveset.get_children():
 		if action.name != commands.action:
 			continue
