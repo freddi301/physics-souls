@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cw7ckordkle4u" path="res://demo2/toys/teeter-totter.tscn" id="3_h4h56"]
 [ext_resource type="PackedScene" uid="uid://c5tntams67u8h" path="res://demo2/toys/Wall.tscn" id="5_h4h56"]
 [ext_resource type="PackedScene" uid="uid://bopwp76exnk58" path="res://demo2/toys/SteepSlope.tscn" id="6_3c7s3"]
-[ext_resource type="PackedScene" uid="uid://bdjfatji1rirt" path="res://demo2/player/Player.tscn" id="8_obge3"]
+[ext_resource type="PackedScene" uid="uid://c5qdnrow1y1oi" path="res://demo2/humanoid/Humanoid.tscn" id="7_3c7s3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3c7s3"]
 albedo_color = Color(0.1054, 0.62, 0.13113, 1)
@@ -49,5 +49,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.96042, 5.26346, -7.71988)
 [node name="SteepSlope" parent="." instance=ExtResource("6_3c7s3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.42022, 5.29837, -11.4182)
 
-[node name="DummyPlayer" parent="." instance=ExtResource("8_obge3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.39563, 1.09042, 1.39869)
+[node name="DummyHumanoid" parent="." instance=ExtResource("7_3c7s3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.31562, 1.51821, 1.95114)

@@ -1,19 +1,29 @@
 # dev roadmap
 
+## make ai controllet characters
+neede for playtesting
+
+## moves
+
+migliare mosse posso spostarmi di lato con una mossa,
+
+abbinare le mosse di modo che facciano anche parata delle altre
+
+
 ## improve character mesh
 
-edit in blender to make i 1.80 meter tall
-fix baricenter to leg start adjust leg length
 make ragdoll / skeleton
 rotate head to camera direction IK
-maybe move arms IK
-maybe move legs IK
+move arms IK
+move legs IK
 
 ## continue moveset code
 
 poses are chosen based on current pose
 
 maybe make stages for attacks
+
+## fix multiplayer
 
 ## refactor game speed
 

@@ -78,7 +78,7 @@ func on_player_connected(id):
 		player.name = "Remote_" + str(id)
 		player.position = Vector3(0, 1, 0)
 		players.add_child(player)
-		player.commands.set_multiplayer_authority(id)
+		player.humanoid.commands.set_multiplayer_authority(id)
 
 func add_local_player(id):
 	var player: Player = PlayerScene.instantiate()

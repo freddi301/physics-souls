@@ -1,7 +1,6 @@
 extends Node
 
 const Player = preload("res://demo2/player/Player.gd")
-const Commands = preload("res://demo2/player/Commands.gd")
 
 @export var player: Player
 
@@ -38,7 +37,7 @@ func handle_keyboard_movement() -> void:
 	var movement_magnitude = 1.0
 	if Input.is_key_pressed(KEY_SHIFT):
 		movement_magnitude = 0.5
-	player.commands.movement = Vector3(movement_vector.x, 0.0, movement_vector.z).normalized() * movement_magnitude
+	player.humanoid.commands.movement_direction = player.camera.yaw_basis * Vector3(movement_vector.x, 0.0, movement_vector.z).normalized() * movement_magnitude
 
 	# fix keyboard movement, player keeps going somewhere
 
@@ -74,7 +73,7 @@ func handle_joypad(device_id, event: InputEvent) -> void:
 
 	var movement_x = Input.get_joy_axis(device_id, JOY_AXIS_LEFT_X)
 	var movement_z = Input.get_joy_axis(device_id, JOY_AXIS_LEFT_Y)
-	player.commands.movement = Vector3(movement_x, 0.0, movement_z)
+	player.humanoid.commands.movement = Vector3(movement_x, 0.0, movement_z)
 	
 	var camera_y = Input.get_joy_axis(device_id, JOY_AXIS_RIGHT_X)
 	var camera_x = Input.get_joy_axis(device_id, JOY_AXIS_RIGHT_Y)
@@ -100,37 +99,37 @@ func handle_joypad(device_id, event: InputEvent) -> void:
 func handle_keyboard_weapon_movement_debug() -> void:
 
 	if Input.is_key_pressed(KEY_K) && Input.is_key_pressed(KEY_L):
-		player.commands.weapon_target_position = Vector3(0.4, 0.4, -0.3)
+		player.humanoid.commands.weapon_target_position = Vector3(0.4, 0.4, -0.3)
 	elif Input.is_key_pressed(KEY_K) && Input.is_key_pressed(KEY_J):
-		player.commands.weapon_target_position = Vector3(-0.4, 0.4, -0.3)
+		player.humanoid.commands.weapon_target_position = Vector3(-0.4, 0.4, -0.3)
 	elif Input.is_key_pressed(KEY_K):
-		player.commands.weapon_target_position = Vector3(0, 0.8, -0.3)
+		player.humanoid.commands.weapon_target_position = Vector3(0, 0.8, -0.3)
 	elif Input.is_key_pressed(KEY_I):
-		player.commands.weapon_target_position = Vector3(0, -0.1, -0.3)
+		player.humanoid.commands.weapon_target_position = Vector3(0, -0.1, -0.3)
 	elif Input.is_key_pressed(KEY_J):
-		player.commands.weapon_target_position = Vector3(-0.6, 0, -0.3)
+		player.humanoid.commands.weapon_target_position = Vector3(-0.6, 0, -0.3)
 	elif Input.is_key_pressed(KEY_L):
-		player.commands.weapon_target_position = Vector3(0.6, 0, -0.3)
+		player.humanoid.commands.weapon_target_position = Vector3(0.6, 0, -0.3)
 	
 	if Input.is_key_pressed(KEY_Y) && Input.is_key_pressed(KEY_O) && Input.is_key_pressed(KEY_U):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(1, 0, 0), deg_to_rad(45))
+		player.humanoid.commands.weapon_target_rotation = Quaternion(Vector3(1, 0, 0), deg_to_rad(45))
 	elif Input.is_key_pressed(KEY_H) && Input.is_key_pressed(KEY_O) && Input.is_key_pressed(KEY_U):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(-1, 0, 0), deg_to_rad(45))
+		player.humanoid.commands.weapon_target_rotation = Quaternion(Vector3(-1, 0, 0), deg_to_rad(45))
 	elif Input.is_key_pressed(KEY_O) && Input.is_key_pressed(KEY_U):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(0, 0, 1), deg_to_rad(0))
+		player.humanoid.commands.weapon_target_rotation = Quaternion(Vector3(0, 0, 1), deg_to_rad(0))
 	elif Input.is_key_pressed(KEY_Y) && Input.is_key_pressed(KEY_O):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(1, -1, 0).normalized(), deg_to_rad(85))
+		player.humanoid.commands.weapon_target_rotation = Quaternion(Vector3(1, -1, 0).normalized(), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_Y) && Input.is_key_pressed(KEY_U):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(1, 1, 0).normalized(), deg_to_rad(85))
+		player.humanoid.commands.weapon_target_rotation = Quaternion(Vector3(1, 1, 0).normalized(), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_H) && Input.is_key_pressed(KEY_O):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(-1, -1, 0).normalized(), deg_to_rad(85))
+		player.humanoid.commands.weapon_target_rotation = Quaternion(Vector3(-1, -1, 0).normalized(), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_H) && Input.is_key_pressed(KEY_U):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(-1, 1, 0).normalized(), deg_to_rad(85))
+		player.humanoid.commands.weapon_target_rotation = Quaternion(Vector3(-1, 1, 0).normalized(), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_O):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(0, -1, 0), deg_to_rad(85))
+		player.humanoid.commands.weapon_target_rotation = Quaternion(Vector3(0, -1, 0), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_U):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(0, 1, 0), deg_to_rad(85))
+		player.humanoid.commands.weapon_target_rotation = Quaternion(Vector3(0, 1, 0), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_Y):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(1, 0, 0), deg_to_rad(85))
+		player.humanoid.commands.weapon_target_rotation = Quaternion(Vector3(1, 0, 0), deg_to_rad(85))
 	elif Input.is_key_pressed(KEY_H):
-		player.commands.weapon_target_rotation = Quaternion(Vector3(0, 0, 1), deg_to_rad(0))
+		player.humanoid.commands.weapon_target_rotation = Quaternion(Vector3(0, 0, 1), deg_to_rad(0))
