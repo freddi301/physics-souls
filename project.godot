@@ -33,6 +33,15 @@ test={
 
 common/physics_jitter_fix=0.0
 3d/physics_engine="Jolt Physics"
+jolt_physics_3d/simulation/velocity_steps=20
+jolt_physics_3d/simulation/position_steps=4
+jolt_physics_3d/simulation/penetration_slop=0.01
+jolt_physics_3d/simulation/speculative_contact_distance=0.04
+jolt_physics_3d/simulation/continuous_cd_movement_threshold=0.25
+jolt_physics_3d/simulation/continuous_cd_max_penetration=0.1
+3d/solver/solver_iterations=32
+3d/solver/contact_recycle_radius=0.001
+3d/solver/contact_max_separation=0.005
 common/physics_interpolation=true
 
 [rendering]

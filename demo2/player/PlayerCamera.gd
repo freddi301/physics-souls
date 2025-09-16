@@ -38,7 +38,9 @@ func _physics_process(delta: float) -> void:
 	pivot.global_position = player.humanoid.torso_rigidbody.global_position + pivot_offset
 
 	if lockon_target:
-		var look_rotation = Basis.looking_at(lockon_target.global_position - pivot.global_position, -player.humanoid.torso_rigidbody.get_gravity().normalized()).get_euler()
+		var to_target = lockon_target.global_position - pivot.global_position;
+		var gravity_direction = player.humanoid.torso_rigidbody.get_gravity().normalized();
+		var look_rotation = Basis.looking_at(lockon_target.global_position - pivot.global_position, -gravity_direction).get_euler()
 		pivot.rotation.y = lerp_angle(pivot.rotation.y, look_rotation.y, sensitivity * delta)
 		if lockon_target.position.distance_to(player.humanoid.torso_rigidbody.global_position) > max_lockon_distance:
 			lockon_target = null

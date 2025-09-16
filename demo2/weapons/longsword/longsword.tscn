@@ -5,7 +5,7 @@
 [ext_resource type="Material" uid="uid://bgdvoq1qa3g10" path="res://demo2/weapons/steel_standard_material_3d.tres" id="3_w3y0e"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pg8rd"]
-bounce = 1.0
+bounce = 0.7
 
 [sub_resource type="PrismMesh" id="PrismMesh_d15a6"]
 size = Vector3(0.1, 0.1, 0.1)
