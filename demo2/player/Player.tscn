@@ -19,11 +19,10 @@ properties/2/replication_mode = 2
 [sub_resource type="SphereShape3D" id="SphereShape3D_at583"]
 radius = 0.2
 
-[node name="Player" type="Node3D" node_paths=PackedStringArray("humanoid", "id_label", "camera")]
+[node name="Player" type="Node3D" node_paths=PackedStringArray("humanoid", "camera")]
 script = ExtResource("1_tgr2d")
 humanoid = NodePath("Humanoid")
-id_label = NodePath("Humanoid/Torso/IdLabel3D")
-camera = NodePath("Camera")
+camera = NodePath("CameraPivot")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_1iva8")
@@ -32,29 +31,22 @@ replication_config = SubResource("SceneReplicationConfig_1iva8")
 script = ExtResource("3_1iva8")
 player = NodePath("..")
 
-[node name="Camera" type="Node3D" parent="." node_paths=PackedStringArray("player", "camera", "pivot")]
+[node name="CameraPivot" type="Node3D" parent="." node_paths=PackedStringArray("player", "camera", "pivot")]
 transform = Transform3D(1, 0, 0, 0, 0.798635, 0.601814, 0, -0.601814, 0.798635, 0, 0.5, 0)
 script = ExtResource("3_l5eqo")
 player = NodePath("..")
-camera = NodePath("SpringArm3D/Area3D/Camera3D")
+camera = NodePath("SpringArm3D/Area3D/OverCamera3D")
 pivot = NodePath(".")
 
-[node name="SpringArm3D" type="SpringArm3D" parent="Camera"]
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
 spring_length = 2.0
 
-[node name="Area3D" type="Area3D" parent="Camera/SpringArm3D"]
+[node name="Area3D" type="Area3D" parent="CameraPivot/SpringArm3D"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera/SpringArm3D/Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraPivot/SpringArm3D/Area3D"]
 shape = SubResource("SphereShape3D_at583")
 
-[node name="Camera3D" type="Camera3D" parent="Camera/SpringArm3D/Area3D"]
+[node name="OverCamera3D" type="Camera3D" parent="CameraPivot/SpringArm3D/Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 2.98023e-08, 0, -2.98023e-08, 1, 0, 0.37, -0.37)
 
 [node name="Humanoid" parent="." instance=ExtResource("4_r41rc")]
-
-[node name="IdLabel3D" type="Label3D" parent="Humanoid/Torso" index="5"]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0.334427, -0.188489)
-text = "Player Id
-"
-
-[editable path="Humanoid"]

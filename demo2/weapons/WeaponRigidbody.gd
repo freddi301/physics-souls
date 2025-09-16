@@ -1,5 +1,7 @@
 extends "res://demo2/physics/MultiplayerRigidBody3D.gd"
 
+const WeaponRigidbody = preload("res://demo2/weapons/WeaponRigidbody.gd")
+
 # TODO redo sword model
 # TODO subdivide sword parts, assign different damage multiplier to parts
 
@@ -28,8 +30,10 @@ func check_colliding_damageables(state: PhysicsDirectBodyState3D) -> void:
 		
 		var contact_indexes = contact_indexes_by_collider[collider]
 		
-		var contacts_position_sum = Vector3.ZERO
-		var impact_energy_sum = 0
+		var contacts_position_sum: Vector3 = Vector3.ZERO
+		var contacts_normal_sum: Vector3 = Vector3.ZERO
+		var impact_speed_sum: float = 0.0
+		var impact_energy_sum: float = 0
 		
 		for contact_index in contact_indexes:
 			
@@ -39,8 +43,10 @@ func check_colliding_damageables(state: PhysicsDirectBodyState3D) -> void:
 			contacts_position_sum += average_contact_position
 			
 			var contact_normal = state.get_contact_local_normal(contact_index)
+			contacts_normal_sum += contact_normal.normalized()
 			var relative_velocity = state.get_contact_local_velocity_at_position(contact_index) - state.get_contact_collider_velocity_at_position(contact_index)
 			var impact_speed = relative_velocity.dot(contact_normal)
+			impact_speed_sum += impact_speed
 			
 			var impact_energy = 0.5 * mass * pow(impact_speed, 2)
 			
@@ -53,10 +59,13 @@ func check_colliding_damageables(state: PhysicsDirectBodyState3D) -> void:
 		var total_impact_energy = impact_energy_sum / contact_indexes.size()
 		
 		var contacts_average_position = contacts_position_sum / contact_indexes.size()
-		
+		var contacts_average_normal = contacts_normal_sum / contact_indexes.size()
+		var contacts_average_rotation = Basis.looking_at(contacts_average_normal, Vector3.UP).get_rotation_quaternion()
+		var impact_speed_average = impact_speed_sum / contact_indexes.size()
+				
 		if collider.has_method("on_damage"):
 			collider.on_damage(
 				contacts_average_position,
+				contacts_average_rotation,
 				total_impact_energy
 			)
-	

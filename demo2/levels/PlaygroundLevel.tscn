@@ -51,7 +51,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.96042, 5.26346, -7.71988)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.42022, 5.29837, -11.4182)
 
 [node name="DummyHumanoid" parent="." instance=ExtResource("7_3c7s3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.31562, 1.51821, 1.95114)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.31562, 1.51821, 2.94635)
 
 [node name="HumanoidBot" parent="." instance=ExtResource("8_obge3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9721, 1.35429, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.354, 0)

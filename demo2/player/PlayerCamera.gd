@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 		pivot.rotation.y = lerp_angle(pivot.rotation.y, look_rotation.y, sensitivity * delta)
 		if lockon_target.position.distance_to(player.humanoid.torso_rigidbody.global_position) > max_lockon_distance:
 			lockon_target = null
-		if lockon_target.get_parent() is Humanoid && !lockon_target.get_parent().is_alive:
+		if lockon_target && lockon_target.get_parent() is Humanoid && !lockon_target.get_parent().is_alive:
 			lockon_target = null
 
 var max_lockon_distance: float = 20.0

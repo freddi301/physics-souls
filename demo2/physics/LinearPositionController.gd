@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	var delta_linear_velocity: Vector3 = target_linear_velocity - current_linear_velocity
 	delta_linear_velocity = MathUtils.vector3_clamp_length(delta_linear_velocity, max_linear_acceleration * delta)
 	var external_delta_linear_velocity: Vector3 = current_linear_velocity - expected_linear_velocity
-	delta_linear_velocity -= external_delta_linear_velocity
+	delta_linear_velocity -= external_delta_linear_velocity * 1.1
 	delta_linear_velocity = MathUtils.vector3_clamp_length(delta_linear_velocity, (max_linear_force / mass) * delta)
 	
 	var linear_impulse: Vector3 = delta_linear_velocity * mass

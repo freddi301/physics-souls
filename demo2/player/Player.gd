@@ -5,10 +5,8 @@ const Humanoid = preload("res://demo2/humanoid/Humanoid.gd")
 @export var humanoid: Humanoid
 
 func _ready() -> void:
-	id_label.text = name
 	if is_remote_controlled_player:
 		humanoid.commands.set_multiplayer_authority(multiplayer.get_unique_id())
-	camera.lockon.call_deferred()
 
 func _physics_process(_delta: float) -> void:
 	if is_remote_controlled_player || is_splitscreen_player:
@@ -17,9 +15,7 @@ func _physics_process(_delta: float) -> void:
 		humanoid.commands.action = "Walk"
 		var movement_direction = humanoid.commands.movement_direction
 		humanoid.commands.torso_target_position = humanoid.torso_rigidbody.global_position + movement_direction * 0.10
-		humanoid.commands.torso_target_rotation = camera.yaw_basis.get_rotation_quaternion()
-
-@export var id_label: Label3D
+		#humanoid.commands.torso_target_rotation = camera.yaw_basis.get_rotation_quaternion()
 
 # ---
 # Camera

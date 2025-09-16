@@ -78,7 +78,7 @@ func handle_joypad(device_id, event: InputEvent) -> void:
 
 	var movement_x = Input.get_joy_axis(device_id, JOY_AXIS_LEFT_X)
 	var movement_z = Input.get_joy_axis(device_id, JOY_AXIS_LEFT_Y)
-	player.humanoid.commands.movement = Vector3(movement_x, 0.0, movement_z)
+	player.humanoid.commands.movement_direction = player.camera.yaw_basis * Vector3(movement_x, 0.0, movement_z)
 	
 	var camera_y = Input.get_joy_axis(device_id, JOY_AXIS_RIGHT_X)
 	var camera_x = Input.get_joy_axis(device_id, JOY_AXIS_RIGHT_Y)
@@ -88,7 +88,6 @@ func handle_joypad(device_id, event: InputEvent) -> void:
 
 		if Input.is_joy_button_pressed(device_id, JOY_BUTTON_RIGHT_STICK):
 			player.camera.lockon()
-			pass
 		
 		if event is InputEventJoypadButton:
 			if Input.is_joy_button_pressed(device_id, JOY_BUTTON_B):

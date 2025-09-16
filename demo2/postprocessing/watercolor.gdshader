@@ -34,7 +34,7 @@ void fragment() {
 
 	vec4 world = INV_VIEW_MATRIX * INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
   	vec3 world_position = world.xyz / world.w;
-	
+
 	float color_outline = sobel3_color(screen_texture, SCREEN_UV);
 	float normal_outline = sobel3_normal(normal_roughness_texture, SCREEN_UV);
 	float depth_outline = sobel3_depth(depth_texture, SCREEN_UV);
@@ -42,18 +42,18 @@ void fragment() {
 	combine_outline = max(combine_outline, depth_outline);
 	combine_outline = max(combine_outline, pow(normal_outline, 1));
 	combine_outline = max(combine_outline, pow(color_outline, 1));
-	
+
 	float paper_1 = perlin(vec4(world_position * 10.0, 0.0));
 	float paper_2 = perlin(vec4(world_position * 200.0, 0.0));
-	
+
 	vec3 out_color = color;
-	
+
 	vec3 pastel_color = vec3(sqrt(color.r), sqrt(color.g), sqrt(color.b));
 
 	out_color = rgb2hsv(out_color);
-	
+
 	out_color = hsv2rgb(out_color);
-	
+
 	out_color = mix(pastel_color, vec3(0.0), combine_outline);
 
 

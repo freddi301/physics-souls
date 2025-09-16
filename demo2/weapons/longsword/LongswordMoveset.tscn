@@ -9,47 +9,44 @@ visible = false
 
 [node name="Humanoid" parent="Circle" instance=ExtResource("1_8kh6b")]
 
-[node name="Torso" parent="Circle/Humanoid" index="0"]
-transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 3.16353)
+[node name="Longsword" parent="Circle/Humanoid" index="0"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.324035, 0.29502, 2.90612)
 
-[node name="Longsword" parent="Circle/Humanoid" index="1"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.323487, 0.414467, 3.22066)
+[node name="Torso" parent="Circle/Humanoid" index="1"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 2.98219)
 
 [node name="Triangle" type="Node3D" parent="."]
 visible = false
 
 [node name="Humanoid" parent="Triangle" instance=ExtResource("1_8kh6b")]
 
-[node name="Torso" parent="Triangle/Humanoid" index="0"]
-transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 0, 1.5)
-
-[node name="Longsword" parent="Triangle/Humanoid" index="1"]
+[node name="Longsword" parent="Triangle/Humanoid" index="0"]
 transform = Transform3D(1, 0, 0, 0, 0.996555, 0.0829299, 0, -0.0829299, 0.996555, 0, 0.355636, 0.706159)
+
+[node name="Torso" parent="Triangle/Humanoid" index="1"]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 0, 1.5)
 
 [node name="Cross" type="Node3D" parent="."]
 
 [node name="Humanoid" parent="Cross" instance=ExtResource("1_8kh6b")]
 
-[node name="Torso" parent="Cross/Humanoid" index="0"]
-transform = Transform3D(0.754607, 0, -0.656178, 0, 1, 0, 0.656178, 0, 0.754607, 0, 0, 2.54732)
+[node name="Longsword" parent="Cross/Humanoid" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.718066, -0.695975, 0, 0.695975, 0.718066, -0.0835679, -0.0144746, 2.43587)
 
-[node name="Longsword" parent="Cross/Humanoid" index="1"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.218548, 0.327819, 2.36718)
+[node name="Torso" parent="Cross/Humanoid" index="1"]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 0, 2.90025)
 
 [node name="Square" type="Node3D" parent="."]
 
 [node name="Humanoid" parent="Square" instance=ExtResource("1_8kh6b")]
 
-[node name="Torso" parent="Square/Humanoid" index="0"]
-transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 1.17309)
+[node name="Longsword" parent="Square/Humanoid" index="0"]
+transform = Transform3D(0.918736, 0.318589, -0.233295, -0.335229, 0.31706, -0.887183, -0.208678, 0.893294, 0.398095, 0.387682, 0.0825657, 0.439345)
 
-[node name="Longsword" parent="Square/Humanoid" index="1"]
-transform = Transform3D(0.684941, -0.111984, -0.719941, -0.00185884, 0.987846, -0.155424, 0.728596, 0.107795, 0.676408, -0.27368, 0.171746, 0.354719)
+[node name="Torso" parent="Square/Humanoid" index="1"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 1.31608)
 
 [node name="Hints" type="Node3D" parent="."]
-
-[node name="TargetHumanoid" parent="Hints" instance=ExtResource("1_8kh6b")]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
 
 [editable path="Circle/Humanoid"]
 [editable path="Triangle/Humanoid"]

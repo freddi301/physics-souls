@@ -24,7 +24,7 @@ func _physics_process(delta: float) -> void:
 # ---
 
 var leg_length: float = 1.1
-var arm_length: float = 0.6
+var arm_length: float = 0.5
 
 # ---
 # Weapons
@@ -32,7 +32,7 @@ var arm_length: float = 0.6
 
 # TODO linear and angular speed, acceleration and force should be vector3 because the limits are not the same for every axis
 var weapon_speed_scale: float = (1.0 / 0.75) # helper to tweak gameplay speed
-#var weapon_speed_scale: float = (1.0 / 1.0) # helper to tweak gameplay speed
+#var weapon_speed_scale: float = (1.0 / 1.5)
 var weapon_linear_speed: float = 2.0 * arm_length * weapon_speed_scale # should take 1 sec from left to right
 var weapon_angular_speed: float = deg_to_rad(180) * weapon_speed_scale # should take 1 sec doing a 90deg turn
 #var weapon_acceleration_scale: float = (1.0 / (1.0 / 60.0)) # (1.0 / delta) means goes to full speed in 1 frame
@@ -270,7 +270,7 @@ func get_closest_target() -> Node3D:
 			continue
 		if target.get_parent() is Humanoid && !target.get_parent().is_alive:
 			continue
-		var distance = target.position.distance_to(torso_rigidbody.global_position)
+		var distance = target.global_position.distance_to(torso_rigidbody.global_position)
 		if distance < closest_distance:
 			closest_target = target
 			closest_distance = distance

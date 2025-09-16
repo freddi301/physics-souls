@@ -1,10 +1,11 @@
-[gd_scene load_steps=14 format=4 uid="uid://c5qdnrow1y1oi"]
+[gd_scene load_steps=19 format=4 uid="uid://c5qdnrow1y1oi"]
 
 [ext_resource type="Script" uid="uid://b4trclrety7ke" path="res://demo2/humanoid/Humanoid.gd" id="1_i53fc"]
 [ext_resource type="PackedScene" uid="uid://b47tpg1n53dih" path="res://demo2/weapons/longsword/Longsword.tscn" id="1_tnemv"]
 [ext_resource type="PackedScene" uid="uid://dvmedvjhkhsna" path="res://demo2/humanoid/HitGPUParticles.tscn" id="2_33gjj"]
 [ext_resource type="Script" uid="uid://c1l6q4keny8ic" path="res://demo2/humanoid/BodyPart.gd" id="2_pmdv0"]
 [ext_resource type="Material" uid="uid://ct8jap1miyfn2" path="res://demo2/humanoid/skin_standard_material_3d.tres" id="3_pbwg8"]
+[ext_resource type="Script" uid="uid://b63h0l7r6cqxj" path="res://demo2/humanoid/HumanoidLabel.gd" id="5_8rwj3"]
 [ext_resource type="Script" uid="uid://bkp3axh6yi7p" path="res://demo2/humanoid/Commands.gd" id="5_pmdv0"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_qsnxj"]
@@ -38,11 +39,12 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_qsnxj")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jvldj"]
-points = PackedVector3Array(-1.8768e-05, 1.61695, 0.212318, 0.0585192, 1.62836, 0.171645, 0.0569994, 1.71475, 0.166543, -1.8768e-05, 1.70725, 0.199668, -0.0570182, 1.71475, 0.166543, -0.0585379, 1.62836, 0.171645, -0.0399259, 1.56641, 0.156798, -1.8768e-05, 1.56828, 0.18887, 0.0399071, 1.56641, 0.156798, 0.0647294, 1.53661, 0.0742391, 0.0958371, 1.65802, 0.0994026, 0.0912216, 1.7174, 0.0929516, 0.0542414, 1.78157, 0.15021, -1.8768e-05, 1.78312, 0.170981, -0.0542602, 1.78157, 0.15021, -0.0912404, 1.7174, 0.0929516, -0.0958371, 1.65802, 0.0994026, -0.064767, 1.53661, 0.0742391, -0.0360233, 1.52989, 0.114203, -1.8768e-05, 1.5232, 0.125664, 0.0360046, 1.52989, 0.114203, 0.0360046, 1.54411, 0.0310494, 0.0555923, 1.68771, 0.016935, 0.052853, 1.72436, 0.0087912, 0.050095, 1.77263, 0.0240037, 0.0720092, 1.77678, 0.0859516, 0.0331152, 1.78997, 0.0846934, -1.8768e-05, 1.79669, 0.08403, -0.033134, 1.78997, 0.0846934, -0.0720279, 1.77678, 0.0859516, -0.0501137, 1.77263, 0.0240037, -0.0528718, 1.72436, 0.0087912, -0.0556298, 1.68771, 0.016935, -0.0360233, 1.54411, 0.0310494, -1.8768e-05, 1.55158, 0.0172324, -1.8768e-05, 1.68482, -0.0183854, -1.8768e-05, 1.72214, -0.0213821, -1.8768e-05, 1.77107, 0.00332386)
+[sub_resource type="SphereShape3D" id="SphereShape3D_8rwj3"]
+radius = 0.125
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_i53fc"]
-points = PackedVector3Array(-0.194569, 1.46477, 0.0810167, -0.137509, 1.46335, 0.151697, -0.0647548, 1.53659, 0.0742381, -0.176285, 1.48975, 0.0376857, -0.170953, 1.47272, -0.0363577, -0.153393, 0.979878, 0.0938701, -0.0900472, 0.918986, 0.180167, -0.0890569, 1.36471, 0.197009, -3.81023e-05, 1.37652, 0.216224, -3.81023e-05, 1.52315, 0.125651, -0.0360341, 1.52987, 0.114206, -3.81023e-05, 1.5516, 0.0172455, -0.0360341, 1.54406, 0.0310374, 0.170876, 1.47272, -0.0363577, -3.81023e-05, 1.40171, -0.038991, -0.0900472, 0.918986, 0.00757296, -3.81023e-05, 0.858094, 0.0938701, -3.81023e-05, 0.88389, 0.192056, -3.81023e-05, 1.02027, 0.206786, -3.81023e-05, 1.28149, 0.227357, -0.0472329, 1.27952, 0.214217, 0.0890188, 1.36471, 0.197009, 0.137432, 1.46335, 0.151697, 0.035996, 1.52987, 0.114206, 0.0647167, 1.53659, 0.0742381, 0.035996, 1.54406, 0.0310374, 0.176247, 1.48975, 0.0376857, 0.194569, 1.46477, 0.0810167, 0.153355, 0.979878, 0.0938701, 0.0900091, 0.918986, 0.00757296, -3.81023e-05, 0.975533, 0.000298973, 0.0900091, 0.918986, 0.180167, 0.0471948, 1.27952, 0.214217)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q8vkt"]
+radius = 0.15
+height = 0.6
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vl56f"]
 albedo_color = Color(0.890196, 0.0823529, 0.129412, 1)
@@ -51,6 +53,24 @@ albedo_color = Color(0.890196, 0.0823529, 0.129412, 1)
 material = SubResource("StandardMaterial3D_vl56f")
 inner_radius = 0.18
 outer_radius = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q8vkt"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qcu32"]
+material = SubResource("StandardMaterial3D_q8vkt")
+top_radius = 0.0
+bottom_radius = 0.2
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8rwj3"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_q8vkt"]
+material = SubResource("StandardMaterial3D_8rwj3")
+top_radius = 0.0
+bottom_radius = 0.2
+height = 0.5
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_pmdv0"]
 properties/0/path = NodePath(".:action")
@@ -82,38 +102,59 @@ weapon_rigidbody = NodePath("Longsword")
 torso_rigidbody = NodePath("Torso")
 health_indicator = NodePath("Torso/HealthIndicator")
 
-[node name="Torso" type="RigidBody3D" parent="." node_paths=PackedStringArray("humanoid", "particles")]
+[node name="Longsword" parent="." instance=ExtResource("1_tnemv")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.421)
+
+[node name="Torso" type="RigidBody3D" parent="." node_paths=PackedStringArray("humanoid", "particles", "debug_hit")]
 mass = 80.0
 center_of_mass_mode = 1
+continuous_cd = true
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("2_pmdv0")
 humanoid = NodePath("..")
 particles = NodePath("HitGPUParticles3D")
+debug_hit = NodePath("DebugHitIndicator")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Torso"]
+[node name="TorsoMeshInstance3D" type="MeshInstance3D" parent="Torso"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -1.1, 0.09)
 mesh = SubResource("ArrayMesh_33gjj")
 skeleton = NodePath("")
 
 [node name="HeadCollisionShape3D" type="CollisionShape3D" parent="Torso"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -1.1, 0.09)
-shape = SubResource("ConvexPolygonShape3D_jvldj")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.568404, -0.0207801)
+shape = SubResource("SphereShape3D_8rwj3")
 
 [node name="TorsoCollisionShape3D" type="CollisionShape3D" parent="Torso"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -1.1, 0.09)
-shape = SubResource("ConvexPolygonShape3D_i53fc")
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.096974, 0.00283897)
+shape = SubResource("CapsuleShape3D_q8vkt")
 
 [node name="HealthIndicator" type="MeshInstance3D" parent="Torso"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.574871, 0)
 mesh = SubResource("TorusMesh_jvldj")
 skeleton = NodePath("../..")
 
 [node name="HitGPUParticles3D" parent="Torso" instance=ExtResource("2_33gjj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.207672, 0)
 
-[node name="Longsword" parent="." instance=ExtResource("1_tnemv")]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.421)
+[node name="IdLabel3D" type="Label3D" parent="Torso" node_paths=PackedStringArray("humanoid")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, -0.853109, 0)
+text = "Humanoid"
+script = ExtResource("5_8rwj3")
+humanoid = NodePath("../..")
+
+[node name="DebugHitIndicator" type="Node3D" parent="Torso"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="ForwardMeshInstance3D" type="MeshInstance3D" parent="Torso/DebugHitIndicator"]
+transform = Transform3D(-1, 8.74228e-08, 3.82137e-15, 0, -4.37114e-08, 1, 8.74228e-08, 1, 4.37114e-08, 0, 0, -0.25)
+mesh = SubResource("CylinderMesh_qcu32")
+skeleton = NodePath("../..")
+
+[node name="BackwardMeshInstance3D" type="MeshInstance3D" parent="Torso/DebugHitIndicator"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0.25)
+mesh = SubResource("CylinderMesh_q8vkt")
+skeleton = NodePath("../..")
 
 [node name="Commands" type="Node" parent="."]
 script = ExtResource("5_pmdv0")
