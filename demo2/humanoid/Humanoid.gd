@@ -32,9 +32,10 @@ var arm_length: float = 0.5
 
 # TODO linear and angular speed, acceleration and force should be vector3 because the limits are not the same for every axis
 var weapon_speed_scale: float = (1.0 / 0.75) # helper to tweak gameplay speed, (1.0 / 0.75) means basic action should take 0.75 sec
-#var weapon_speed_scale: float = (1.0 / 1.5)
-var weapon_linear_speed: float = 2.0 * arm_length * weapon_speed_scale # should take 1 sec from left to right
-var weapon_angular_speed: float = deg_to_rad(180) * weapon_speed_scale # should take 1 sec doing a 90deg turn
+#var weapon_speed_scale: float = (1.0 / 1.0)
+var weapon_base_action_distance: float = 2.0 * arm_length
+var weapon_linear_speed: float = weapon_base_action_distance * weapon_speed_scale # should take 1 sec from left to right
+var weapon_angular_speed: float = deg_to_rad(90) * weapon_speed_scale # should take 1 sec doing a 90deg turn
 #var weapon_acceleration_scale: float = (1.0 / (1.0 / 60.0)) # (1.0 / delta) means goes to full speed in 1 frame
 var weapon_acceleration_scale: float = 1.0 / 0.1 # (1.0 / 0.2) means goes to full speed in 0.2 seconds
 #var weapon_acceleration_scale: float = 1.0 / 10.0
@@ -47,6 +48,22 @@ var weapon_angular_force: float = 2.0 * weapon_angular_acceleration * reference_
 	#weapon_rigidbody.get_inverse_inertia_tensor().inverse(),
 	#weapon_angular_acceleration
 #)
+
+func get_base_action_duration() -> float:
+	var delta = 1.0 / Engine.physics_ticks_per_second
+	var traveled = 0.0
+	var speed = 0.0
+	var duration = 0.0
+	while speed < weapon_linear_speed:
+		speed += weapon_linear_acceleration * delta
+		traveled += speed * delta
+		duration += delta
+	var acceleration_distance = traveled
+	var acceleration_time = duration
+	assert(acceleration_distance * 2.0 < weapon_base_action_distance)
+	return acceleration_time * 2.0 + weapon_base_action_distance / weapon_linear_speed
+	
+var base_action_duration: float = get_base_action_duration()
 
 const LinearPositionController = preload("res://demo2/physics/LinearPositionController.gd")
 const AngularRotationController = preload("res://demo2/physics/AngularRotationController.gd")
@@ -102,7 +119,8 @@ func weapon_physics_process(_delta: float) -> void:
 @onready var torso_angular_controller: AngularRotationController
 
 # TODO speed acceleration and force should be vector3 because the limits are not the same for every axis
-var movement_linear_speed: float = weapon_linear_speed
+var movement_base_action_distance = 1.0
+var movement_linear_speed: float = movement_base_action_distance * weapon_speed_scale
 var movement_linear_acceleration: float = movement_linear_speed * weapon_acceleration_scale
 @onready var movement_linear_force: float =  2.0 * movement_linear_acceleration * body_weight
 var movement_angular_speed: float = weapon_angular_speed
@@ -297,6 +315,7 @@ func do_action(action_name: String, target: Node3D):
 		
 		var target_position = target.global_position
 		var action_basis = Basis.looking_at(target_position - torso_rigidbody.global_position);
+		commands.action = action_name
 		commands.torso_target_position = target_position + action_basis * torso_next.position
 		commands.torso_target_rotation = action_basis.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
 		commands.weapon_target_position = torso_next.basis.inverse() * (weapon_next.position - torso_next.position)

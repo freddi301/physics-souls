@@ -15,10 +15,9 @@ func _physics_process(_delta: float) -> void:
 	if is_remote_controlled_player || is_splitscreen_player:
 		humanoid.commands.camera_rotation = camera.yaw_basis.get_rotation_quaternion()
 	
-	if !was_there_recent_action && humanoid.commands.movement_direction.length() > 0.1:
+	if !was_there_recent_action() && humanoid.commands.movement_direction.length() > 0.1:
 		humanoid.commands.action = "Walk"
-		var movement_direction = humanoid.commands.movement_direction
-		humanoid.commands.torso_target_position = humanoid.torso_rigidbody.global_position + movement_direction * 0.10
+		humanoid.commands.torso_target_position = humanoid.torso_rigidbody.global_position + humanoid.commands.movement_direction * 0.10
 
 # ---
 # Camera
@@ -43,9 +42,8 @@ var is_splitscreen_player: bool:
 # ---
 
 var last_action_timestamp: int = 0
-var was_there_recent_action: bool:
-	get:
-		return Time.get_ticks_msec() - last_action_timestamp < (1.0 / humanoid.weapon_speed_scale) * 2.0 * 1000
+func was_there_recent_action() -> bool:
+	return Time.get_ticks_msec() - last_action_timestamp < humanoid.base_action_duration * 1000
 
 func do_action(action_name: String) -> void:
 	last_action_timestamp = Time.get_ticks_msec()
