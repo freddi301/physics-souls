@@ -31,7 +31,7 @@ var arm_length: float = 0.5
 # ---
 
 # TODO linear and angular speed, acceleration and force should be vector3 because the limits are not the same for every axis
-var weapon_speed_scale: float = (1.0 / 0.75) # helper to tweak gameplay speed
+var weapon_speed_scale: float = (1.0 / 0.75) # helper to tweak gameplay speed, (1.0 / 0.75) means basic action should take 0.75 sec
 #var weapon_speed_scale: float = (1.0 / 1.5)
 var weapon_linear_speed: float = 2.0 * arm_length * weapon_speed_scale # should take 1 sec from left to right
 var weapon_angular_speed: float = deg_to_rad(180) * weapon_speed_scale # should take 1 sec doing a 90deg turn
@@ -295,7 +295,7 @@ func action_physics_process(_delta: float) -> void:
 		var torso_next: RigidBody3D = humanoid_next.torso_rigidbody
 		var weapon_next: RigidBody3D = humanoid_next.weapon_rigidbody
 		
-		if current_target && current_target.global_position.distance_to(torso_rigidbody.global_position) < 5.0:
+		if current_target && current_target.global_position.distance_to(torso_rigidbody.global_position):
 			var target_position = current_target.global_position
 			var action_basis = Basis.looking_at(target_position - torso_rigidbody.global_position);
 			commands.torso_target_position = target_position + action_basis * torso_next.position
