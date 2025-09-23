@@ -45,7 +45,7 @@ var is_splitscreen_player: bool:
 var last_action_timestamp: int = 0
 var was_there_recent_action: bool:
 	get:
-		return Time.get_ticks_msec() - last_action_timestamp < (1.0 / humanoid.weapon_speed_scale) * 1000
+		return Time.get_ticks_msec() - last_action_timestamp < (1.0 / humanoid.weapon_speed_scale) * 2.0 * 1000
 
 func do_action(action_name: String) -> void:
 	last_action_timestamp = Time.get_ticks_msec()
