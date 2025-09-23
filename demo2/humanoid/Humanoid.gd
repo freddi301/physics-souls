@@ -23,33 +23,33 @@ func _physics_process(delta: float) -> void:
 # Body parts
 # ---
 
-var leg_length: float = 1.1
-var arm_length: float = 0.5
+static var leg_length: float = 1.1
+static var arm_length: float = 0.5
 
 # ---
 # Weapons
 # ---
 
 # TODO linear and angular speed, acceleration and force should be vector3 because the limits are not the same for every axis
-var weapon_speed_scale: float = (1.0 / 0.75) # helper to tweak gameplay speed, (1.0 / 0.75) means basic action should take 0.75 sec
-#var weapon_speed_scale: float = (1.0 / 1.0)
-var weapon_base_action_distance: float = 2.0 * arm_length
-var weapon_linear_speed: float = weapon_base_action_distance * weapon_speed_scale # should take 1 sec from left to right
-var weapon_angular_speed: float = deg_to_rad(90) * weapon_speed_scale # should take 1 sec doing a 90deg turn
-#var weapon_acceleration_scale: float = (1.0 / (1.0 / 60.0)) # (1.0 / delta) means goes to full speed in 1 frame
-var weapon_acceleration_scale: float = 1.0 / 0.1 # (1.0 / 0.2) means goes to full speed in 0.2 seconds
-#var weapon_acceleration_scale: float = 1.0 / 10.0
-var weapon_linear_acceleration: float = weapon_linear_speed * weapon_acceleration_scale
-var weapon_angular_acceleration: float = weapon_angular_speed * weapon_acceleration_scale
-var reference_weapon_mass: float = 2.0 # heavy longsword, so the force remains same for different weight weapons
-var weapon_linear_force: float = 2.0 * weapon_linear_acceleration * reference_weapon_mass
-var weapon_angular_force: float = 2.0 * weapon_angular_acceleration * reference_weapon_mass
+static var weapon_speed_scale: float = (1.0 / 0.5) # helper to tweak gameplay speed, (1.0 / 0.75) means basic action should take 0.75 sec
+#static var weapon_speed_scale: float = (1.0 / 1.0)
+static var weapon_base_action_distance: float = 2.0 * arm_length
+static var weapon_linear_speed: float = weapon_base_action_distance * weapon_speed_scale # should take 1 sec from left to right
+static var weapon_angular_speed: float = deg_to_rad(90) * weapon_speed_scale # should take 1 sec doing a 90deg turn
+#static var weapon_acceleration_scale: float = (1.0 / (1.0 / 60.0)) # (1.0 / delta) means goes to full speed in 1 frame
+static var weapon_acceleration_scale: float = 1.0 / 0.2 # (1.0 / 0.2) means goes to full speed in 0.2 seconds
+#static var weapon_acceleration_scale: float = 1.0 / 10.0
+static var weapon_linear_acceleration: float = weapon_linear_speed * weapon_acceleration_scale
+static var weapon_angular_acceleration: float = weapon_angular_speed * weapon_acceleration_scale
+static var reference_weapon_mass: float = 2.0 # heavy longsword, so the force remains same for different weight weapons
+static var weapon_linear_force: float = 2.0 * weapon_linear_acceleration * reference_weapon_mass
+static var weapon_angular_force: float = 2.0 * weapon_angular_acceleration * reference_weapon_mass
 #@onready var weapon_angular_force: float = 2.0 * AngularRotationController.get_max_angular_force( # TODO rescale on reference_weapon inertia
 	#weapon_rigidbody.get_inverse_inertia_tensor().inverse(),
 	#weapon_angular_acceleration
 #)
 
-func get_base_action_duration() -> float:
+static func get_base_action_duration() -> float:
 	var delta = 1.0 / Engine.physics_ticks_per_second
 	var traveled = 0.0
 	var speed = 0.0
@@ -63,7 +63,7 @@ func get_base_action_duration() -> float:
 	assert(acceleration_distance * 2.0 < weapon_base_action_distance)
 	return acceleration_time * 2.0 + weapon_base_action_distance / weapon_linear_speed
 	
-var base_action_duration: float = get_base_action_duration()
+static var base_action_duration: float = get_base_action_duration()
 
 const LinearPositionController = preload("res://demo2/physics/LinearPositionController.gd")
 const AngularRotationController = preload("res://demo2/physics/AngularRotationController.gd")
@@ -119,12 +119,12 @@ func weapon_physics_process(_delta: float) -> void:
 @onready var torso_angular_controller: AngularRotationController
 
 # TODO speed acceleration and force should be vector3 because the limits are not the same for every axis
-var movement_base_action_distance = 1.0
-var movement_linear_speed: float = movement_base_action_distance * weapon_speed_scale
-var movement_linear_acceleration: float = movement_linear_speed * weapon_acceleration_scale
+static var movement_base_action_distance = 1.0
+static var movement_linear_speed: float = movement_base_action_distance * weapon_speed_scale
+static var movement_linear_acceleration: float = movement_linear_speed * weapon_acceleration_scale
 @onready var movement_linear_force: float =  2.0 * movement_linear_acceleration * body_weight
-var movement_angular_speed: float = weapon_angular_speed
-var movement_angular_acceleration: float = movement_angular_speed * weapon_acceleration_scale # TODO IMPORTANT max acceleration along gravity should be zero, i cant attract myself to the ground
+static var movement_angular_speed: float = weapon_angular_speed
+static var movement_angular_acceleration: float = movement_angular_speed * weapon_acceleration_scale # TODO IMPORTANT max acceleration along gravity should be zero, i cant attract myself to the ground
 @onready var movement_angular_force: float = 2.0 * movement_angular_acceleration * body_weight
 #@onready var movement_angular_force: float = AngularRotationController.get_max_angular_force( # TODO rescale on body_weight or reference body shape
 	#torso_rigidbody.get_inverse_inertia_tensor().inverse(),
