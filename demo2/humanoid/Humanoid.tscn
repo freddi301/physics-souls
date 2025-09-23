@@ -102,8 +102,9 @@ weapon_rigidbody = NodePath("Longsword")
 torso_rigidbody = NodePath("Torso")
 health_indicator = NodePath("Torso/HealthIndicator")
 
-[node name="Longsword" parent="." instance=ExtResource("1_tnemv")]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.421)
+[node name="Longsword" parent="." node_paths=PackedStringArray("distance_pivot") instance=ExtResource("1_tnemv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.639976)
+distance_pivot = NodePath("../Torso/ArmsPivot")
 
 [node name="Torso" type="RigidBody3D" parent="." node_paths=PackedStringArray("humanoid", "particles", "debug_hit")]
 mass = 80.0
@@ -115,6 +116,9 @@ script = ExtResource("2_pmdv0")
 humanoid = NodePath("..")
 particles = NodePath("HitGPUParticles3D")
 debug_hit = NodePath("DebugHitIndicator")
+
+[node name="ArmsPivot" type="Node3D" parent="Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.307528, 0)
 
 [node name="TorsoMeshInstance3D" type="MeshInstance3D" parent="Torso"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -1.1, 0.09)

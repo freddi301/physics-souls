@@ -2,6 +2,8 @@ extends "res://demo2/physics/MultiplayerRigidBody3D.gd"
 
 const WeaponRigidbody = preload("res://demo2/weapons/WeaponRigidbody.gd")
 
+@export var distance_pivot: Node3D
+
 # TODO redo sword model
 # TODO subdivide sword parts, assign different damage multiplier to parts
 
@@ -13,6 +15,14 @@ func _ready() -> void:
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	
 	check_colliding_damageables(state)
+	
+	var min_distance = 0.1
+	var max_distance = 0.5
+	var to_weapon = global_position - distance_pivot.global_position
+	var to_weapon_direction = to_weapon.normalized()
+	var to_weapon_distance = to_weapon.length()
+	to_weapon_distance = clamp(to_weapon_distance, min_distance, max_distance)
+	global_position = distance_pivot.global_position + to_weapon_direction * to_weapon_distance
 	
 
 func check_colliding_damageables(state: PhysicsDirectBodyState3D) -> void:

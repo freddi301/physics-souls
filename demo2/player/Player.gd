@@ -50,11 +50,12 @@ func do_action(action_name: String) -> void:
 	humanoid.commands.action = action_name
 	
 	var closest_target = humanoid.get_closest_target()
-	if closest_target:
+	if closest_target && closest_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) < 3.0:
 		humanoid.current_target = closest_target
 	else:
 		imaginary_target.global_position = humanoid.torso_rigidbody.global_position + (humanoid.commands.movement_direction if humanoid.commands.movement_direction.length() > 0.1 else humanoid.commands.camera_rotation * Vector3.FORWARD) * 2.0
 		humanoid.current_target = imaginary_target
+
 # ---
 # Imaginary target
 # ---
