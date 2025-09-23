@@ -8,10 +8,10 @@ func _ready() -> void:
 	alternate_actions()
 
 func _physics_process(delta: float) -> void:
-	pass
-	#var closest_target = humanoid.get_closest_target()
-	#if closest_target && closest_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) < 5.0:
-
+	var closest_target = humanoid.get_closest_target()
+	if closest_target && closest_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) < 5.0:
+		humanoid.current_target = closest_target
+		
 func alternate_actions():
 	await get_tree().create_timer(humanoid.weapon_speed_scale * 6.0).timeout
 	if humanoid.commands.action == "Cross":

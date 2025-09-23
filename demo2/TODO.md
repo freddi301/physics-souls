@@ -1,7 +1,12 @@
 # dev roadmap
 
-## make ai controllet characters
-neede for playtesting
+## improve character mesh
+
+make ragdoll / skeleton
+rotate head to camera direction IK
+move arms IK
+move legs IK
+
 
 ## moves
 
@@ -10,12 +15,6 @@ migliare mosse posso spostarmi di lato con una mossa,
 abbinare le mosse di modo che facciano anche parata delle altre
 
 
-## improve character mesh
-
-make ragdoll / skeleton
-rotate head to camera direction IK
-move arms IK
-move legs IK
 
 ## continue moveset code
 

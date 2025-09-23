@@ -50,9 +50,10 @@ func _physics_process(delta: float) -> void:
 var max_lockon_distance: float = 20.0
 var lockon_target: Node3D
 func lockon() -> void:
+	pivot.rotation.x = 0.0
 	if lockon_target:
 		lockon_target = null
 		return
 	var closest_target = player.humanoid.get_closest_target()
-	if player.humanoid.torso_rigidbody.global_position.distance_to(closest_target.global_position) < max_lockon_distance:
+	if closest_target && player.humanoid.torso_rigidbody.global_position.distance_to(closest_target.global_position) < max_lockon_distance:
 		lockon_target = closest_target

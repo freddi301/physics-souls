@@ -218,7 +218,7 @@ func joint_physics_process(delta: float) -> void:
 	last_torso_rotation = torso_rigidbody.global_basis.get_rotation_quaternion()
 	last_weapon_position = weapon_rigidbody.global_position - torso_rigidbody.global_position
 	# TODO apply inverse impulse to torso
-	
+
 # ---
 # Health
 # ---
@@ -261,6 +261,8 @@ var total_weight: float:
 # AI
 # ---
 
+var current_target: Node3D
+
 func get_closest_target() -> Node3D:
 	var targets = get_tree().get_nodes_in_group("lockon_target")
 	var closest_target: Node3D
@@ -293,9 +295,8 @@ func action_physics_process(_delta: float) -> void:
 		var torso_next: RigidBody3D = humanoid_next.torso_rigidbody
 		var weapon_next: RigidBody3D = humanoid_next.weapon_rigidbody
 		
-		var closest_target = get_closest_target()
-		if closest_target && closest_target.global_position.distance_to(torso_rigidbody.global_position) < 5.0:
-			var target_position = closest_target.global_position
+		if current_target && current_target.global_position.distance_to(torso_rigidbody.global_position) < 5.0:
+			var target_position = current_target.global_position
 			var action_basis = Basis.looking_at(target_position - torso_rigidbody.global_position);
 			commands.torso_target_position = target_position + action_basis * torso_next.position
 			commands.torso_target_rotation = action_basis.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()

@@ -7,6 +7,8 @@ const Humanoid = preload("res://demo2/humanoid/Humanoid.gd")
 func _ready() -> void:
 	if is_remote_controlled_player:
 		humanoid.commands.set_multiplayer_authority(multiplayer.get_unique_id())
+	
+	imaginary_target_ready()
 
 func _physics_process(_delta: float) -> void:
 	if is_remote_controlled_player || is_splitscreen_player:
@@ -15,7 +17,6 @@ func _physics_process(_delta: float) -> void:
 		humanoid.commands.action = "Walk"
 		var movement_direction = humanoid.commands.movement_direction
 		humanoid.commands.torso_target_position = humanoid.torso_rigidbody.global_position + movement_direction * 0.10
-		#humanoid.commands.torso_target_rotation = camera.yaw_basis.get_rotation_quaternion()
 
 # ---
 # Camera
@@ -47,3 +48,21 @@ var was_there_recent_action: bool:
 func do_action(action_name: String) -> void:
 	last_action_timestamp = Time.get_ticks_msec()
 	humanoid.commands.action = action_name
+	
+	var closest_target = humanoid.get_closest_target()
+	if closest_target:
+		humanoid.current_target = closest_target
+	else:
+		imaginary_target.global_position = humanoid.torso_rigidbody.global_position + (humanoid.commands.movement_direction if humanoid.commands.movement_direction.length() > 0.1 else humanoid.commands.camera_rotation * Vector3.FORWARD) * 2.0
+		humanoid.current_target = imaginary_target
+# ---
+# Imaginary target
+# ---
+
+var imaginary_target: Node3D
+
+func imaginary_target_ready():
+	
+	imaginary_target = Node3D.new()
+	imaginary_target.name = "ImaginaryTarget"
+	add_child(imaginary_target)
