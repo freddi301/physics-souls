@@ -45,6 +45,7 @@ func _physics_process(delta: float) -> void:
 	target_angular_speed_along = min(target_angular_speed_along, max_angular_speed)
 	var current_inverse_inertia = rigidbody.get_inverse_inertia_tensor()
 	var current_inertia = current_inverse_inertia.inverse()
+	var external_delta_angular_velocity = current_angular_velocity - expected_angular_velocity
 	var stopping_angular_speed_along = StoppingSpeed.get_speed_discrete(
 	 	min(
 			max_angular_acceleration,
@@ -57,8 +58,7 @@ func _physics_process(delta: float) -> void:
 	var target_angular_velocity = angular_direction * target_angular_speed_along
 	var delta_angular_velocity = target_angular_velocity - current_angular_velocity
 	delta_angular_velocity = MathUtils.vector3_clamp_length(delta_angular_velocity, max_angular_acceleration * delta)
-	var external_delta_angular_velocity = current_angular_velocity - expected_angular_velocity
-	delta_angular_velocity -= external_delta_angular_velocity # TODO reenable
+	delta_angular_velocity -= external_delta_angular_velocity
 	delta_angular_velocity = MathUtils.vector3_clamp_length(
 		delta_angular_velocity,
 		(current_inverse_inertia * delta_angular_velocity.normalized() * max_angular_force).length() * delta

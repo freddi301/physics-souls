@@ -48,6 +48,7 @@ func _physics_process(delta: float) -> void:
 		max_linear_velocity
 	).length()
 	var mass: float = rigidbody.mass
+	var external_delta_linear_velocity: Vector3 = current_linear_velocity - expected_linear_velocity
 
 	if braking:
 		var stopping_linear_speed_along: float = Stopping.get_speed_discrete(
@@ -60,8 +61,7 @@ func _physics_process(delta: float) -> void:
 	var target_linear_velocity: Vector3 = linear_direction * target_linear_speed_along
 	var delta_linear_velocity: Vector3 = target_linear_velocity - current_linear_velocity
 	delta_linear_velocity = MathUtils.vector3_clamp_length(delta_linear_velocity, max_linear_acceleration * delta)
-	var external_delta_linear_velocity: Vector3 = current_linear_velocity - expected_linear_velocity
-	delta_linear_velocity -= external_delta_linear_velocity * 1.1
+	delta_linear_velocity -= external_delta_linear_velocity
 	delta_linear_velocity = MathUtils.vector3_clamp_length(delta_linear_velocity, (max_linear_force / mass) * delta)
 	
 	var linear_impulse: Vector3 = delta_linear_velocity * mass
