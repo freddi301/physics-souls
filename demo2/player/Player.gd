@@ -5,9 +5,11 @@ const Humanoid = preload("res://demo2/humanoid/Humanoid.gd")
 @export var humanoid: Humanoid
 
 func _ready() -> void:
+	
 	if is_remote_controlled_player:
 		humanoid.commands.set_multiplayer_authority(multiplayer.get_unique_id())
 	
+	camera_target_ready()
 	imaginary_target_ready()
 
 func _physics_process(_delta: float) -> void:
@@ -15,9 +17,18 @@ func _physics_process(_delta: float) -> void:
 	if is_remote_controlled_player || is_splitscreen_player:
 		humanoid.commands.camera_rotation = camera.yaw_basis.get_rotation_quaternion()
 	
+	camera_target.global_position = camera.pivot.global_position + (camera.pivot.global_basis * Vector3.FORWARD) * 2.00
+	imaginary_target.global_position = humanoid.torso_rigidbody.global_position + (humanoid.commands.movement_direction if humanoid.commands.movement_direction.length() > 0.1 else humanoid.commands.camera_rotation * Vector3.FORWARD) * 2.00
+	
 	if !was_there_recent_action() && humanoid.commands.movement_direction.length() > 0.1:
+		
 		humanoid.commands.action = "Walk"
 		humanoid.commands.torso_target_position = humanoid.torso_rigidbody.global_position + humanoid.commands.movement_direction * 0.10
+		
+		if camera.lockon_target:
+			humanoid.set_head_look_at_target(camera.lockon_target)
+		else:
+			humanoid.set_head_look_at_target(camera_target)
 
 # ---
 # Camera
@@ -50,10 +61,23 @@ func do_action(action_name: String) -> void:
 	
 	var closest_target = humanoid.get_closest_target()
 	if !closest_target || closest_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) > 3.0:
-		imaginary_target.global_position = humanoid.torso_rigidbody.global_position + (humanoid.commands.movement_direction if humanoid.commands.movement_direction.length() > 0.1 else humanoid.commands.camera_rotation * Vector3.FORWARD) * 2.0
 		closest_target = imaginary_target
 		
 	humanoid.do_action(action_name, closest_target)
+	
+	humanoid.set_head_look_at_target(closest_target)
+
+# ---
+# Camera target
+# ---
+
+var camera_target: Node3D
+
+func camera_target_ready():
+	
+	camera_target = Node3D.new()
+	camera_target.name = "CameraTarget"
+	add_child(camera_target)
 
 # ---
 # Imaginary target

@@ -7,17 +7,23 @@ const Humanoid = preload("res://demo2/humanoid/Humanoid.gd")
 func _ready() -> void:
 	alternate_actions()
 
-func _physics_process(delta: float) -> void:
-	pass
-
-var closest_target: Node3D
+var aggro_target: Node3D
 func alternate_actions():
 	await get_tree().create_timer(humanoid.base_action_duration * 2.0).timeout
-	closest_target = humanoid.get_closest_target()
-	if closest_target && closest_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) < 5.0:
-		humanoid.do_action("Cross", closest_target)
+	aggro_target = get_aggro_target()
+	humanoid.set_head_look_at_target(aggro_target)
+	if aggro_target:
+		humanoid.do_action("Cross", aggro_target)
 	await get_tree().create_timer(humanoid.base_action_duration * 2.0).timeout
-	closest_target = humanoid.get_closest_target()
-	if closest_target && closest_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) < 5.0:
-		humanoid.do_action("Triangle", closest_target)
+	aggro_target = get_aggro_target()
+	humanoid.set_head_look_at_target(aggro_target)
+	if aggro_target:
+		humanoid.do_action("Triangle", aggro_target)
 	alternate_actions()
+
+func get_aggro_target() -> Node3D:
+	var closest_target = humanoid.get_closest_target()
+	if (closest_target && closest_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) < 5.0):
+		return closest_target
+	else:
+		return null

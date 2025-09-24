@@ -297,6 +297,17 @@ func get_closest_target() -> Node3D:
 	return closest_target
 	
 # ---
+# Mesh animation
+# ---
+
+@export var head_look_at_modifier: LookAtModifier3D
+func set_head_look_at_target(target: Node3D):
+	if target:
+		head_look_at_modifier.target_node = target.get_path()
+	else:
+		head_look_at_modifier.target_node = "void"
+	
+# ---
 # Weapon moves
 # ---
 
