@@ -42,7 +42,10 @@ do deterministic replay networking both client and server with rapier
 
 ## Make game unique visual style
 
-watercolor + ink borders
+watercolor inspirations
+
+https://www.bruteforcegame.com/post/watercolor-shader-devblog-13
+https://cyangamedev.wordpress.com/2020/10/06/watercolour-shader-experiments/
 
 ## Visual Effects checklist
 

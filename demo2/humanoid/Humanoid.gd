@@ -6,6 +6,10 @@ const Commands = preload("res://demo2/humanoid/Commands.gd")
 func _ready() -> void:
 	torso_ready()
 	weapon_ready()
+	assert(is_equal_approx(
+		weapon_base_action_duration,
+		torso_base_action_duration
+	))
 
 func _physics_process(delta: float) -> void:
 	action_physics_process(delta)
@@ -48,22 +52,12 @@ static var weapon_angular_force: float = 2.0 * weapon_angular_acceleration * ref
 	#weapon_rigidbody.get_inverse_inertia_tensor().inverse(),
 	#weapon_angular_acceleration
 #)
-
-static func get_base_action_duration() -> float:
-	var delta = 1.0 / Engine.physics_ticks_per_second
-	var traveled = 0.0
-	var speed = 0.0
-	var duration = 0.0
-	while speed < weapon_linear_speed:
-		speed += weapon_linear_acceleration * delta
-		traveled += speed * delta
-		duration += delta
-	var acceleration_distance = traveled
-	var acceleration_time = duration
-	assert(acceleration_distance * 2.0 < weapon_base_action_distance)
-	return acceleration_time * 2.0 + weapon_base_action_distance / weapon_linear_speed
 	
-static var base_action_duration: float = get_base_action_duration()
+static var weapon_base_action_duration: float = get_base_action_duration(
+	weapon_linear_speed,
+	weapon_linear_acceleration,
+	weapon_base_action_distance
+)
 
 const LinearPositionController = preload("res://demo2/physics/LinearPositionController.gd")
 const AngularRotationController = preload("res://demo2/physics/AngularRotationController.gd")
@@ -130,6 +124,12 @@ static var movement_angular_acceleration: float = movement_angular_speed * weapo
 	#torso_rigidbody.get_inverse_inertia_tensor().inverse(),
 	#movement_angular_acceleration
 #)
+
+static var torso_base_action_duration: float = get_base_action_duration(
+	movement_linear_speed,
+	movement_linear_acceleration,
+	movement_base_action_distance
+)
 
 func torso_ready() -> void:
 	
@@ -306,7 +306,25 @@ func set_head_look_at_target(target: Node3D):
 		head_look_at_modifier.target_node = target.get_path()
 	else:
 		head_look_at_modifier.target_node = "void"
-	
+
+# ---
+# Utils
+# ---
+
+static func get_base_action_duration(max_speed: float, acceleration: float, distance: float) -> float:
+	var delta = 1.0 / Engine.physics_ticks_per_second
+	var traveled = 0.0
+	var speed = 0.0
+	var duration = 0.0
+	while speed < max_speed:
+		speed += acceleration * delta
+		traveled += speed * delta
+		duration += delta
+	var acceleration_distance = traveled
+	var acceleration_time = duration
+	assert(acceleration_distance * 2.0 < distance)
+	return acceleration_time * 2.0 + distance / max_speed
+
 # ---
 # Weapon moves
 # ---

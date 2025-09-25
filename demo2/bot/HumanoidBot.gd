@@ -9,12 +9,12 @@ func _ready() -> void:
 
 var aggro_target: Node3D
 func alternate_actions():
-	await get_tree().create_timer(humanoid.base_action_duration * 2.0).timeout
+	await get_tree().create_timer(humanoid.weapon_base_action_duration * 2.0).timeout
 	aggro_target = get_aggro_target()
 	humanoid.set_head_look_at_target(aggro_target)
 	if aggro_target:
 		humanoid.do_action("Cross", aggro_target)
-	await get_tree().create_timer(humanoid.base_action_duration * 2.0).timeout
+	await get_tree().create_timer(humanoid.weapon_base_action_duration * 2.0).timeout
 	aggro_target = get_aggro_target()
 	humanoid.set_head_look_at_target(aggro_target)
 	if aggro_target:
