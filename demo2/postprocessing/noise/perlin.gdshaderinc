@@ -17,7 +17,7 @@ vec4 random_gradient(vec4 p) {
     );
 }
 
-// 4D Perlin noise (inline interpolation)
+// 4D Perlin noise [-1.0,+1.0]
 float perlin(vec4 p) {
     vec4 i = floor(p);
     vec4 f = fract(p);
@@ -62,4 +62,24 @@ float perlin(vec4 p) {
     float lerp_z1 = mix(lerp_y2, lerp_y3, u.z);
 
     return mix(lerp_z0, lerp_z1, u.w);
+}
+
+
+// - octaves: number of layers (int)
+// - lacunarity: frequency multiplier per octave (usually 2.0)
+// - gain: amplitude multiplier per octave (usually 0.5)
+float perlin_fbm(vec4 p, int octaves, float lacunarity, float gain) {
+    float sum = 0.0;
+    float amp = 1.0;
+    float freq = 1.0;
+    float totalAmp = 0.0;
+
+    for (int i = 0; i < octaves; ++i) {
+        sum += amp * perlin(p * freq);
+        totalAmp += amp;
+        freq *= lacunarity;
+        amp *= gain;
+    }
+
+    return sum / totalAmp;
 }

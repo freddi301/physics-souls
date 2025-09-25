@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://fcowh31ao5f4"]
 
 [ext_resource type="Script" uid="uid://cejcvajtshuia" path="res://demo2/camera/CopyCamera3D.gd" id="1_0542s"]
-[ext_resource type="Shader" uid="uid://cpk8yuqy1b0a2" path="res://demo2/postprocessing/watercolor.gdshader" id="2_0542s"]
+[ext_resource type="Shader" uid="uid://cpk8yuqy1b0a2" path="res://demo2/postprocessing/experiment.gdshader" id="2_0542s"]
 [ext_resource type="Script" uid="uid://borka2hr8d6do" path="res://demo2/utils/EditorOnly.gd" id="4_yjqdg"]
 [ext_resource type="PackedScene" uid="uid://npprkys2qy6l" path="res://demo2/levels/PlaygroundLevel.tscn" id="5_453gk"]
 
@@ -14,7 +14,7 @@ flip_faces = true
 size = Vector2(2, 2)
 
 [node name="TargetCamera3D" type="Camera3D"]
-transform = Transform3D(1, 0, 0, 0, 0.945382, 0.325964, 0, -0.325964, 0.945382, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0)
 script = ExtResource("1_0542s")
 
 [node name="PostProcessMeshInstance3D" type="MeshInstance3D" parent="."]
@@ -27,3 +27,4 @@ script = ExtResource("4_yjqdg")
 remove_self = true
 
 [node name="PlaygroundLevel" parent="EditorPreview" instance=ExtResource("5_453gk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46133244, 0.914395, -0.09597826)

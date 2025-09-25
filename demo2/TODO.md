@@ -1,20 +1,10 @@
 # dev roadmap
 
-## improve character mesh
-
-make ragdoll / skeleton
-rotate head to camera direction IK
-move arms IK
-move legs IK
-
-
 ## moves
 
 migliare mosse posso spostarmi di lato con una mossa,
 
 abbinare le mosse di modo che facciano anche parata delle altre
-
-
 
 ## continue moveset code
 
@@ -23,18 +13,6 @@ poses are chosen based on current pose
 maybe make stages for attacks
 
 ## fix multiplayer
-
-## refactor game speed
-
-Base movement speed and acceleration based on zornhau,
-180deg sword rotation (90h+90v), 1 meter sword handle movement,
-90sdeg body rotation, 1m body movement,
-must happen in 1sec, 1/4 accelerate, 1/4 decelerate, 2/4 Max speed.
-
-## Start with zornhau, make all HEMA moves
-
-Moves have stages
-Do the move that has the closest stage 0 positioning (based on weapon position)
 
 ## make itemized weapons
 
@@ -65,14 +43,6 @@ do deterministic replay networking both client and server with rapier
 ## Make game unique visual style
 
 watercolor + ink borders
-
-Tonemap/gradientmap Verso palette Chiara leggermente desaturata
-Contaminazione colori vicini leak
-bordi più saturi scuri
-Texture leggermente saturante sui colori
-Texture carta
-
-Chiedi più effetti a chatgpt
 
 ## Visual Effects checklist
 
