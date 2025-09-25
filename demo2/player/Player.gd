@@ -60,7 +60,7 @@ func do_action(action_name: String) -> void:
 	last_action_timestamp = Time.get_ticks_msec()
 	
 	var closest_target = humanoid.get_closest_target()
-	if !closest_target || closest_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) > 3.0:
+	if !closest_target || closest_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) > 4.0:
 		closest_target = imaginary_target
 		
 	humanoid.do_action(action_name, closest_target)

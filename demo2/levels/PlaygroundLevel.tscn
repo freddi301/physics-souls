@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://blwkeenun41mp" path="res://demo2/bot/HumanoidBot.tscn" id="8_obge3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3c7s3"]
-albedo_color = Color(0.1054, 0.62, 0.13113, 1)
+albedo_color = Color(0.19379999, 0.51, 0.20960997, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_mfidr"]
 material = SubResource("StandardMaterial3D_3c7s3")

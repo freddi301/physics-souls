@@ -1,8 +1,8 @@
+@tool
 extends "res://demo2/physics/MultiplayerRigidBody3D.gd"
 
 const WeaponRigidbody = preload("res://demo2/weapons/WeaponRigidbody.gd")
-
-@export var distance_pivot: Node3D
+const MathUtils = preload("res://demo2/utils/MathUtils.gd")
 
 # TODO redo sword model
 # TODO subdivide sword parts, assign different damage multiplier to parts
@@ -12,12 +12,31 @@ func _ready() -> void:
 	assert(center_of_mass_mode == CENTER_OF_MASS_MODE_CUSTOM)
 	assert(center_of_mass.is_equal_approx(center_of_mass_helper.position))
 
+@export var distance_pivot: Node3D
+var min_distance = 0.1
+var max_distance = 0.5 # TODO set as Humanoid.arm_length watchout for some reason it yields 0
+
+@export var apply_distance_constraint: bool = true
+func _process(delta: float) -> void:
+	if Engine.is_editor_hint() && apply_distance_constraint && distance_pivot:
+		var from_pivot = global_position - distance_pivot.global_position
+		var distance = from_pivot.length()
+		var direction = from_pivot.normalized()
+		var new_distance = clamp(distance, min_distance, max_distance)
+		if !is_equal_approx(new_distance, distance):
+			var new_position = distance_pivot.global_position + direction * new_distance
+			var position_delta = new_position - global_position
+			position_delta = MathUtils.vector3_clamp_length(position_delta, 0.4 * delta)
+			global_position += position_delta
+			
+
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+	
+	if Engine.is_editor_hint():
+		return
 	
 	check_colliding_damageables(state)
 	
-	var min_distance = 0.1
-	var max_distance = 0.5
 	var to_weapon = global_position - distance_pivot.global_position
 	var to_weapon_direction = to_weapon.normalized()
 	var to_weapon_distance = to_weapon.length()
