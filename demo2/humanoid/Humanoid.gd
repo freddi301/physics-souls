@@ -10,6 +10,7 @@ func _ready() -> void:
 		weapon_base_action_duration,
 		torso_base_action_duration
 	))
+	body_mesh.set_surface_override_material(0, body_mesh.get_active_material(0).duplicate(true))
 
 func _physics_process(delta: float) -> void:
 	action_physics_process(delta)
@@ -241,7 +242,8 @@ func joint_physics_process(delta: float) -> void:
 # Health
 # ---
 
-@export var health_indicator: MeshInstance3D
+@export var body_mesh: MeshInstance3D
+
 var max_health: float = 100.0
 @export var current_health: float = max_health
 var health_fraction: float:
@@ -252,8 +254,7 @@ var is_alive: bool:
 		return current_health > 0
 func change_health(health_delta: float) -> void:
 	current_health = clamp(current_health + health_delta, 0, max_health)
-	health_indicator.scale.x = health_fraction
-	health_indicator.scale.z = health_fraction
+	body_mesh.get_surface_override_material(0).next_pass.set_shader_parameter("strength", 1.0 - health_fraction);
 
 # ---
 # Weight
@@ -333,7 +334,11 @@ static func get_base_action_duration(max_speed: float, acceleration: float, dist
 
 @onready var moveset: Node3D = load("res://demo2/weapons/longsword/LongswordMoveset.tscn").instantiate()
 
+var current_action_target: Node3D
+
 func do_action(action_name: String, target: Node3D):
+	
+	current_action_target = target
 
 	for action in moveset.get_children():
 		if action.name != action_name:
@@ -343,16 +348,33 @@ func do_action(action_name: String, target: Node3D):
 		var weapon_next: RigidBody3D = humanoid_next.weapon_rigidbody
 		
 		var target_position = target.global_position
-		var action_basis = Basis.looking_at(target_position - torso_rigidbody.global_position);
+		var action_basis_start = Basis.looking_at(target_position - torso_rigidbody.global_position);
+		var action_basis_end = Basis.looking_at(target_position - torso_rigidbody.global_position - commands.movement_direction);
+		
 		commands.action = action_name
-		commands.torso_target_position = torso_rigidbody.global_position + action_basis * torso_next.position
-		commands.torso_target_rotation = action_basis.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
+		commands.torso_target_position = torso_rigidbody.global_position + commands.movement_direction # action_basis * torso_next.position
+		commands.torso_target_rotation = action_basis_end.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
 		commands.weapon_target_position = torso_next.basis.inverse() * (weapon_next.position - torso_next.position)
 		commands.weapon_target_rotation = (torso_next.basis.inverse() * weapon_next.basis).get_rotation_quaternion()
 
 func action_physics_process(_delta: float) -> void:
-	# TODO reenable target tracking
-	pass
+	
+	if !current_action_target:
+		return
+
+	for action in moveset.get_children():
+		if action.name != commands.action:
+			continue
+		var humanoid_next: Humanoid = action.get_node("Humanoid")
+		var torso_next: RigidBody3D = humanoid_next.torso_rigidbody
+		var weapon_next: RigidBody3D = humanoid_next.weapon_rigidbody
+		
+		var target_position = current_action_target.global_position
+		var action_basis = Basis.looking_at(target_position - torso_rigidbody.global_position);
+		
+		commands.torso_target_rotation = action_basis.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
+		commands.weapon_target_position = torso_next.basis.inverse() * (weapon_next.position - torso_next.position)
+		commands.weapon_target_rotation = (torso_next.basis.inverse() * weapon_next.basis).get_rotation_quaternion()
 
 #func positionin_distance(positioning: WeaponPositioning) -> float:
 	#var position_distance = (torso_rigidbody.global_transform * positioning.position).distance_to(weapon_rigidbody.global_position) / 1.2

@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://npprkys2qy6l" path="res://demo2/levels/PlaygroundLevel.tscn" id="5_453gk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0542s"]
-render_priority = 0
+render_priority = -1
 shader = ExtResource("2_0542s")
 shader_parameter/noise_texture = ExtResource("3_yjqdg")
 
@@ -17,7 +17,8 @@ size = Vector2(2, 2)
 
 [node name="TargetCamera3D" type="Camera3D"]
 transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0)
-near = 0.5
+fov = 60.0
+near = 0.2
 far = 500.0
 script = ExtResource("1_0542s")
 

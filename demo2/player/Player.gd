@@ -25,10 +25,10 @@ func _physics_process(_delta: float) -> void:
 		humanoid.commands.action = "Walk"
 		humanoid.commands.torso_target_position = humanoid.torso_rigidbody.global_position + humanoid.commands.movement_direction * 0.10
 		
-		if camera.lockon_target:
-			humanoid.set_head_look_at_target(camera.lockon_target)
-		else:
-			humanoid.set_head_look_at_target(camera_target)
+	if camera.lockon_target:
+		humanoid.set_head_look_at_target(camera.lockon_target)
+	else:
+		humanoid.set_head_look_at_target(camera_target)
 
 # ---
 # Camera
@@ -60,7 +60,7 @@ func do_action(action_name: String) -> void:
 	last_action_timestamp = Time.get_ticks_msec()
 	
 	var closest_target = humanoid.get_closest_target()
-	if !closest_target || closest_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) > 4.0:
+	if !closest_target || closest_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) > 4.0:		
 		closest_target = imaginary_target
 		
 	humanoid.do_action(action_name, closest_target)

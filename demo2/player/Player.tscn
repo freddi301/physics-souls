@@ -41,7 +41,7 @@ camera = NodePath("Camera3D")
 pivot = NodePath(".")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot"]
-transform = Transform3D(1, 0, 0, 0, 0.894178, 0.447712, 0, -0.447712, 0.894178, 0, 0.650259, 2.07264)
+transform = Transform3D(1, 0, 0, 0, 0.8687182, 0.4953068, 0, -0.4953068, 0.8687182, 0, 1.0766172, 3.4193816)
 
 [node name="Humanoid" parent="." instance=ExtResource("4_r41rc")]
 

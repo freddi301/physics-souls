@@ -32,15 +32,18 @@ func _physics_process(delta: float) -> void:
 
 	pivot.rotation.y += input_delta.y * sensitivity * delta
 
-	pivot.rotation.x += input_delta.x * sensitivity * delta
+	pivot.rotation.x += input_delta.x * sensitivity * 0.3 * delta
 	pivot.rotation.x = clamp(pivot.rotation.x, -deg_to_rad(85), deg_to_rad(85))
 
 	pivot.global_position = player.humanoid.torso_rigidbody.global_position + pivot_offset
 
 	if lockon_target:
+		
 		var gravity_direction = player.humanoid.torso_rigidbody.get_gravity().normalized();
-		var look_rotation = Basis.looking_at(lockon_target.global_position - pivot.global_position, -gravity_direction).get_euler()
-		pivot.rotation.y = lerp_angle(pivot.rotation.y, look_rotation.y, sensitivity * delta)
+		var look_rotation = Basis.looking_at(lockon_target.global_position - pivot.global_position, -gravity_direction).get_rotation_quaternion()
+		var target_rotation = Quaternion.from_euler(Vector3(0.0,deg_to_rad(45.0),0.0)) * look_rotation
+		pivot.rotation.y = lerp_angle(pivot.rotation.y, target_rotation.get_euler().y, sensitivity * delta)
+			
 		if lockon_target.position.distance_to(player.humanoid.torso_rigidbody.global_position) > max_lockon_distance:
 			lockon_target = null
 		if lockon_target && lockon_target.get_parent() is Humanoid && !lockon_target.get_parent().is_alive:

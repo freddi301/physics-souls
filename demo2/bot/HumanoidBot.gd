@@ -1,6 +1,7 @@
 extends Node3D
 
 const Humanoid = preload("res://demo2/humanoid/Humanoid.gd")
+const MathUtils = preload("res://demo2/utils/MathUtils.gd")
 
 @export var humanoid: Humanoid
 
@@ -9,16 +10,21 @@ func _ready() -> void:
 
 var aggro_target: Node3D
 func alternate_actions():
-	await get_tree().create_timer(humanoid.weapon_base_action_duration * 2.0).timeout
 	aggro_target = get_aggro_target()
 	humanoid.set_head_look_at_target(aggro_target)
 	if aggro_target:
-		humanoid.do_action("Square", aggro_target)
-	await get_tree().create_timer(humanoid.weapon_base_action_duration * 2.0).timeout
+		if aggro_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) > 2.0:
+			humanoid.commands.movement_direction = MathUtils.vector3_clamp_length(aggro_target.global_position - humanoid.torso_rigidbody.global_position, 1)
+		else:
+			humanoid.commands.movement_direction = -MathUtils.vector3_clamp_length(aggro_target.global_position - humanoid.torso_rigidbody.global_position, 1.0)
+		humanoid.do_action("Cross", aggro_target)
+	await get_tree().create_timer(humanoid.weapon_base_action_duration * (1.0 + randf())).timeout
 	aggro_target = get_aggro_target()
 	humanoid.set_head_look_at_target(aggro_target)
 	if aggro_target:
+		humanoid.commands.movement_direction = MathUtils.vector3_clamp_length(aggro_target.global_position - humanoid.torso_rigidbody.global_position, 1)
 		humanoid.do_action("Triangle", aggro_target)
+	await get_tree().create_timer(humanoid.weapon_base_action_duration * 1.0).timeout
 	alternate_actions()
 
 func get_aggro_target() -> Node3D:
