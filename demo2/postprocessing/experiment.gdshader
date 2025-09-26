@@ -3,7 +3,7 @@ render_mode unshaded, fog_disabled;
 
 #include "color.gdshaderinc"
 #include "outline.gdshaderinc"
-//#include "watercolor.gdshaderinc"
+#include "watercolor.gdshaderinc"
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
@@ -24,6 +24,8 @@ void fragment() {
 	
 	vec3 color = texture(screen_texture, SCREEN_UV).rgb;
 	
+	color = watercolor(screen_texture, SCREEN_UV, noise_texture);
+	
 	float outline = world_outline_3(
 		depth_texture,
 		SCREEN_UV,
@@ -37,8 +39,5 @@ void fragment() {
 	color = hsl_to_rgb(color);
 	color = linear_to_rgb(color);
 	
-	//ALBEDO.rgb = watercolor(screen_texture, SCREEN_UV, noise_texture);
-	////ALBEDO.rgb = vec3(outline);
-	////ALBEDO.rgb = vec3(color * outline);
 	ALBEDO.rgb = color;
 }
