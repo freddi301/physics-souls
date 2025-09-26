@@ -1,10 +1,10 @@
 vec3 get_view_position(
-    sampler2D depth_texture,
+    sampler2D depth_tex,
     vec2 screen_uv,
     mat4 inv_projection_matrix,
     mat4 inv_view_matrix
 ) {
-	float depth = texture(depth_texture, screen_uv).x;
+	float depth = texture(depth_tex, screen_uv).x;
 	#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 	vec3 ndc = vec3(screen_uv, depth) * 2.0 - 1.0;
 	#else
@@ -17,12 +17,12 @@ vec3 get_view_position(
 }
 
 vec3 get_world_position(
-    sampler2D depth_texture,
+    sampler2D depth_tex,
     vec2 screen_uv,
     mat4 inv_projection_matrix,
     mat4 inv_view_matrix
 ) {
-	float depth = texture(depth_texture, screen_uv).x;
+	float depth = texture(depth_tex, screen_uv).x;
 	#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 	vec3 ndc = vec3(screen_uv, depth) * 2.0 - 1.0;
 	#else
@@ -42,26 +42,23 @@ int pos_index_3(ivec2 p) {
 }
 
 float world_outline_3(
-    sampler2D depth_texture,
+    sampler2D depth_tex,
     vec2 screen_uv,
-	mat4 projection_matrix,
     mat4 inv_projection_matrix,
-	mat4 view_matrix,
-    mat4 inv_view_matrix,
-	vec3 camera_position_world
+    mat4 inv_view_matrix
 ) {
 	
-	vec2 pixel_size = 1.0 / vec2(textureSize(depth_texture, 0));
+	vec2 pixel_size = 1.0 / vec2(textureSize(depth_tex, 0));
 	
 	vec3 world_positions[9];
 	vec3 view_positions[9];
 	float depths[9];
 	for (int x = 0; x < 3; x++) {
 		for (int y = 0; y < 3; y++) {
-			vec2 offset_uv = screen_uv + vec2(float(x - 1), float(y - 1)) * pixel_size * 2.0;
-			world_positions[pos_index_3(ivec2(x, y))] = get_world_position(depth_texture, offset_uv, inv_projection_matrix, inv_view_matrix);
-			view_positions[pos_index_3(ivec2(x, y))] = get_view_position(depth_texture, offset_uv, inv_projection_matrix, inv_view_matrix);
-			depths[pos_index_3(ivec2(x, y))] = texture(depth_texture, offset_uv).x;
+			vec2 offset_uv = screen_uv + vec2(float(x - 1), float(y - 1)) * pixel_size * 1.0;
+			world_positions[pos_index_3(ivec2(x, y))] = get_world_position(depth_tex, offset_uv, inv_projection_matrix, inv_view_matrix);
+			view_positions[pos_index_3(ivec2(x, y))] = get_view_position(depth_tex, offset_uv, inv_projection_matrix, inv_view_matrix);
+			depths[pos_index_3(ivec2(x, y))] = texture(depth_tex, offset_uv).x;
 		}
 	}
 	
