@@ -17,6 +17,8 @@ size = Vector2(2, 2)
 
 [node name="TargetCamera3D" type="Camera3D"]
 transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0)
+near = 0.5
+far = 500.0
 script = ExtResource("1_0542s")
 
 [node name="PostProcessMeshInstance3D" type="MeshInstance3D" parent="."]

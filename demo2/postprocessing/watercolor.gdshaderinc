@@ -19,6 +19,8 @@ float fbm(sampler2D noise_texture, vec2 pos, int octaves, float lacunarity, floa
     return sum / totalAmp;
 }
 
+
+
 vec3 watercolor(sampler2D screen_texture, vec2 screen_uv, sampler2D noise_texture) {
 	
 	vec2 screen_size = vec2(textureSize(screen_texture,0));
