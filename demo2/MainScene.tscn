@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://b6cuo13fqcr4e"]
+[gd_scene load_steps=5 format=3 uid="uid://b6cuo13fqcr4e"]
 
 [ext_resource type="Script" uid="uid://dli41nyq27sk7" path="res://demo2/MainScene.gd" id="1_1lsxy"]
 [ext_resource type="PackedScene" uid="uid://benkhd6sltvlf" path="res://demo2/ui/networking_ui.tscn" id="1_6ya1w"]
 [ext_resource type="PackedScene" uid="uid://fcowh31ao5f4" path="res://demo2/camera/TargetCamera3D.tscn" id="2_growm"]
+[ext_resource type="Script" uid="uid://dmfbpivm3ksp1" path="res://demo2/SlowMotion.gd" id="4_mva51"]
 
 [node name="MainScene" type="Node3D" node_paths=PackedStringArray("sub_viewport_container_left", "sub_viewport_container_right", "sub_viewport_container_full", "players", "camera_left", "camera_right", "camera_full")]
 script = ExtResource("1_1lsxy")
@@ -23,6 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="SubViewportContainerLeft" type="SubViewportContainer" parent="SplitScreen"]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.5
@@ -32,11 +34,12 @@ stretch = true
 [node name="SubViewportLeft" type="SubViewport" parent="SplitScreen/SubViewportContainerLeft"]
 handle_input_locally = false
 size = Vector2i(576, 648)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="TargetCamera3DLeft" parent="SplitScreen/SubViewportContainerLeft/SubViewportLeft" instance=ExtResource("2_growm")]
 
 [node name="SubViewportContainerRight" type="SubViewportContainer" parent="SplitScreen"]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -51,11 +54,12 @@ default_color = Color(0, 0, 0, 1)
 [node name="SubViewportRight" type="SubViewport" parent="SplitScreen/SubViewportContainerRight"]
 handle_input_locally = false
 size = Vector2i(576, 648)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="TargetCamera3DRight" parent="SplitScreen/SubViewportContainerRight/SubViewportRight" instance=ExtResource("2_growm")]
 
 [node name="SubViewportContainerFull" type="SubViewportContainer" parent="SplitScreen"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,7 +71,7 @@ stretch = true
 [node name="SubViewportFull" type="SubViewport" parent="SplitScreen/SubViewportContainerFull"]
 handle_input_locally = false
 size = Vector2i(1152, 648)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="TargetCamera3DFull" parent="SplitScreen/SubViewportContainerFull/SubViewportFull" instance=ExtResource("2_growm")]
 
@@ -79,3 +83,7 @@ main_scene = NodePath("..")
 [node name="PlayersMultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://bdjfatji1rirt")
 spawn_path = NodePath("../Players")
+
+[node name="SlowMotion" type="Node" parent="."]
+script = ExtResource("4_mva51")
+is_enabled = true

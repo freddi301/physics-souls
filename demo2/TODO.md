@@ -1,18 +1,21 @@
 # dev roadmap
 
-## moves
-
-migliare mosse posso spostarmi di lato con una mossa,
-
-abbinare le mosse di modo che facciano anche parata delle altre
-
 ## continue moveset code
 
+abbinare le mosse di modo che facciano anche parata delle altre
 poses are chosen based on current pose
-
 maybe make stages for attacks
 
+## make equipment
+generic joints on torso with physical pieces attached
+itemized, pickup when walk nearby
+
+## refactr all code to support slowmotion
+check for delta, adjust with Engine.time_scale
+
 ## fix multiplayer
+
+## fix web export
 
 ## make itemized weapons
 

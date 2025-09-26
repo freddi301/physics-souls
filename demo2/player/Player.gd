@@ -20,7 +20,12 @@ func _physics_process(_delta: float) -> void:
 	camera_target.global_position = camera.pivot.global_position + (camera.pivot.global_basis * Vector3.FORWARD) * 2.00
 	imaginary_target.global_position = humanoid.torso_rigidbody.global_position + (humanoid.commands.movement_direction if humanoid.commands.movement_direction.length() > 0.1 else humanoid.commands.camera_rotation * Vector3.FORWARD) * 2.00
 	
-	if !was_there_recent_action() && humanoid.commands.movement_direction.length() > 0.1:
+	var is_enemy_nearby = false
+	var closest_target = humanoid.get_closest_target()
+	if closest_target && closest_target.global_position.distance_to(humanoid.torso_rigidbody.global_position) < 4.0:
+		is_enemy_nearby = true;
+	
+	if !was_there_recent_action() && !is_enemy_nearby && humanoid.commands.movement_direction.length() > 0.1:
 		
 		humanoid.commands.action = "Walk"
 		humanoid.commands.torso_target_position = humanoid.torso_rigidbody.global_position + humanoid.commands.movement_direction * 0.10

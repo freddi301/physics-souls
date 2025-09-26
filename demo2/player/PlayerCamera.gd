@@ -22,17 +22,15 @@ var yaw_basis: Basis:
 		return Basis(-gravity_direction, yaw)
 
 func _ready() -> void:
+	
 	if player.is_remote_controlled_player:
 		camera.current = true
 
 func _physics_process(delta: float) -> void:
 
-	# todo reenable
-	#player.head_mesh.global_rotation = player.commands.camera_rotation.get_euler()
+	pivot.rotation.y += input_delta.y * sensitivity * delta / Engine.time_scale
 
-	pivot.rotation.y += input_delta.y * sensitivity * delta
-
-	pivot.rotation.x += input_delta.x * sensitivity * 0.3 * delta
+	pivot.rotation.x += input_delta.x * sensitivity * 0.3 * delta / Engine.time_scale
 	pivot.rotation.x = clamp(pivot.rotation.x, -deg_to_rad(85), deg_to_rad(85))
 
 	pivot.global_position = player.humanoid.torso_rigidbody.global_position + pivot_offset
@@ -42,12 +40,14 @@ func _physics_process(delta: float) -> void:
 		var gravity_direction = player.humanoid.torso_rigidbody.get_gravity().normalized();
 		var look_rotation = Basis.looking_at(lockon_target.global_position - pivot.global_position, -gravity_direction).get_rotation_quaternion()
 		var target_rotation = Quaternion.from_euler(Vector3(0.0,deg_to_rad(45.0),0.0)) * look_rotation
-		pivot.rotation.y = lerp_angle(pivot.rotation.y, target_rotation.get_euler().y, sensitivity * delta)
+		pivot.rotation.y = lerp_angle(pivot.rotation.y, target_rotation.get_euler().y, sensitivity * delta / Engine.time_scale)
 			
-		if lockon_target.position.distance_to(player.humanoid.torso_rigidbody.global_position) > max_lockon_distance:
+		if (
+			lockon_target && lockon_target.position.distance_to(player.humanoid.torso_rigidbody.global_position) > max_lockon_distance ||
+			lockon_target && lockon_target.get_parent() is Humanoid && !lockon_target.get_parent().is_alive
+		):
 			lockon_target = null
-		if lockon_target && lockon_target.get_parent() is Humanoid && !lockon_target.get_parent().is_alive:
-			lockon_target = null
+			lockon()
 
 var max_lockon_distance: float = 20.0
 var lockon_target: Node3D

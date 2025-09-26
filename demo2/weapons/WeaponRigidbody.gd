@@ -13,7 +13,7 @@ func _ready() -> void:
 	assert(center_of_mass.is_equal_approx(center_of_mass_helper.position))
 
 @export var distance_pivot: Node3D
-var min_distance = 0.1
+var min_distance = 0.2
 var max_distance = 0.5 # TODO set as Humanoid.arm_length watchout for some reason it yields 0
 
 @export var apply_distance_constraint: bool = true
@@ -37,11 +37,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	
 	check_colliding_damageables(state)
 	
-	var to_weapon = global_position - distance_pivot.global_position
-	var to_weapon_direction = to_weapon.normalized()
-	var to_weapon_distance = to_weapon.length()
-	to_weapon_distance = clamp(to_weapon_distance, min_distance, max_distance)
-	global_position = distance_pivot.global_position + to_weapon_direction * to_weapon_distance
+	limit_distance_from_body()
 	
 
 func check_colliding_damageables(state: PhysicsDirectBodyState3D) -> void:
@@ -54,6 +50,8 @@ func check_colliding_damageables(state: PhysicsDirectBodyState3D) -> void:
 		if !contact_indexes_by_collider.has(collider):
 			contact_indexes_by_collider[collider] = []
 		(contact_indexes_by_collider[collider] as Array).append(contact_index)
+		
+	var should_stuck = false;
 		
 	for collider in contact_indexes_by_collider:
 		
@@ -97,8 +95,24 @@ func check_colliding_damageables(state: PhysicsDirectBodyState3D) -> void:
 			var impact_speed_average = impact_speed_sum / contact_indexes.size()
 					
 			if collider.has_method("on_damage"):
+				
 				collider.on_damage(
 					contacts_average_position,
 					contacts_average_rotation,
-					total_impact_energy
+					total_impact_energy * Engine.time_scale
 				)
+			
+				should_stuck = true
+				
+	# simulate that the weapon is stuck
+	# TODO apply the impulse at impact point
+	if should_stuck:
+		state.apply_central_impulse(-(state.linear_velocity * 0.2 * Engine.time_scale))
+
+func limit_distance_from_body():
+	
+	var to_weapon = global_position - distance_pivot.global_position
+	var to_weapon_direction = to_weapon.normalized()
+	var to_weapon_distance = to_weapon.length()
+	to_weapon_distance = clamp(to_weapon_distance, min_distance, max_distance)
+	global_position = distance_pivot.global_position + to_weapon_direction * to_weapon_distance

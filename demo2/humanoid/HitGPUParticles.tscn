@@ -2,15 +2,18 @@
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_at583"]
 lifetime_randomness = 0.5
-direction = Vector3(0, 0, 0)
+direction = Vector3(0, 0, 1)
 spread = 180.0
 initial_velocity_max = 2.0
-collision_mode = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_at583"]
 render_priority = 1
-no_depth_test = true
-albedo_color = Color(1, 0, 0, 1)
+shading_mode = 0
+albedo_color = Color(0.6901961, 0.05490196, 0.24705882, 1)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_1xnum"]
 material = SubResource("StandardMaterial3D_at583")
@@ -20,10 +23,8 @@ orientation = 2
 [node name="HitGPUParticles3D" type="GPUParticles3D"]
 emitting = false
 amount = 12
-lifetime = 2.0
 one_shot = true
 explosiveness = 1.0
-fixed_fps = 60
 transform_align = 1
 process_material = SubResource("ParticleProcessMaterial_at583")
 draw_pass_1 = SubResource("PlaneMesh_1xnum")

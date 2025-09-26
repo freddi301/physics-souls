@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://npprkys2qy6l"]
+[gd_scene load_steps=16 format=3 uid="uid://npprkys2qy6l"]
 
 [ext_resource type="PackedScene" uid="uid://cwrur8j2fseal" path="res://demo2/levels/BasicLightning.tscn" id="1_3c7s3"]
 [ext_resource type="PackedScene" uid="uid://bjj437130dm10" path="res://demo2/toys/ball.tscn" id="1_q2ir8"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://bopwp76exnk58" path="res://demo2/toys/SteepSlope.tscn" id="6_3c7s3"]
 [ext_resource type="PackedScene" uid="uid://c5qdnrow1y1oi" path="res://demo2/humanoid/Humanoid.tscn" id="7_3c7s3"]
 [ext_resource type="PackedScene" uid="uid://blwkeenun41mp" path="res://demo2/bot/HumanoidBot.tscn" id="8_obge3"]
+[ext_resource type="Script" uid="uid://conifdyb22gee" path="res://demo2/bot/HumanoidAiAlternate.gd" id="10_ogk7l"]
+[ext_resource type="Script" uid="uid://c5lcbr0fxm365" path="res://demo2/bot/HumanoidAiReact.gd" id="11_oe0it"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_putn5"]
 render_priority = 1
@@ -65,22 +67,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.31562, 1.51821, 2.94635)
 
 [node name="HumanoidBot" parent="." instance=ExtResource("8_obge3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.354, 0)
+script = ExtResource("10_ogk7l")
 
 [node name="Bots" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.4293523)
 
 [node name="HumanoidBot2" parent="Bots" instance=ExtResource("8_obge3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9210074, 1.1000001, -12.42985)
+script = ExtResource("11_oe0it")
 team = "bots_a"
 
 [node name="HumanoidBot3" parent="Bots" instance=ExtResource("8_obge3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4369006, 1.1, -15.080435)
+script = ExtResource("11_oe0it")
 team = "bots_a"
 
 [node name="HumanoidBot4" parent="Bots" instance=ExtResource("8_obge3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1229641, 1.1000001, -9.225428)
+script = ExtResource("11_oe0it")
 team = "bots_a"
 
 [node name="HumanoidBot5" parent="Bots" instance=ExtResource("8_obge3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2642007, 0.9012005, -18.136143)
+script = ExtResource("11_oe0it")
 team = "bots_a"

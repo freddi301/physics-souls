@@ -3,10 +3,6 @@ extends Node3D
 const Player = preload("res://demo2/player/Player.gd")
 var PlayerScene = preload("res://demo2/player/Player.tscn")
 
-var DEBUG_INSTANCE_NAME = OS.get_cmdline_args()[1]
-var DEBUG_INSTANCE_POSITION_X = OS.get_cmdline_args()[2]
-var DEBUG_INSTANCE_POSITION_Y = OS.get_cmdline_args()[3]
-
 var IP_ADDRESS = "127.0.0.1"
 var PORT = 8084
 var MAX_CLIENTS = 8
@@ -28,10 +24,11 @@ func load_level() -> void:
 
 func start_server() -> void:
 	stop()
-	var peer = ENetMultiplayerPeer.new()
-	var error = peer.create_server(PORT, MAX_CLIENTS)
-	if !error:
-		multiplayer.multiplayer_peer = peer
+	if !OS.has_feature("web"):
+		var peer = ENetMultiplayerPeer.new()
+		var error = peer.create_server(PORT, MAX_CLIENTS)
+		if !error:
+			multiplayer.multiplayer_peer = peer
 	on_player_connected(1)
 	sub_viewport_container_left.hide()
 	sub_viewport_container_right.hide()
@@ -63,8 +60,12 @@ func stop() -> void:
 	load_level()
 
 func _ready():
-	get_window().position.x = DEBUG_INSTANCE_POSITION_X.to_int()
-	get_window().position.y = DEBUG_INSTANCE_POSITION_Y.to_int()
+	if !OS.has_feature("web"):
+		#var DEBUG_INSTANCE_NAME = OS.get_cmdline_args().get(1)
+		var DEBUG_INSTANCE_POSITION_X = OS.get_cmdline_args().get(2)
+		var DEBUG_INSTANCE_POSITION_Y = OS.get_cmdline_args().get(3)
+		get_window().position.x = DEBUG_INSTANCE_POSITION_X.to_int()
+		get_window().position.y = DEBUG_INSTANCE_POSITION_Y.to_int()
 	multiplayer.peer_connected.connect(on_player_connected)
 	multiplayer.peer_disconnected.connect(on_player_disconnected)
 	players.child_entered_tree.connect(on_player_added)
@@ -90,10 +91,10 @@ func on_player_disconnected(id):
 	if multiplayer.is_server():
 		players.get_node("Remote_" + str(id)).free()
 
-const CopyCamera3D = preload("res://demo2/camera/CopyCamera3D.gd")
-@export var camera_left: CopyCamera3D
-@export var camera_right: CopyCamera3D
-@export var camera_full: CopyCamera3D
+const TargetCamera3D = preload("res://demo2/camera/TargetCamera3D.gd")
+@export var camera_left: TargetCamera3D
+@export var camera_right: TargetCamera3D
+@export var camera_full: TargetCamera3D
 
 func on_player_added(player: Player) -> void:
 	await get_tree().process_frame # wait for child _ready() is done

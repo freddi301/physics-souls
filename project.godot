@@ -32,7 +32,7 @@ test={
 [physics]
 
 common/physics_jitter_fix=0.0
-3d/physics_engine="Jolt Physics"
+3d/physics_engine="GodotPhysics3D"
 jolt_physics_3d/simulation/velocity_steps=20
 jolt_physics_3d/simulation/position_steps=4
 jolt_physics_3d/simulation/penetration_slop=0.005
@@ -45,4 +45,6 @@ common/physics_interpolation=true
 
 [rendering]
 
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true

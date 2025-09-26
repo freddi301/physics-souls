@@ -2,6 +2,7 @@ extends Node3D
 
 const Humanoid = preload("res://demo2/humanoid/Humanoid.gd")
 const Commands = preload("res://demo2/humanoid/Commands.gd")
+const SlowMotion = preload("res://demo2/SlowMotion.gd")
 
 func _ready() -> void:
 	torso_ready()
@@ -36,13 +37,13 @@ static var arm_length: float = 0.5
 # ---
 
 # TODO linear and angular speed, acceleration and force should be vector3 because the limits are not the same for every axis
-static var weapon_speed_scale: float = (1.0 / 0.75) # helper to tweak gameplay speed, (1.0 / 0.75) means basic action should take 0.75 sec
+static var weapon_speed_scale: float = (1.0 / 0.60) # helper to tweak gameplay speed, (1.0 / 0.75) means basic action should take 0.75 sec
 #static var weapon_speed_scale: float = (1.0 / 1.0)
 static var weapon_base_action_distance: float = 2.0 * arm_length
 static var weapon_linear_speed: float = weapon_base_action_distance * weapon_speed_scale # should take 1 sec from left to right
 static var weapon_angular_speed: float = deg_to_rad(90) * weapon_speed_scale # should take 1 sec doing a 90deg turn
 #static var weapon_acceleration_scale: float = (1.0 / (1.0 / 60.0)) # (1.0 / delta) means goes to full speed in 1 frame
-static var weapon_acceleration_scale: float = 1.0 / 0.15 # (1.0 / 0.2) means goes to full speed in 0.2 seconds
+static var weapon_acceleration_scale: float = 1.0 / 0.1 # (1.0 / 0.2) means goes to full speed in 0.2 seconds
 #static var weapon_acceleration_scale: float = 1.0 / 10.0
 static var weapon_linear_acceleration: float = weapon_linear_speed * weapon_acceleration_scale
 static var weapon_angular_acceleration: float = weapon_angular_speed * weapon_acceleration_scale
@@ -253,6 +254,7 @@ var is_alive: bool:
 	get:
 		return current_health > 0
 func change_health(health_delta: float) -> void:
+	if (current_health + health_delta <= 0): SlowMotion.request()
 	current_health = clamp(current_health + health_delta, 0, max_health)
 	body_mesh.get_surface_override_material(0).next_pass.set_shader_parameter("strength", 1.0 - health_fraction);
 
@@ -340,6 +342,8 @@ var current_action_target: Node3D
 
 func do_action(action_name: String, target: Node3D):
 	
+	var avoid_zero = torso_rigidbody.global_basis * Vector3.FORWARD * 0.001
+	
 	current_action_target = target
 
 	for action in moveset.get_children():
@@ -350,16 +354,19 @@ func do_action(action_name: String, target: Node3D):
 		var weapon_next: RigidBody3D = humanoid_next.weapon_rigidbody
 		
 		var target_position = target.global_position
-		#var action_basis_start = Basis.looking_at(target_position - torso_rigidbody.global_position);
-		var action_basis_end = Basis.looking_at(target_position - torso_rigidbody.global_position - commands.movement_direction);
+		var up = -torso_rigidbody.get_gravity().normalized()
+		var dir = (target_position - torso_rigidbody.global_position - commands.movement_direction + avoid_zero).normalized();
+		var action_basis = Basis.looking_at(dir - up * dir.dot(up));
 		
 		commands.action = action_name
 		commands.torso_target_position = torso_rigidbody.global_position + commands.movement_direction # action_basis * torso_next.position
-		commands.torso_target_rotation = action_basis_end.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
+		commands.torso_target_rotation = action_basis.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
 		commands.weapon_target_position = torso_next.basis.inverse() * (weapon_next.position - torso_next.position)
 		commands.weapon_target_rotation = (torso_next.basis.inverse() * weapon_next.basis).get_rotation_quaternion()
 
 func action_physics_process(_delta: float) -> void:
+	
+	var avoid_zero = torso_rigidbody.global_basis * Vector3.FORWARD * 0.001
 	
 	if !current_action_target:
 		return
@@ -372,7 +379,9 @@ func action_physics_process(_delta: float) -> void:
 		var weapon_next: RigidBody3D = humanoid_next.weapon_rigidbody
 		
 		var target_position = current_action_target.global_position
-		var action_basis = Basis.looking_at(target_position - torso_rigidbody.global_position);
+		var up = -torso_rigidbody.get_gravity().normalized()
+		var dir = (target_position - torso_rigidbody.global_position + avoid_zero).normalized();
+		var action_basis = Basis.looking_at(dir - up * dir.dot(up));
 		
 		commands.torso_target_rotation = action_basis.get_rotation_quaternion() * torso_next.basis.get_rotation_quaternion()
 		commands.weapon_target_position = torso_next.basis.inverse() * (weapon_next.position - torso_next.position)

@@ -12,13 +12,13 @@ func on_damage(hit_position: Vector3, hit_rotation: Quaternion, amount: float) -
 	debug_hit.global_position = hit_position
 	debug_hit.global_rotation = hit_rotation.get_euler()
 
-	amount *= 1.0
-	if amount < 1.0 || !humanoid.is_alive:
+	if !humanoid.is_alive:
 		return
 
 	particles.global_position = hit_position
-	particles.amount = max(1, int(amount * 2.0))
+	particles.amount = clamp(int(amount * 2.0), 1, 32)
 	particles.emitting = true
 	particles.restart()
 	
 	humanoid.change_health(-amount)
+	
