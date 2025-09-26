@@ -85,16 +85,20 @@ func check_colliding_damageables(state: PhysicsDirectBodyState3D) -> void:
 			# TODO encode thrust damage
 			# TODO encode cut damage
 		
-		var total_impact_energy = impact_energy_sum / contact_indexes.size()
+		if contact_indexes.size() > 0:
 		
-		var contacts_average_position = contacts_position_sum / contact_indexes.size()
-		var contacts_average_normal = contacts_normal_sum / contact_indexes.size()
-		var contacts_average_rotation = Basis.looking_at(contacts_average_normal, Vector3.UP).get_rotation_quaternion()
-		var impact_speed_average = impact_speed_sum / contact_indexes.size()
-				
-		if collider.has_method("on_damage"):
-			collider.on_damage(
-				contacts_average_position,
-				contacts_average_rotation,
-				total_impact_energy
-			)
+			var total_impact_energy = impact_energy_sum / contact_indexes.size()
+			var contacts_average_position = contacts_position_sum / contact_indexes.size()
+			var contacts_average_normal = contacts_normal_sum / contact_indexes.size()
+			var up = -(get_gravity()).normalized()
+			if contacts_average_normal.dot(up) > 0.99:
+				up = Vector3.FORWARD # fixes colinear warning
+			var contacts_average_rotation = Basis.looking_at(contacts_average_normal, up).get_rotation_quaternion()
+			var impact_speed_average = impact_speed_sum / contact_indexes.size()
+					
+			if collider.has_method("on_damage"):
+				collider.on_damage(
+					contacts_average_position,
+					contacts_average_rotation,
+					total_impact_energy
+				)

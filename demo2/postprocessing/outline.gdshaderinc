@@ -55,10 +55,13 @@ float world_outline_3(
 	
 	vec3 world_positions[9];
 	vec3 view_positions[9];
+	float depths[9];
 	for (int x = 0; x < 3; x++) {
 		for (int y = 0; y < 3; y++) {
-			world_positions[pos_index_3(ivec2(x, y))] = get_world_position(depth_texture, screen_uv + vec2(float(x - 1), float(y - 1)) * pixel_size * 2.0, inv_projection_matrix, inv_view_matrix);
-			view_positions[pos_index_3(ivec2(x, y))] = get_view_position(depth_texture, screen_uv + vec2(float(x - 1), float(y - 1)) * pixel_size * 2.0, inv_projection_matrix, inv_view_matrix);
+			vec2 offset_uv = screen_uv + vec2(float(x - 1), float(y - 1)) * pixel_size * 2.0;
+			world_positions[pos_index_3(ivec2(x, y))] = get_world_position(depth_texture, offset_uv, inv_projection_matrix, inv_view_matrix);
+			view_positions[pos_index_3(ivec2(x, y))] = get_view_position(depth_texture, offset_uv, inv_projection_matrix, inv_view_matrix);
+			depths[pos_index_3(ivec2(x, y))] = texture(depth_texture, offset_uv).x;
 		}
 	}
 	
@@ -78,12 +81,17 @@ float world_outline_3(
 		vec3 pos_l_v = view_positions[pos_index_3(directions[i+0])];
 		vec3 pos_c_v = view_positions[pos_index_3(ivec2(1, 1))];
 		vec3 pos_r_v = view_positions[pos_index_3(directions[i+1])];
+		float depth_l = depths[pos_index_3(directions[i+0])];
+		float depth_c = depths[pos_index_3(ivec2(1, 1))];
+		float depth_r = depths[pos_index_3(directions[i+1])];
 		float dir_diff = dir_difference(pos_c_w - pos_l_w, pos_r_w - pos_c_w);
 		
 		//float tresh = 0.02 * -pos_c_v.z;
 	    //if (pos_c_v.z > pos_r_v.z + tresh || pos_c_v.z > pos_l_v.z + tresh) {
-	        sum_diff += dir_diff;
 	    //}
+		//if (depth_c < depth_l || depth_c < depth_r) {
+	        sum_diff += dir_diff;
+		//}
 	}
 	
 	return clamp(sum_diff, 0.0, 1.0);
