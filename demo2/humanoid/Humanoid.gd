@@ -36,7 +36,7 @@ static var arm_length: float = 0.5
 # ---
 
 # TODO linear and angular speed, acceleration and force should be vector3 because the limits are not the same for every axis
-static var weapon_speed_scale: float = (1.0 / 0.6) # helper to tweak gameplay speed, (1.0 / 0.75) means basic action should take 0.75 sec
+static var weapon_speed_scale: float = (1.0 / 0.75) # helper to tweak gameplay speed, (1.0 / 0.75) means basic action should take 0.75 sec
 #static var weapon_speed_scale: float = (1.0 / 1.0)
 static var weapon_base_action_distance: float = 2.0 * arm_length
 static var weapon_linear_speed: float = weapon_base_action_distance * weapon_speed_scale # should take 1 sec from left to right
@@ -280,6 +280,8 @@ var total_weight: float:
 # AI
 # ---
 
+@export var team: String = "" 
+
 var current_target: Node3D
 
 func get_closest_target() -> Node3D:
@@ -287,10 +289,10 @@ func get_closest_target() -> Node3D:
 	var closest_target: Node3D
 	var closest_distance: float = INF
 	for target in targets:
-		if target == torso_rigidbody:
-			continue
-		if target.get_parent() is Humanoid && !target.get_parent().is_alive:
-			continue
+		if target == torso_rigidbody: continue
+		if target.get_parent() is Humanoid:
+			if !target.get_parent().is_alive: continue
+			if team && target.get_parent().team == team: continue
 		var distance = target.global_position.distance_to(torso_rigidbody.global_position)
 		if distance < closest_distance:
 			closest_target = target
@@ -348,7 +350,7 @@ func do_action(action_name: String, target: Node3D):
 		var weapon_next: RigidBody3D = humanoid_next.weapon_rigidbody
 		
 		var target_position = target.global_position
-		var action_basis_start = Basis.looking_at(target_position - torso_rigidbody.global_position);
+		#var action_basis_start = Basis.looking_at(target_position - torso_rigidbody.global_position);
 		var action_basis_end = Basis.looking_at(target_position - torso_rigidbody.global_position - commands.movement_direction);
 		
 		commands.action = action_name

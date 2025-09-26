@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://wgtokct88rcg" path="res://demo2/humanoid/bleeding.gdshader" id="1_peewq"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_pvyax"]
+frequency = 0.0223
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_u5qlq"]
 noise = SubResource("FastNoiseLite_pvyax")
@@ -10,6 +11,7 @@ noise = SubResource("FastNoiseLite_pvyax")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_utbsp"]
 render_priority = 0
 shader = ExtResource("1_peewq")
+shader_parameter/blood_color = Color(0.69, 0.05519999, 0.24564013, 1)
 shader_parameter/strength = 0.0
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_u5qlq")
 
