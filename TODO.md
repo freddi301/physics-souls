@@ -10,12 +10,20 @@ maybe make stages for attacks
 generic joints on torso with physical pieces attached
 itemized, pickup when walk nearby
 
+## fix shaders
+extend toon shader for metallic reflections
+skin shader is base + bleed + lightning
+grid is base + grid + lightning
+apply outline only last (next_pass is being ingored)
+
 ## refactr all code to support slowmotion
 check for delta, adjust with Engine.time_scale
 
 ## fix multiplayer
 
 ## fix web export
+
+## multiple cameras with lerp between them
 
 ## make itemized weapons
 

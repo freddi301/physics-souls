@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://b8rx8cg5r42j2" path="res://artistic/outline.gdshader" id="1_2xael"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tk41j"]
-render_priority = 2
+render_priority = -1
 shader = ExtResource("1_2xael")
 
 [sub_resource type="QuadMesh" id="QuadMesh_1lsxy"]
