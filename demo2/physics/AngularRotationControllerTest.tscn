@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://d4dsg7ix50k57"]
-
-[ext_resource type="Script" uid="uid://dmo2ydaf6b4hk" path="res://demo2/physics/AngularRotationControllerTest.gd" id="1_br4o5"]
-
-[node name="AngularRotationControllerTest" type="Node3D"]
-script = ExtResource("1_br4o5")

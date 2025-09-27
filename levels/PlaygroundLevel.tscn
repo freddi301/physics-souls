@@ -1,0 +1,76 @@
+[gd_scene load_steps=12 format=3 uid="uid://npprkys2qy6l"]
+
+[ext_resource type="PackedScene" uid="uid://cwrur8j2fseal" path="res://levels/BasicLightning.tscn" id="1_3c7s3"]
+[ext_resource type="Shader" uid="uid://dfxkcvbmdfr7q" path="res://utils/grid.gdshader" id="2_iyvhd"]
+[ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/flat_toon.gdshader" id="3_b2ur7"]
+[ext_resource type="PackedScene" uid="uid://c5qdnrow1y1oi" path="res://humanoid/Humanoid.tscn" id="7_3c7s3"]
+[ext_resource type="PackedScene" uid="uid://blwkeenun41mp" path="res://bot/HumanoidBot.tscn" id="8_obge3"]
+[ext_resource type="Script" uid="uid://conifdyb22gee" path="res://bot/HumanoidAiAlternate.gd" id="10_ogk7l"]
+[ext_resource type="Script" uid="uid://c5lcbr0fxm365" path="res://bot/HumanoidAiReact.gd" id="11_oe0it"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y7twb"]
+render_priority = 0
+shader = ExtResource("2_iyvhd")
+shader_parameter/primary_grid_size = 1.0
+shader_parameter/primary_line_color = Color(1, 1, 1, 1)
+shader_parameter/secondary_grid_size = 0.1
+shader_parameter/secondary_line_color = Color(1, 1, 1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cax6a"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_y7twb")
+shader = ExtResource("3_b2ur7")
+shader_parameter/albedo = Color(0, 0.40291348, 0.21718282, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mfidr"]
+material = SubResource("ShaderMaterial_cax6a")
+size = Vector3(30, 1, 200)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5aats"]
+points = PackedVector3Array(15, 0.5, 100, 15, -0.5, 100, 15, 0.5, -100, -15, 0.5, 100, -15, -0.5, 100, 15, -0.5, -100, -15, 0.5, -100, -15, -0.5, -100)
+
+[node name="PlaygroundLevel" type="Node3D"]
+
+[node name="BasicLightning" parent="." instance=ExtResource("1_3c7s3")]
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Terrain"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_mfidr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("ConvexPolygonShape3D_5aats")
+
+[node name="Bots" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.4293523)
+
+[node name="DummyHumanoid" parent="Bots" instance=ExtResource("7_3c7s3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.31562, 1.51821, 6.3757024)
+
+[node name="HumanoidBot" parent="Bots" instance=ExtResource("8_obge3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.354, 3.4293523)
+script = ExtResource("10_ogk7l")
+
+[node name="HumanoidBot2" parent="Bots" instance=ExtResource("8_obge3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9210074, 1.1000001, -12.42985)
+script = ExtResource("11_oe0it")
+team = "bots_a"
+
+[node name="HumanoidBot3" parent="Bots" instance=ExtResource("8_obge3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4369006, 1.1, -15.080435)
+script = ExtResource("11_oe0it")
+team = "bots_a"
+
+[node name="HumanoidBot4" parent="Bots" instance=ExtResource("8_obge3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1229641, 1.1000001, -9.225428)
+script = ExtResource("11_oe0it")
+team = "bots_a"
+
+[node name="HumanoidBot5" parent="Bots" instance=ExtResource("8_obge3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2642007, 0.9012005, -18.136143)
+script = ExtResource("11_oe0it")
+team = "bots_a"

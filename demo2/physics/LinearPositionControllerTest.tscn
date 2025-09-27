@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://dirr07bu54a6i"]
-
-[ext_resource type="Script" uid="uid://dao40n7u6tbhl" path="res://demo2/physics/LinearPositionControllerTest.gd" id="1_3h1mt"]
-
-[node name="LinearPositionControllerTest" type="Node3D"]
-script = ExtResource("1_3h1mt")

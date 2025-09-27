@@ -1,0 +1,91 @@
+[gd_scene load_steps=15 format=3 uid="uid://nntqed25c21e"]
+
+[ext_resource type="Shader" uid="uid://bjwesqidxphg2" path="res://deprecated/artistic/basic_toon.gdshader" id="2_gxx5u"]
+
+[sub_resource type="Environment" id="Environment_h3gyv"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+ambient_light_source = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4b6vg"]
+render_priority = 0
+shader = ExtResource("2_gxx5u")
+shader_parameter/albedo = Color(0.72273844, 1, 0.71355706, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4b6vg"]
+material = SubResource("ShaderMaterial_4b6vg")
+size = Vector2(5, 5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gxx5u"]
+render_priority = 0
+shader = ExtResource("2_gxx5u")
+shader_parameter/albedo = Color(0.99215686, 0, 0.41960785, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_gxx5u"]
+material = SubResource("ShaderMaterial_gxx5u")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g7lei"]
+render_priority = 0
+shader = ExtResource("2_gxx5u")
+shader_parameter/albedo = Color(0.23137255, 0.5882353, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g7lei"]
+material = SubResource("ShaderMaterial_g7lei")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ifcyq"]
+render_priority = 0
+shader = ExtResource("2_gxx5u")
+shader_parameter/albedo = Color(0, 0.7607843, 0.30588236, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ifcyq"]
+material = SubResource("ShaderMaterial_ifcyq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vtqgg"]
+render_priority = 0
+shader = ExtResource("2_gxx5u")
+shader_parameter/albedo = Color(0.9490196, 0.92156863, 0, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_vtqgg"]
+material = SubResource("ShaderMaterial_vtqgg")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s4t05"]
+render_priority = 0
+shader = ExtResource("2_gxx5u")
+shader_parameter/albedo = Color(1, 0.5294118, 0.22352941, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_q3t2h"]
+material = SubResource("ShaderMaterial_s4t05")
+
+[node name="SampleScene" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_h3gyv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.699122, 0.705347, -0.11710692, -0.19506411, 0.3457283, 0.9178355, 0.6878797, -0.6188355, 0.37929416, 0, 0, 0)
+shadow_enabled = true
+sky_mode = 1
+
+[node name="Table" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.99527156, -0.09713127, 0, 0.09713127, 0.99527156, 0, 0, 0)
+mesh = SubResource("PlaneMesh_4b6vg")
+
+[node name="Sphere" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77985656, 0.43548584, 0)
+mesh = SubResource("SphereMesh_gxx5u")
+
+[node name="Box" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6490977, 0.65195894, 1.3262767)
+mesh = SubResource("BoxMesh_g7lei")
+
+[node name="Cilinder" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4391979, -1.4261508)
+mesh = SubResource("CylinderMesh_ifcyq")
+
+[node name="Prism" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94861233, 0.55496705, 1.5124872)
+mesh = SubResource("PrismMesh_vtqgg")
+
+[node name="Torus" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4759305, 0.30368423, -0.44978917)
+mesh = SubResource("TorusMesh_q3t2h")

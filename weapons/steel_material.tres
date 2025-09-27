@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://rj3kd6lmyqka"]
+
+[ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/flat_toon.gdshader" id="1_gxyvx"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gxyvx")
+shader_parameter/albedo = Color(0.4594019, 0.53139675, 0.57349813, 1)

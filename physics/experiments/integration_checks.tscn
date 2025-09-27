@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://g646822yw4or"]
+
+[ext_resource type="Script" uid="uid://cc3csg2pkim6c" path="res://physics/experiments/integration_checks.gd" id="1_0kpom"]
+
+[node name="IntegrationChecks" type="Node3D"]
+script = ExtResource("1_0kpom")

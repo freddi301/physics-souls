@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://blwkeenun41mp"]
+
+[ext_resource type="Script" uid="uid://jhy4i73oogyo" path="res://bot/HumanoidBot.gd" id="1_pfs8e"]
+[ext_resource type="PackedScene" uid="uid://c5qdnrow1y1oi" path="res://humanoid/Humanoid.tscn" id="2_yrtlj"]
+
+[node name="HumanoidBot" type="Node3D" node_paths=PackedStringArray("humanoid")]
+script = ExtResource("1_pfs8e")
+humanoid = NodePath("Humanoid")
+
+[node name="Humanoid" parent="." instance=ExtResource("2_yrtlj")]

@@ -1,0 +1,46 @@
+[gd_scene load_steps=2 format=3 uid="uid://benkhd6sltvlf"]
+
+[ext_resource type="Script" uid="uid://cmdn8pdiw5y0x" path="res://ui/networking_ui.gd" id="1_djtfc"]
+
+[node name="NetworkingUi" type="Control" node_paths=PackedStringArray("status_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_djtfc")
+status_label = NodePath("StatusLabel")
+
+[node name="StatusLabel" type="Label" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="HostButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 33.0
+offset_right = 45.0
+offset_bottom = 64.0
+text = "host"
+
+[node name="JoinButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 71.0
+offset_right = 39.0
+offset_bottom = 102.0
+text = "join"
+
+[node name="SplitButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 108.0
+offset_right = 44.0
+offset_bottom = 139.0
+text = "split"
+
+[connection signal="pressed" from="HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="SplitButton" to="." method="_on_split_button_pressed"]

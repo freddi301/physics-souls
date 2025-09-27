@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://cwrur8j2fseal"]
+
+[sub_resource type="Environment" id="Environment_3qeo7"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+ambient_light_source = 1
+
+[node name="BasicLightning" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3qeo7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.699122, 0.705347, -0.11710692, -0.19506411, 0.3457283, 0.9178355, 0.6878797, -0.6188355, 0.37929416, 0, 0, 0)
+shadow_enabled = true
+sky_mode = 1
