@@ -34,9 +34,9 @@ void fragment() {
 			vec2 offset_uv = SCREEN_UV + vec2(float(x - 1), float(y - 1)) * pixel_size;
 			float depth = texture(depth_texture, offset_uv).r;
 			#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
-			vec3 ndc = vec3(SCREEN_UV, depth) * 2.0 - 1.0;
+			vec3 ndc = vec3(offset_uv, depth) * 2.0 - 1.0;
 			#else
-			vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, depth);
+			vec3 ndc = vec3(offset_uv * 2.0 - 1.0, depth);
 			#endif
 			vec4 view = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
 			vec3 view_position = view.xyz /= view.w;
@@ -56,7 +56,9 @@ void fragment() {
 		ivec2(0,2), ivec2(2,0)
 	);
 	
-	float sum_diff = 0.0;
+	float sum_diff_d = 0.0;
+	float sum_diff_v = 0.0;
+	float sum_diff_w = 0.0;
 	
 	for (int i = 0; i < 4*2; i+=2) {
 
@@ -72,24 +74,33 @@ void fragment() {
 		float depth_c = depths[pos_index_3(ivec2(1, 1))];
 		float depth_r = depths[pos_index_3(directions[i+1])];
 		
-		float dir_diff_d = (depth_c - depth_l) - (depth_r - depth_c);
-		
-		float dir_diff_w = dir_difference(pos_c_w - pos_l_w, pos_r_w - pos_c_w);
+		float dir_diff_d = (-pos_c_v.z - -pos_l_v.z) - (-pos_r_v.z - -pos_c_v.z);
 		
 		float dir_diff_v = dir_difference(pos_c_v - pos_l_v, pos_r_v - pos_c_v);
 		
+		float dir_diff_w = dir_difference(pos_c_w - pos_l_w, pos_r_w - pos_c_w);
+		
 		//if (depth_c < depth_l || depth_c < depth_r) {
-	        sum_diff += dir_diff_w;
+	        sum_diff_d += dir_diff_d;
+			sum_diff_v += dir_diff_v;
+			sum_diff_w += sum_diff_w;
 		//}
 	
 	}
 	
-	float outline = clamp(sum_diff, 0.0, 1.0);
+	float outline_d = clamp(sum_diff_d, 0.0, 1.0);
+	float outline_v = clamp(sum_diff_v, 0.0, 1.0);
+	float outline_w = clamp(sum_diff_w, 0.0, 1.0);
 	
 	vec4 color = texture(screen_texture, SCREEN_UV);
 	
 	ALBEDO = color.rgb;
 	ALPHA = color.a;
+	
+	ALBEDO = mix(ALBEDO, vec3(0.0), outline_w);
+	
+	//ALBEDO = vec3(outline);
+	//ALBEDO = vec3(outline_d, outline_v, outline_w);
 	
 	
 }

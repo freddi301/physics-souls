@@ -1,31 +1,16 @@
-[gd_scene load_steps=7 format=3 uid="uid://fcowh31ao5f4"]
+[gd_scene load_steps=5 format=3 uid="uid://fcowh31ao5f4"]
 
 [ext_resource type="Script" uid="uid://cejcvajtshuia" path="res://camera/TargetCamera3D.gd" id="1_0542s"]
-[ext_resource type="Shader" uid="uid://b8rx8cg5r42j2" path="res://artistic/outline.gdshader" id="2_r5uox"]
+[ext_resource type="PackedScene" uid="uid://d15mtoi20th60" path="res://artistic/post_process_quad.tscn" id="2_r5uox"]
 [ext_resource type="Script" uid="uid://borka2hr8d6do" path="res://utils/EditorOnly.gd" id="4_yjqdg"]
 [ext_resource type="PackedScene" uid="uid://npprkys2qy6l" path="res://levels/PlaygroundLevel.tscn" id="5_453gk"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tk41j"]
-render_priority = -1
-shader = ExtResource("2_r5uox")
-
-[sub_resource type="QuadMesh" id="QuadMesh_1lsxy"]
-material = SubResource("ShaderMaterial_tk41j")
-flip_faces = true
-size = Vector2(2, 2)
-
 [node name="TargetCamera3D" type="Camera3D" node_paths=PackedStringArray("postprocess_mesh")]
 transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0)
-fov = 60.0
-near = 0.2
-far = 500.0
 script = ExtResource("1_0542s")
 postprocess_mesh = NodePath("PostProcessMeshInstance3D")
 
-[node name="PostProcessMeshInstance3D" type="MeshInstance3D" parent="."]
-cast_shadow = 0
-extra_cull_margin = 16384.0
-mesh = SubResource("QuadMesh_1lsxy")
+[node name="PostProcessMeshInstance3D" parent="." instance=ExtResource("2_r5uox")]
 
 [node name="EditorPreview" type="Node3D" parent="."]
 script = ExtResource("4_yjqdg")

@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://d15mtoi20th60"]
+
+[ext_resource type="Shader" uid="uid://b8rx8cg5r42j2" path="res://artistic/outline.gdshader" id="1_2xael"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tk41j"]
+render_priority = 2
+shader = ExtResource("1_2xael")
+
+[sub_resource type="QuadMesh" id="QuadMesh_1lsxy"]
+material = SubResource("ShaderMaterial_tk41j")
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="PostProcessMeshInstance3D" type="MeshInstance3D"]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_1lsxy")

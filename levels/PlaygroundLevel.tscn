@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://c5lcbr0fxm365" path="res://bot/HumanoidAiReact.gd" id="11_oe0it"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y7twb"]
-render_priority = 0
+render_priority = 1
 shader = ExtResource("2_iyvhd")
 shader_parameter/primary_grid_size = 1.0
 shader_parameter/primary_line_color = Color(1, 1, 1, 1)
