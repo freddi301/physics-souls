@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://c1l6q4keny8ic" path="res://humanoid/BodyPart.gd" id="2_pmdv0"]
 [ext_resource type="Shader" uid="uid://wgtokct88rcg" path="res://humanoid/bleeding.gdshader" id="4_q8vkt"]
 [ext_resource type="Script" uid="uid://b63h0l7r6cqxj" path="res://humanoid/HumanoidLabel.gd" id="5_8rwj3"]
-[ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/flat_toon.gdshader" id="5_ecd73"]
+[ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/toon.gdshader" id="5_ecd73"]
 [ext_resource type="Script" uid="uid://bkp3axh6yi7p" path="res://humanoid/Commands.gd" id="5_pmdv0"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_q8vkt"]
