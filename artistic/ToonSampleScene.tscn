@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://cia3y78hjtago"]
+[gd_scene load_steps=18 format=4 uid="uid://cia3y78hjtago"]
 
 [ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/toon.gdshader" id="1_q3xq8"]
 
@@ -11,6 +11,8 @@ ambient_light_source = 1
 render_priority = 0
 shader = ExtResource("1_q3xq8")
 shader_parameter/albedo = Color(0.9297146, 0.9297147, 0.9297146, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_4b6vg"]
 material = SubResource("ShaderMaterial_4b6vg")
@@ -20,6 +22,8 @@ size = Vector2(5, 5)
 render_priority = 0
 shader = ExtResource("1_q3xq8")
 shader_parameter/albedo = Color(0.99215686, 0, 0.41960785, 1)
+shader_parameter/roughness = 0.2
+shader_parameter/metallic = 0.5
 
 [sub_resource type="SphereMesh" id="SphereMesh_gxx5u"]
 material = SubResource("ShaderMaterial_gxx5u")
@@ -28,6 +32,8 @@ material = SubResource("ShaderMaterial_gxx5u")
 render_priority = 0
 shader = ExtResource("1_q3xq8")
 shader_parameter/albedo = Color(0.23137255, 0.5882353, 1, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_g7lei"]
 material = SubResource("ShaderMaterial_g7lei")
@@ -36,6 +42,8 @@ material = SubResource("ShaderMaterial_g7lei")
 render_priority = 0
 shader = ExtResource("1_q3xq8")
 shader_parameter/albedo = Color(0, 0.7607843, 0.30588236, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_ifcyq"]
 material = SubResource("ShaderMaterial_ifcyq")
@@ -44,6 +52,8 @@ material = SubResource("ShaderMaterial_ifcyq")
 render_priority = 0
 shader = ExtResource("1_q3xq8")
 shader_parameter/albedo = Color(0.9490196, 0.92156863, 0, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
 
 [sub_resource type="PrismMesh" id="PrismMesh_vtqgg"]
 material = SubResource("ShaderMaterial_vtqgg")
@@ -52,24 +62,18 @@ material = SubResource("ShaderMaterial_vtqgg")
 render_priority = 0
 shader = ExtResource("1_q3xq8")
 shader_parameter/albedo = Color(1, 0.5294118, 0.22352941, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
 
 [sub_resource type="TorusMesh" id="TorusMesh_q3t2h"]
 material = SubResource("ShaderMaterial_s4t05")
-
-[sub_resource type="Curve" id="Curve_q3xq8"]
-_limits = [0.0, 2.0, 0.0, 1.0]
-_data = [Vector2(0.49791667, 0.75222766), 0.0, 0.0, 0, 0, Vector2(0.99791664, 2), 1.691652, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_juvia"]
-texture_mode = 1
-curve = SubResource("Curve_q3xq8")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hpowc"]
 render_priority = 0
 shader = ExtResource("1_q3xq8")
 shader_parameter/albedo = Color(0.9490196, 0.6666667, 0.46666667, 1)
-shader_parameter/ramp = SubResource("CurveTexture_juvia")
+shader_parameter/roughness = 0.8
+shader_parameter/metallic = 0.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ic477"]
 _surfaces = [{
@@ -109,7 +113,7 @@ shadow_mesh = SubResource("ArrayMesh_ic477")
 environment = SubResource("Environment_h3gyv")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.6484654, 0.7612441, 0, -0.7612441, 0.6484654, 0, 0, 0)
+transform = Transform3D(0.07165756, 0.9205673, 0.38395408, -0.05983358, -0.38028288, 0.92293304, 0.9956331, -0.089108326, 0.02783085, 0, 0, 0)
 shadow_enabled = true
 sky_mode = 1
 
