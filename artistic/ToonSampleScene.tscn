@@ -1,7 +1,9 @@
-[gd_scene load_steps=18 format=4 uid="uid://cia3y78hjtago"]
+[gd_scene load_steps=22 format=4 uid="uid://cia3y78hjtago"]
 
 [ext_resource type="PackedScene" uid="uid://cwrur8j2fseal" path="res://levels/BasicLightning.tscn" id="1_juvia"]
 [ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/toon.gdshader" id="1_q3xq8"]
+[ext_resource type="PackedScene" uid="uid://d15mtoi20th60" path="res://artistic/post_process_quad.tscn" id="2_kiwya"]
+[ext_resource type="Shader" uid="uid://0kxwbrext4qo" path="res://deprecated/outline_pixel_perfect.gdshader" id="4_q04ss"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4b6vg"]
 render_priority = 0
@@ -64,8 +66,20 @@ shader_parameter/metallic = 0.0
 [sub_resource type="TorusMesh" id="TorusMesh_q3t2h"]
 material = SubResource("ShaderMaterial_s4t05")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lyt4v"]
+render_priority = 2
+shader = ExtResource("4_q04ss")
+shader_parameter/outline_width = 4.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l3hy1"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_lyt4v")
+shader = ExtResource("4_q04ss")
+shader_parameter/outline_width = 4.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hpowc"]
 render_priority = 0
+next_pass = SubResource("ShaderMaterial_l3hy1")
 shader = ExtResource("1_q3xq8")
 shader_parameter/albedo = Color(0.9490196, 0.6666667, 0.46666667, 1)
 shader_parameter/roughness = 0.8
@@ -106,6 +120,8 @@ shadow_mesh = SubResource("ArrayMesh_ic477")
 [node name="SampleScene" type="Node3D"]
 
 [node name="BasicLightning" parent="." instance=ExtResource("1_juvia")]
+
+[node name="PostProcessMeshInstance3D" parent="." instance=ExtResource("2_kiwya")]
 
 [node name="Table" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.99527156, -0.09713127, 0, 0.09713127, 0.99527156, 0, 0, 0)

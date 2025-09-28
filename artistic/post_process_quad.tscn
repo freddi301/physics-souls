@@ -1,9 +1,9 @@
 [gd_scene load_steps=4 format=3 uid="uid://d15mtoi20th60"]
 
-[ext_resource type="Shader" uid="uid://b8rx8cg5r42j2" path="res://artistic/outline.gdshader" id="1_2xael"]
+[ext_resource type="Shader" uid="uid://bbg5t5a8i5xvo" path="res://artistic/outline_screen.gdshader" id="1_2xael"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tk41j"]
-render_priority = -1
+render_priority = 0
 shader = ExtResource("1_2xael")
 
 [sub_resource type="QuadMesh" id="QuadMesh_1lsxy"]

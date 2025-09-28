@@ -35,7 +35,8 @@ func _physics_process(_delta: float) -> void:
 		var defense_position = tg_g_pos + rand_rotation * from_target.normalized() * defense_at_distance
 		var to_defense_position = defense_position - me_g_pos
 		humanoid.commands.movement_direction = MathUtils.vector3_clamp_length(to_defense_position, single_movement_distance)
-		do_action("Cross")
+		if (randf() > 0.2): do_action("Cross")
+		else: do_action("Triangle")
 		return
 
 func track_aggro_target():

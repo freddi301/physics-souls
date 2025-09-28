@@ -20,7 +20,9 @@ shader_parameter/secondary_line_color = Color(1, 1, 1, 0.5)
 render_priority = 0
 next_pass = SubResource("ShaderMaterial_y7twb")
 shader = ExtResource("3_b2ur7")
-shader_parameter/albedo = Color(0, 0.40291348, 0.21718282, 1)
+shader_parameter/albedo = Color(0.92941177, 0.92941177, 0.92941177, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_mfidr"]
 material = SubResource("ShaderMaterial_cax6a")

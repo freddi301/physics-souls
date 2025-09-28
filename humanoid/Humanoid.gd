@@ -37,13 +37,13 @@ static var arm_length: float = 0.5
 # ---
 
 # TODO linear and angular speed, acceleration and force should be vector3 because the limits are not the same for every axis
-static var weapon_speed_scale: float = (1.0 / 0.60) # helper to tweak gameplay speed, (1.0 / 0.75) means basic action should take 0.75 sec
+static var weapon_speed_scale: float = (1.0 / 0.75) # helper to tweak gameplay speed, (1.0 / 0.75) means basic action should take 0.75 sec
 #static var weapon_speed_scale: float = (1.0 / 1.0)
 static var weapon_base_action_distance: float = 2.0 * arm_length
 static var weapon_linear_speed: float = weapon_base_action_distance * weapon_speed_scale # should take 1 sec from left to right
-static var weapon_angular_speed: float = deg_to_rad(90) * weapon_speed_scale # should take 1 sec doing a 90deg turn
+static var weapon_angular_speed: float = deg_to_rad(45) * weapon_speed_scale # should take 1 sec doing a 90deg turn
 #static var weapon_acceleration_scale: float = (1.0 / (1.0 / 60.0)) # (1.0 / delta) means goes to full speed in 1 frame
-static var weapon_acceleration_scale: float = 1.0 / 0.1 # (1.0 / 0.2) means goes to full speed in 0.2 seconds
+static var weapon_acceleration_scale: float = 1.0 / 0.2 # (1.0 / 0.2) means goes to full speed in 0.2 seconds
 #static var weapon_acceleration_scale: float = 1.0 / 10.0
 static var weapon_linear_acceleration: float = weapon_linear_speed * weapon_acceleration_scale
 static var weapon_angular_acceleration: float = weapon_angular_speed * weapon_acceleration_scale
