@@ -14,7 +14,6 @@ postprocess_mesh = NodePath("PostProcessMeshInstance3D")
 
 [node name="EditorPreview" type="Node3D" parent="."]
 script = ExtResource("4_yjqdg")
-remove_self = true
 
 [node name="PlaygroundLevel" parent="EditorPreview" instance=ExtResource("5_453gk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46133244, 0.914395, -0.09597826)

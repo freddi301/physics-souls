@@ -1,11 +1,7 @@
 [gd_scene load_steps=18 format=4 uid="uid://cia3y78hjtago"]
 
+[ext_resource type="PackedScene" uid="uid://cwrur8j2fseal" path="res://levels/BasicLightning.tscn" id="1_juvia"]
 [ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/toon.gdshader" id="1_q3xq8"]
-
-[sub_resource type="Environment" id="Environment_h3gyv"]
-background_mode = 1
-background_color = Color(1, 1, 1, 1)
-ambient_light_source = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4b6vg"]
 render_priority = 0
@@ -109,13 +105,7 @@ shadow_mesh = SubResource("ArrayMesh_ic477")
 
 [node name="SampleScene" type="Node3D"]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_h3gyv")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.07165756, 0.9205673, 0.38395408, -0.05983358, -0.38028288, 0.92293304, 0.9956331, -0.089108326, 0.02783085, 0, 0, 0)
-shadow_enabled = true
-sky_mode = 1
+[node name="BasicLightning" parent="." instance=ExtResource("1_juvia")]
 
 [node name="Table" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.99527156, -0.09713127, 0, 0.09713127, 0.99527156, 0, 0, 0)

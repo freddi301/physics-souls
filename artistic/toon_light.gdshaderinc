@@ -24,12 +24,12 @@ vec3 toon_diffuse(
 	} else if (light_strength < 0.5) {
 		float treshold_linear = linearize(0.5);
 		banded = 0.5;
-		banded = 0.25 + 0.25 * light_linear / treshold_linear;
+		//banded = 0.25 + 0.25 * light_linear / treshold_linear;
 		//banded = 0.25 + 0.25 * light_strength / 0.5;
 	} else {
 		float treshold_linear = linearize(0.5);
 		banded = 1.0;
-		banded = 0.75 + 0.25 * (light_linear - treshold_linear) / (1.0 - treshold_linear);
+		//banded = 0.75 + 0.25 * (light_linear - treshold_linear) / (1.0 - treshold_linear);
 		//banded = 0.75 + 0.25 * (light_strength - 0.5) / 0.5;
 	}
 	

@@ -1,7 +1,7 @@
 @tool
 extends Node3D
 
-@export var remove_self = false;
+@export var remove_self = true;
 
 func _ready():
 	if !Engine.is_editor_hint():

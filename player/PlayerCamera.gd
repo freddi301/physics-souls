@@ -39,7 +39,7 @@ func _physics_process(delta: float) -> void:
 		
 		var gravity_direction = player.humanoid.torso_rigidbody.get_gravity().normalized();
 		var look_rotation = Basis.looking_at(lockon_target.global_position - pivot.global_position, -gravity_direction).get_rotation_quaternion()
-		var target_rotation = Quaternion.from_euler(Vector3(0.0, deg_to_rad(45.0), 0.0)) * look_rotation
+		var target_rotation = Quaternion.from_euler(Vector3(0.0, deg_to_rad(25.0), 0.0)) * look_rotation
 		pivot.rotation.y = lerp_angle(pivot.rotation.y, target_rotation.get_euler().y, sensitivity * delta / Engine.time_scale)
 			
 		if (

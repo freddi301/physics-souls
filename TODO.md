@@ -71,11 +71,13 @@ color effects:
 - lighting, make stepped or softstepped ligting effect neutral color, light, dark, shadows, specular/metallic
 
 from checklist:
+- rim
 - bloom
-- vignette
+- vignette (inspire https://godotshaders.com/shader/vignette-with-reduced-banding-artifacts/)
 
 ## Visual Effects checklist
 
+0. https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html
 1. [ ] Color Grading / Tone Mapping
 2. [ ] Lighting Color / Temperature
 3. [ ] Bloom

@@ -1,5 +1,7 @@
 shader_type spatial;
 
+// get inspiration here https://github.com/eldskald/godot4-cel-shader
+
 uniform vec3 albedo : source_color = vec3(1.0);
 uniform float roughness = 1.0;
 uniform float metallic = 0.0;

@@ -6,3 +6,5 @@
 render_priority = 0
 shader = ExtResource("1_gxyvx")
 shader_parameter/albedo = Color(0.4594019, 0.53139675, 0.57349813, 1)
+shader_parameter/roughness = 0.1
+shader_parameter/metallic = 0.0
