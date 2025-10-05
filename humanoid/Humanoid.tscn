@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://b47tpg1n53dih" path="res://weapons/longsword/Longsword.tscn" id="1_tnemv"]
 [ext_resource type="PackedScene" uid="uid://dvmedvjhkhsna" path="res://humanoid/HitGPUParticles.tscn" id="2_33gjj"]
 [ext_resource type="Script" uid="uid://c1l6q4keny8ic" path="res://humanoid/BodyPart.gd" id="2_pmdv0"]
-[ext_resource type="Shader" uid="uid://0kxwbrext4qo" path="res://deprecated/outline_pixel_perfect.gdshader" id="4_knyla"]
+[ext_resource type="Shader" uid="uid://0kxwbrext4qo" path="res://artistic/outline_pixel_perfect.gdshader" id="4_knyla"]
 [ext_resource type="Shader" uid="uid://wgtokct88rcg" path="res://humanoid/bleeding.gdshader" id="4_q8vkt"]
 [ext_resource type="Script" uid="uid://b63h0l7r6cqxj" path="res://humanoid/HumanoidLabel.gd" id="5_8rwj3"]
-[ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/toon.gdshader" id="5_ecd73"]
+[ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/toon_single_light.gdshader" id="5_ecd73"]
 [ext_resource type="Script" uid="uid://bkp3axh6yi7p" path="res://humanoid/Commands.gd" id="5_pmdv0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kej5o"]

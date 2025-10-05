@@ -2,10 +2,6 @@ shader_type spatial;
 render_mode unshaded, cull_front;
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
-uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
-#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
-uniform sampler2D normal_roughness_texture : hint_normal_roughness_texture, repeat_disable, filter_linear;
-#endif
 
 uniform float outline_width = 4.0;
 

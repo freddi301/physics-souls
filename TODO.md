@@ -1,6 +1,17 @@
 # dev roadmap
 
+## imporove player camera
+autolcokon mechanic
+rotate camera of walk direction
+
 ## continue moveset code
+
+refactor was_there_recent_action, the game will have the rithm o body direction changes
+aka steps, a step is max 1meter, max base_action_time, max target position distance
+once  a step is completed the humanoid can change direction again
+refactorboth human and react ai to this
+
+maybe add ik bones on feet to show it
 
 abbinare le mosse di modo che facciano anche parata delle altre
 poses are chosen based on current pose

@@ -32,8 +32,9 @@ func _physics_process(delta: float) -> void:
 
 	pivot.rotation.y += input_delta.y * sensitivity * delta / Engine.time_scale
 
-	pivot.rotation.x += clamp(input_delta.x, 0.4, 0.9) * 2.0 * sensitivity * 0.3 * delta / Engine.time_scale
-	pivot.rotation.x = clamp(pivot.rotation.x, -deg_to_rad(85), deg_to_rad(85))
+# TODO reenable
+	#pivot.rotation.x += clamp(input_delta.x, 0.4, 0.9) * 2.0 * sensitivity * 0.3 * delta / Engine.time_scale
+	#pivot.rotation.x = clamp(pivot.rotation.x, -deg_to_rad(85), deg_to_rad(85))
 
 	pivot.global_position = player.humanoid.torso_rigidbody.global_position + pivot_offset
 
@@ -51,6 +52,10 @@ func _physics_process(delta: float) -> void:
 			lockon_target = null
 			lockon()
 			
+# TODO auto lock on on new targets once close enough
+# keep track of a toggle, only player can switch it
+# toggle on means keep locking on new targets
+# toggle off means do not automatically cok on targets
 
 var max_lockon_distance: float = 20.0
 var lockon_target: Node3D
