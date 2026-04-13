@@ -1,32 +1,17 @@
-[gd_scene load_steps=26 format=4 uid="uid://c5qdnrow1y1oi"]
+[gd_scene load_steps=22 format=4 uid="uid://c5qdnrow1y1oi"]
 
 [ext_resource type="Script" uid="uid://b4trclrety7ke" path="res://humanoid/Humanoid.gd" id="1_i53fc"]
 [ext_resource type="PackedScene" uid="uid://b47tpg1n53dih" path="res://weapons/longsword/Longsword.tscn" id="1_tnemv"]
 [ext_resource type="PackedScene" uid="uid://dvmedvjhkhsna" path="res://humanoid/HitGPUParticles.tscn" id="2_33gjj"]
 [ext_resource type="Script" uid="uid://c1l6q4keny8ic" path="res://humanoid/BodyPart.gd" id="2_pmdv0"]
-[ext_resource type="Shader" uid="uid://0kxwbrext4qo" path="res://artistic/outline_pixel_perfect.gdshader" id="4_knyla"]
 [ext_resource type="Shader" uid="uid://wgtokct88rcg" path="res://humanoid/bleeding.gdshader" id="4_q8vkt"]
 [ext_resource type="Script" uid="uid://b63h0l7r6cqxj" path="res://humanoid/HumanoidLabel.gd" id="5_8rwj3"]
-[ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/toon_single_light.gdshader" id="5_ecd73"]
+[ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/toon/toon_single_light.gdshader" id="5_ecd73"]
 [ext_resource type="Script" uid="uid://bkp3axh6yi7p" path="res://humanoid/Commands.gd" id="5_pmdv0"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kej5o"]
-render_priority = 2
-shader = ExtResource("4_knyla")
-shader_parameter/outline_width = 4.0
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_q8vkt"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qcu32"]
-noise = SubResource("FastNoiseLite_q8vkt")
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qcu32"]
-render_priority = 1
-next_pass = SubResource("ShaderMaterial_kej5o")
+render_priority = 0
 shader = ExtResource("4_q8vkt")
-shader_parameter/blood_color = Color(0.88525915, 0.099236615, 0.35379866, 1)
-shader_parameter/strength = 0.0
-shader_parameter/noise_texture = SubResource("NoiseTexture2D_qcu32")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q8vkt"]
 render_priority = 0

@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://rj3kd6lmyqka"]
 
-[ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/toon_single_light.gdshader" id="1_gxyvx"]
+[ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/toon/toon_single_light.gdshader" id="1_gxyvx"]
 
 [resource]
 render_priority = 0

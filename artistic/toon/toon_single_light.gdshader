@@ -9,7 +9,6 @@ uniform float metallic = 0.0;
 // TODO add rim lighting
 
 #include "toon_light.gdshaderinc"
-#include "oklab_color.gdshaderinc"
 
 void fragment() {
 	

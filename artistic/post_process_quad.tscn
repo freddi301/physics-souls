@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://d15mtoi20th60"]
 
-[ext_resource type="Shader" uid="uid://bbg5t5a8i5xvo" path="res://artistic/outline_screen.gdshader" id="1_2xael"]
+[ext_resource type="Shader" uid="uid://bbg5t5a8i5xvo" path="res://artistic/toon/outline_screen.gdshader" id="1_2xael"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tk41j"]
 render_priority = 0

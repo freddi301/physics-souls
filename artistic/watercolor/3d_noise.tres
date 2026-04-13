@@ -1,0 +1,11 @@
+[gd_resource type="NoiseTexture3D" load_steps=2 format=3 uid="uid://01mpgm7waifp"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jw43h"]
+frequency = 0.0276
+
+[resource]
+width = 512
+height = 512
+depth = 512
+noise = SubResource("FastNoiseLite_jw43h")
+seamless = true

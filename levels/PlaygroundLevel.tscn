@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cwrur8j2fseal" path="res://levels/BasicLightning.tscn" id="1_3c7s3"]
 [ext_resource type="Shader" uid="uid://dfxkcvbmdfr7q" path="res://utils/grid.gdshader" id="2_iyvhd"]
-[ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/toon_single_light.gdshader" id="3_b2ur7"]
+[ext_resource type="Shader" uid="uid://bwfs2pexpfoi" path="res://artistic/toon/toon_single_light.gdshader" id="3_b2ur7"]
 [ext_resource type="PackedScene" uid="uid://c5qdnrow1y1oi" path="res://humanoid/Humanoid.tscn" id="7_3c7s3"]
 [ext_resource type="PackedScene" uid="uid://blwkeenun41mp" path="res://bot/HumanoidBot.tscn" id="8_obge3"]
 [ext_resource type="Script" uid="uid://conifdyb22gee" path="res://bot/HumanoidAiAlternate.gd" id="10_ogk7l"]

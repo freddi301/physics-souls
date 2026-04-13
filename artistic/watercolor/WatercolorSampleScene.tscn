@@ -1,0 +1,112 @@
+[gd_scene load_steps=25 format=3 uid="uid://cgdejxp2epkce"]
+
+[ext_resource type="PackedScene" uid="uid://cwrur8j2fseal" path="res://levels/BasicLightning.tscn" id="1_ld6mh"]
+[ext_resource type="PackedScene" uid="uid://d15mtoi20th60" path="res://artistic/post_process_quad.tscn" id="2_g4hn0"]
+[ext_resource type="Shader" uid="uid://du0tvr7db5370" path="res://artistic/watercolor/watercolor.gdshader" id="4_ld6mh"]
+[ext_resource type="NoiseTexture3D" uid="uid://01mpgm7waifp" path="res://artistic/watercolor/3d_noise.tres" id="5_ld6mh"]
+[ext_resource type="Shader" uid="uid://c6ct3sh51tvn3" path="res://artistic/toon/toon_second.gdshader" id="6_k1yvi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_57eab"]
+render_priority = 0
+shader = ExtResource("6_k1yvi")
+shader_parameter/albedo = Color(0.92941177, 0.92941177, 0.92941177, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k1yvi"]
+next_pass = SubResource("ShaderMaterial_57eab")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4b6vg"]
+material = SubResource("StandardMaterial3D_k1yvi")
+size = Vector2(5, 5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k1yvi"]
+render_priority = 0
+shader = ExtResource("6_k1yvi")
+shader_parameter/albedo = Color(0.99215686, 0, 0.41960785, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dj3sj"]
+next_pass = SubResource("ShaderMaterial_k1yvi")
+metallic_specular = 1.0
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_gxx5u"]
+material = SubResource("StandardMaterial3D_dj3sj")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l2twk"]
+render_priority = 0
+shader = ExtResource("6_k1yvi")
+shader_parameter/albedo = Color(0.23137255, 0.5882353, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_niked"]
+next_pass = SubResource("ShaderMaterial_l2twk")
+
+[sub_resource type="BoxMesh" id="BoxMesh_g7lei"]
+material = SubResource("StandardMaterial3D_niked")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_52awk"]
+render_priority = 0
+shader = ExtResource("6_k1yvi")
+shader_parameter/albedo = Color(0, 0.7607843, 0.30588236, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l2twk"]
+next_pass = SubResource("ShaderMaterial_52awk")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ifcyq"]
+material = SubResource("StandardMaterial3D_l2twk")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ph6y"]
+render_priority = 0
+shader = ExtResource("6_k1yvi")
+shader_parameter/albedo = Color(0.9490196, 0.92156863, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jt2s2"]
+next_pass = SubResource("ShaderMaterial_4ph6y")
+
+[sub_resource type="PrismMesh" id="PrismMesh_vtqgg"]
+material = SubResource("StandardMaterial3D_jt2s2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dj3sj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_45qn6"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_dj3sj")
+shader = ExtResource("4_ld6mh")
+shader_parameter/albedo = Color(1, 0.5921569, 0.13333334, 1)
+shader_parameter/noise_texture = ExtResource("5_ld6mh")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_52awk"]
+next_pass = SubResource("ShaderMaterial_45qn6")
+metallic_specular = 0.8
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="TorusMesh_g4hn0"]
+material = SubResource("StandardMaterial3D_52awk")
+
+[node name="SampleScene" type="Node3D"]
+
+[node name="BasicLightning" parent="." instance=ExtResource("1_ld6mh")]
+
+[node name="PostProcessMeshInstance3D" parent="." instance=ExtResource("2_g4hn0")]
+
+[node name="Table" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.99527156, -0.09713127, 0, 0.09713127, 0.99527156, 0, 0, 0)
+mesh = SubResource("PlaneMesh_4b6vg")
+
+[node name="Sphere" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77985656, 0.60252655, 0.2616263)
+mesh = SubResource("SphereMesh_gxx5u")
+
+[node name="Box" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6490977, 0.65195894, 1.3262767)
+mesh = SubResource("BoxMesh_g7lei")
+
+[node name="Cilinder" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4391979, -1.4261508)
+mesh = SubResource("CylinderMesh_ifcyq")
+
+[node name="Prism" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94861233, 0.55496705, 1.5124872)
+mesh = SubResource("PrismMesh_vtqgg")
+
+[node name="Torus" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4759305, 0.3768592, -0.44978917)
+mesh = SubResource("TorusMesh_g4hn0")
